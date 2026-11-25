@@ -12,10 +12,11 @@ The pair in each diagram column gives the flat-trace and time-time projections (
 |---|---:|---:|---:|---:|
 | TW Eqs. (3.50), (5.3) | (−492, 1157/6) | (234, −400/3) | 4309/54 | 1/6 |
 | Direct 4D rederivation | **(−576, 673/3)** | (234, −400/3) | 2501/27 | **13** |
-| Printed YTW v1 insertion | (−785/3, 5623/48) | (103, −551/6) | 21835/432 | Unassigned |
 | Corrected insertion (Antigravity and Claude) | **(−576, 673/3)** | (234, −400/3) | 2501/27 | **13** |
 
-The YTW paper calculates a **one-loop** kernel. The third row is this project’s insertion of its printed tables. Antigravity evaluated (2a) for the reading in which the factor 16 multiplies only the first term of Table 7 row 18. The printed ghost projections fail a common normalization check, so the row has no assigned total. The candidate total includes the direct results for (2c–f). The two implementations use different differential expressions for the candidate and coincide on all 21 smooth tensor structures for both ghost and total.
+The direct calculation differentiates the regulated lines before integration. Dropping the imaginary displacement from the derivative numerators gives **h = −3769/72** and loses the agreement with TW for (2b) and (2c). The exact derivative reproduces both and gives a vanishing leading bulk conservation diagnostic. Diagram (2d) agrees in both prescriptions. The insertion implementations independently construct (2a,b) and take (2c–f) from the direct calculation. Their differential representations agree on all 21 tensor structures **at separated points**, for the total and for the ghosts.
+
+YTW v1 reports a **one-loop self-energy**. As a diagnostic, this project inserted the printed coefficients into a four-dimensional outer integral. For the first reading of row 18 it obtained (−785/3, 5623/48) for (2a). The printed ghost coefficients yield (103, −551/6) and cannot match both ghost projections by a common normalization. The manuscript gives the diagnostic in its own appendix. [Insertion record](antigravity/calculation/RESULT.md)
 
 The other direct diagrams contribute (216, −56) for (2c), (−30, 4) for (2d), and zero pure squared logarithm for (2e,f). With the ghost diagram they give −2150/27 to h. The change in (2a) accounts for the full difference, Δh = 77/6. A separate check starts with TW’s own amputated source. Retarded propagation gives C₂ = 57 and their reported h = 1/6 in Eq. (5.3). The four coefficients printed in Eq. (5.2b) are each smaller by a factor of two and sum to 57/2. [Direct calculation and diagram outputs](direct/README.md)
 
@@ -29,15 +30,21 @@ We applied both legs of YTW Eq. (86) to the renormalized **in-out total** from T
 | Printed Table 7 row 18, factor 16 on both terms | −9401300/2187 − (310672/729)ℓ | −3585.334788 |
 | Corrected candidate | 0 | 0 |
 
-Contact terms and their derivatives have support at coincidence and cannot change these residuals. The causal in-in combination in YTW Sec. 5.1 vanishes at this spacelike pair. One nonzero component refutes the printed identity. A zero for the candidate supplies a necessary test that leaves its uniqueness and its extension to coincidence open. [Standalone verifier](antigravity/ward/verify_ward_ytw26_v1.py) · [Row-by-row output](antigravity/ward/verified-output.txt) · [Calculation report](antigravity/ward/WARD_EQ86_REPORT.md)
+The total kernel as printed in v1 does not satisfy Eq. (86) at this spacelike pair under either reading. A contact term or its derivatives vanish there. The causal in-in kernel has different support. A printing or transcription error could account for the discrepancy. The corrected representations match the 1996 separated-point total by construction. This test leaves their uniqueness and their extension to coincidence open. [Standalone verifier](antigravity/ward/verify_ward_ytw26_v1.py) · [Exact row contributions](antigravity/ward/verified-output.txt)
+
+The direct calculation from the action matches all 21 constant and 21 logarithmic coefficients of TW Tables 4a,b at four exact test pairs. Its archived run reports 38 checks plus a negative control. A separate two-leg test yields zero for the 1996 total in 32 of 32 component evaluations (16 at each of two pairs). Under like readings, the Antigravity transcription and the two Claude transcriptions agree in all 28 independent entries of YTW Tables 6–7. A literal product versus a supplied plus sign changes one separate ghost-table cell. [Direct A3 calculation](code/A3/derived.wl) · [A3 output](code/A3/expected_output/derived.txt) · [32-component test](claude/reconcile/ward_out.txt) · [Transcription comparison](checks/transcriptions-output.txt)
 
 ## Reproduce the checks
 
-From the repository root, use Python 3 with SymPy 1.14 and mpmath. The Python checks below print their results. Use an environment with `python3 -m pip install sympy==1.14.0 mpmath==1.3.0` if those packages are missing.
+Run the full [Python regression suite](checks/verify_archive.py) with `python3 -B checks/verify_archive.py`. It compares the output with the archived references, including the two saved numerical grids. Individual commands appear below.
+
+The Python checks run from the repository root with SymPy 1.14.0 and mpmath 1.3.0. Python 3.13.1 and 3.14.6 have been tested. Install the pinned dependencies with `python3 -m pip install -r requirements.txt` in your Python environment. See the [scope and provenance notes](ERRATA.md) for the status of historical checks.
 
 ```sh
 python3 -B antigravity/ward/verify_ward_ytw26_v1.py
 python3 -B checks/compare_kernels.py
+python3 -B checks/compare_transcriptions.py
+python3 -B checks/flat_limit.py
 python3 -B direct/recompute.py
 python3 -B claude/diag2a/exact_check.py
 python3 -B claude/twolog_num/final3.py /dev/null
@@ -46,13 +53,15 @@ python3 -B checks/coverage_strict.py
 ```
 
 - [Direct calculation](direct/README.md) includes the loop and retarded-propagation program (44 checks), diagram (2f), the raw two-loop diagram assembly, and two 64-point grids with their finite-term refit.
-- [Antigravity](antigravity/README.md) gives commands to regenerate the outer tensor and all five regulated integrands, assemble the 20 archived projection channels, or recompute the longer integration from the tables in a disposable copy. The five integrands regenerated byte for byte during preparation.
+- [Antigravity](antigravity/README.md) gives commands to regenerate the outer tensor and all five regulated integrands, assemble the 20 archived projection channels, or recompute the longer integration from the tables in a disposable copy. The Python suite starts from the packaged one-loop expressions; the stored channel files document the later integration. The full reconstruction from the original integrals also requires Wolfram.
 - [Claude](claude/README.md) documents an independent ghost contraction, the analytic and numerical two-log calculations, and the single-log fits. Refitting the saved two-log samples regenerated the archived result. The complete long-running two-loop quadrature was not repeated for this release.
 - [Check outputs and file inventory](checks/) include the symbolic kernel comparison, fit coverage, direct totals and Antigravity assembly. The source/package hash inventories preserve changes such as portable paths and removed local file links. [Base inventory](checks/source-sha256.tsv) · [Antigravity additions](antigravity/provenance-extra.tsv) · [Claude additions](claude/provenance.tsv) · [Direct additions](direct/provenance-extra.tsv)
 
 ## Limits of the evidence
 
-The two implementations both match the older four-dimensional total and a directly evaluated ghost loop. The principal independent work lies in their outer contractions and integration checks. They share physical inputs and some master-integral software. The B addendum’s numerical checks cover at most 55.8% of the absolute single-log α weight and 50.5% for γ under its implemented selection rule. Applying its documented two-fit-basis requirement reduces α to **41.0%** and leaves γ at **50.5%**. The denominators are lower bounds on total absolute weight. Untested contributions have no numerical error bound. The analytic coefficients are unchanged. [B addendum](claude/ADDENDUM.md) · [Strict check](checks/coverage-strict-output.txt)
+The two implementations match the older four-dimensional total and a directly evaluated ghost loop. Their principal independent work lies in their outer contractions and double-log integrations. The sector with at most one line logarithm contributes (−1144/3, 845/3) to (2a) and uses the direct project’s integration software. There the agreement verifies the integrand construction; separate checks test the integration. The B addendum’s numerical checks cover at most 55.8% of the absolute single-log α weight and 50.5% for γ under its implemented selection rule. Applying its documented two-fit-basis requirement reduces α to **41.0%** and leaves γ at **50.5%**. The denominators are lower bounds on total absolute weight. Untested contributions have no numerical error bound. The analytic coefficients are unchanged. [B addendum](claude/ADDENDUM.md) · [Strict check](checks/coverage-strict-output.txt)
+
+In the direct calculation the coefficients of L², LE and E² sum to zero diagram by diagram in each projection, including the retained local additions. Their total contributions to h are (13, −2, −11). Uniformly replacing E by E<sub>ph</sub> + L in that polynomial removes its L² term and leaves a mixed logarithm. This substitution is a diagnostic. Converting the regulator separately at the integration vertices also requires an outer-loop term that has not been determined. Both TW’s 1/6 and the direct 13 refer to a fixed comoving cutoff.
 
 The agreement between the direct and insertion calculations concerns the pure secular squared logarithm. Mixed and pure cutoff-log slots differ. The infrared completion of the torus mode sum, finite-regulator triple coincidence, local and initial-surface terms, and the dimensionally regulated outer loop require further work. In particular, O(D − 4) terms of the inner loop can multiply outer ultraviolet poles. A gauge-independent expansion observable requires its own calculation. The Ward finding concerns the equations and tables of the published v1 preprint.
 
@@ -62,8 +71,9 @@ Run `tectonic -X compile manuscript.tex` in this directory with a Tectonic bundl
 
 ## Papers and source attribution
 
-The papers supply the conventions, numbered equations and comparison targets. The graphics here are new drawings of the two graph topologies. The research records retain their original terminology; the manuscript and dated addendum specify the checks and numerical coverage used in this release.
+Antigravity and Claude are AI coding tools used to produce the insertion calculations under human direction. AI coding tools also assisted the direct calculation. OpenAI Codex prepared this draft and archive. Authorship, the human author’s personal checks and approval for submission remain to be confirmed. The papers supply the conventions, numbered equations and comparison targets. The graphics here are new drawings of the two graph topologies. The research records retain their original terminology; the manuscript and dated addendum specify the checks and numerical coverage used in this release.
 
+- N. C. Tsamis and R. P. Woodard, *Quantum Gravity Slows Inflation*. Eqs. (18b,c) and (19b,c) provide a second printed source for the propagated metric and expansion coefficients. [arXiv v3](https://arxiv.org/abs/hep-ph/9602315v3)
 - N. C. Tsamis and R. P. Woodard, *The Quantum Gravitational Back-Reaction on Inflation*. See Eqs. (2.19)–(2.24), (3.50), (4.22), (5.1)–(5.3) and Figs. 2 and 4. [arXiv v3](https://arxiv.org/abs/hep-ph/9602316v3)
 - N. C. Tsamis and R. P. Woodard, *One Loop Graviton Self-Energy in a Locally de Sitter Background*. See Eq. (3.6) and Tables 4a,b. [arXiv v3](https://arxiv.org/abs/hep-ph/9602317v3)
 - B. Yeşilyurt, N. C. Tsamis and R. P. Woodard, *Dimensionally Regulated Graviton Self-Energy from Gravitons on de Sitter*. The verifier and calculation files transcribe tabulated mathematical coefficients, expand the reflected rows and implement alternative readings and proposed corrections. The original work is distributed under CC BY 4.0. [arXiv v1](https://arxiv.org/abs/2611.02120v1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

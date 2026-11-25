@@ -3,6 +3,10 @@
 Run with Python, mpmath and the archived JSON: python -B checks/coverage_strict.py
 Both contour branches must retain a qualifying fit. Use the same per-cutoff
 ranking and the same conditional LUH**2 error propagation as summary2.py.
+For the eight types newly assessed in ADDENDUM.md, also apply its separate
+LUH**2 uncertainty threshold; earlier accepted types retain their original
+selection. A small residual relative to the whole regulated integral can
+coexist with a poorly constrained finite coefficient.
 """
 
 import json
@@ -15,8 +19,14 @@ FIT_DIR = Path(__file__).resolve().parents[1] / "claude" / "numcheck" / "final"
 sys.path.insert(0, str(FIT_DIR))
 import summary2
 
-# The two types explicitly classified as unresolved in claude/ADDENDUM.md.
-UNRESOLVED = {"gamma_k1_c13_1_5_0_z", "alpha_k1_c5_0_5_1_w"}
+# The eight entries under "Yeni sonuçlar" in claude/ADDENDUM.md. Their
+# publication threshold applies to the combined estimate over both branches.
+ADDENDUM_TYPES = {
+    "gamma_k1_c17_2_4_-1_z", "gamma_k1_c17_2_3_0_z", "gamma_k1_c19_2_5_0_z",
+    "alpha_k1_c8_1_2_1_n", "alpha_k1_c9_1_3_1_n", "alpha_k1_c11_1_4_1_n",
+    "gamma_k1_c13_1_5_0_z", "alpha_k1_c5_0_5_1_w",
+}
+ADDENDUM_MAX_UNCERTAINTY = mp.mpf("3e-12")
 # Lower bounds on total absolute type weight from claude/numcheck/REPORT.md.
 WEIGHT_LOWER_BOUND = {"alpha": 31367, "gamma": 22311}
 
@@ -71,12 +81,12 @@ def main():
          for p in export.glob(f"*_{branch}_Tfull.json")}
         for branch in ("pp", "pm")
     ]
-    if branches[0] != branches[1] or not UNRESOLVED <= branches[0]:
+    if branches[0] != branches[1] or not ADDENDUM_TYPES <= branches[0]:
         raise ValueError("The branch exports do not match the addendum dataset.")
     totals = {p: [] for p in WEIGHT_LOWER_BOUND}
     print("Reselection of the B addendum types: relative residual <= 1e-15, at least two accepted bases.")
-    print("Excluded as unresolved by the addendum:", ", ".join(sorted(UNRESOLVED)))
-    for name in sorted(branches[0] - UNRESOLVED):
+    print("For the eight newly assessed addendum types, require a propagated LUH^2 uncertainty <= 3e-12.")
+    for name in sorted(branches[0]):
         projection, order_tag, *_ = name.split("_")
         order = int(order_tag.removeprefix("k"))
         fits = {}
@@ -90,6 +100,10 @@ def main():
         minus = summary2.lib_Pi(name + "_pm", order)
         weight = abs(summary2.cc.contrib_from_Pi(plus, minus, order)["LU2"])
         error = sum(branch_uncertainty(fits[b], b, order) for b in ("pp", "pm"))
+        if name in ADDENDUM_TYPES and error > ADDENDUM_MAX_UNCERTAINTY:
+            print(f"{name}: {len(fits['pp'])}/{len(fits['pm'])} qualifying cutoffs (++/+-); "
+                  f"excluded by propagated LUH^2 uncertainty {mp.nstr(error, 8)} > 3e-12")
+            continue
         totals[projection].append((weight, error))
         print(f"{name}: kept {len(fits['pp'])}/{len(fits['pm'])} cutoffs (++/+-); "
               f"absolute weight {mp.nstr(weight, 12)}")

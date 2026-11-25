@@ -1,7 +1,7 @@
 # Karar Verici Hesap Raporu: `(2b)` ve `(2a)` Diyagramlarının YTW26 Öz-Enerjisiyle Bağımsız Hesabı (`KOD = A`)
 
 **Tarih:** 23 Kasım 2026  
-**Çalışma klasörü:** `decisive/A/` (tam yalıtım ve kör kural uyumlu)  
+**Çalışma klasörü:** `decisive/A/`
 **Birimler:** `[BR]` (3.50) birimleri, $\kappa^4 H^2 / (2^7 \pi^4)$, $u^{-4}$ katsayısı; $L_{UH} \equiv \ln(H u)$, $L_E \equiv \ln(H\epsilon)$; dış çizgi $\delta$ katkıları düzenlenmiş türevler içinde otomatik olarak dahildir.  
 **Kapsam:** Yalnız YTW26 (`arXiv:2611.02120v1`) yerel olmayan Tablo 5, 6, 7 kullanılmıştır; yerel tablolar (Tablo 2, 3, 4, 8, 11, 13) ve (103)–(104)'teki $\ln(2\mu a/H)$ terimleri dahil edilmemiştir. Kalibrasyon ve fiziksel karşılaştırma yalnız $L_{UH}^2$ katsayısı üzerindendir; $L_{UH} L_E$ ve $L_E^2$ katsayıları ayrıca raporlanmıştır.
 
@@ -90,7 +90,7 @@ Basılı Tablo 5 (`2b_printed`), `(2b)` kalibrasyon hedeflerini orantısız biç
 
 Tablo 1, 5, 6, 7 doğrudan `sources/2611.02120v1-2.pdf` dosyasından `decisive/A/ytw_tables.py` içine aktarılmış ve `decisive/A/step1_final_verify.py` ile dört bağımsız sınamadan geçirilmiştir (üç farklı genel $x \neq x'$ noktasında: $(a,a')=(3,5),(2,7),(11,4)$):
 - **1A — Yansıma simetrisi (YTW26 (38)–(39)):** 7 öz-yansımalı satır ($i \in \{1,2,9,12,13,18,21\}$).
-- **1B — `[BR-SE]` Tablo 4a/4b karşılaştırması:** `code/A3/printed_targets.wl` (yalnız Adım 1 için izinli) ile $x \neq x'$'te 256 tensör bileşeninin hem $\log^0$ hem $\log^1$ kısımları.
+- **1B — `[BR-SE]` Tablo 4a/4b karşılaştırması:** `code/A3/printed_targets.wl` ile $x \neq x'$'te 256 tensör bileşeninin hem $\log^0$ hem $\log^1$ kısımları.
 - **1C — Doğrudan $D=4$ Euler–Lagrange hayalet döngüsü:** YTW26 (11) ve (13)'ten sıfırdan hesaplanan hayalet döngüsünün $x \neq x'$'te Tablo 5 ile 256 bileşende karşılaştırılması + Tablo 5'te $\log^1$ kısmının tamamen sıfır olduğunun doğrulanması.
 - **1D — İki bacaklı Ward özdeşliği (YTW26 (86)):** Toplam öz-enerji (Tablo 6 + Tablo 7) için $x \neq x'$'te 16 bileşenin tamamı.
 
@@ -120,17 +120,16 @@ Tablo 1, 5, 6, 7 doğrudan `sources/2611.02120v1-2.pdf` dosyasından `decisive/A
 
 ## 4. Kapsam, Kullanılan Kütüphaneler, Yöntem ve Epistemik Etiketler
 
-### 4.1. Kullanılan İzinli Kütüphaneler ve Özgün Kod
-- **İzinli integral altyapısı (yalnız integral alıcı olarak):** `code/lib/Core.wl`, `code/lib/Spatial.wl`, `code/lib/TimeIntegrals.wl`, `code/lib/Assemble333.wl`.
+### 4.1. Kullanılan Kütüphaneler ve Özgün Kod
+- **İntegral altyapısı (yalnız integral alıcı olarak):** `code/lib/Core.wl`, `code/lib/Spatial.wl`, `code/lib/TimeIntegrals.wl`, `code/lib/Assemble333.wl`.
 - **Adım 1 karşılaştırma dosyası (yalnız Adım 1'de):** `code/A3/printed_targets.wl`.
-- **Yasak dosyalar:** `code/A4/*`, `code/A5/*`, `code/lib/{Tensor,Vertices,InnerLoop,OuterLoop,SelfEnergy}.wl`, `agy/*` (yalnız Python yorumlayıcısı `agy/py_check/.venv/bin/python` çalıştırıldı), `notes/A5_design.md` §7+, `LEDGER.md` A5 Devam+, `notes/agent_reports/`, `audit_final/` kesinlikle açılmadı, yüklenmedi ve kullanılmadı.
 - **Sıfırdan yazılan özgün kodlar (`decisive/A/`):**
   - `ytw_tables.py`, `step1_final_verify.py` (YTW26 aktarımı + 4 bağımsız doğrulama),
   - `step2_props_and_outer.py` ($D=4$ propagatör eşdeğerliği 0/256 + 0/16; `[BR]` (2.4)'ten sıfırdan dış kübik köşe türetimi ve (3.6) ile 5/5 rastgele tensör doğrulaması; dış halka `O_out` inşası ve türevsiz $L(w)L(z)$ bloklarının sıfır olduğunun kanıtı),
   - `step3_build_integrands.py`, `step4_build_2a_integrands.py`, `step4_build_delta_2a.py` (21 `[BR-SE]` bazında tam düzenlenmiş türevlerle $O(3)$-değişmez kasılma ve `++`/`+-` integrand üretimi),
   - `step4_rebuild_masterWY_clean.wl` (çift-loglu 14 uzaysal master $\mathrm{masterWY}[\{l,m,n\}]$ için $\mathrm{Re}(M_w,M_y,M_z) > 0$ bölgesinde **küresel holomorfik** özgün analitik inşaa — yalnızca $\operatorname{Li}_2\!\left(\frac{M_y-M_w-M_z}{2M_y}\right)$, $\ln M_y$, $\ln(M_w+M_y+M_z)$ içerir; sahte $M_y=M_w+M_z$ ve $\beta=2\alpha$ dal kesimleri yoktur; 14/14 master hem $M_y < M_w+M_z$ hem $M_y > M_w+M_z$ rejiminde gerçel ve 1B `NIntegrate` ile $10^{-25}$–$10^{-27}$ uyumludur),
   - `step4_eval_2a_single.wl`, `step4_eval_2a_dlog.wl` (tek-log, çift-log 1-değişkenli ve çift-log 2-değişkenli $\ln\beta\ln(\alpha+\beta)$ tam analitik + 25 basamak `NIntegrate` doğrulamalı değerlendiriciler),
-  - `test_polylog_contrib.wl`, `check_lnH2_sum.wl`, `step5_independent_numcheck.wl`, `step5_check5c_timenum.wl`, `step5_direct_2d_nint.wl` (bağımsız sayısal doğrulama ve toplam kuralı denetimleri).
+  - `test_polylog_contrib.wl`, `check_lnH2_sum.wl`, `step5_independent_numcheck.wl`, `step5_direct_2d_nint.wl` (bağımsız sayısal doğrulama ve toplam kuralı denetimleri).
 
 ### 4.2. Adım Bazında Epistemik Etiketler
 
@@ -145,13 +144,10 @@ Tablo 1, 5, 6, 7 doğrudan `sources/2611.02120v1-2.pdf` dosyasından `decisive/A
 | `PolyLog[2, (My-Mw-Mz)/(2 My)]` katkısının $L_{UH}^2$'ye sıfır olması | Tamamlandı | **Analitik & Sayısal Kanıtlandı** | `test_polylog_contrib.wl` + çekişmeci denetim: $k=0$'da saf $O(u^{-4} L^0)$, $k=1$'de saf $O(u^{-3} L^1)$ ($-48 L_{UH}$ ve $+16 L_{UH}$); $L_{UH}^2, L_{UH}L_E, L_E^2$ katkısı kesin $0$ |
 | 2-değişkenli $\ln\beta\ln(\alpha+\beta)$ (`++` çift-log) | Tamamlandı | **Analitik & Sayısal Doğrulandı** | `step4_eval_2a_dlog.wl`: her 4 kanalda tam analitik integral vs `NIntegrate` farkı $< 10^{-25}$ |
 | `(2a)` tek-log + çift-log + `delta_2a` | Tamamlandı | **Hesaplandı & Doğrulandı** | `step4_assemble_all.wl`: $u^{-5..-7}=0$, $\partial_{\ln\Lambda}=0$, $L_{UH}^3=0$, $(\ln H)^2$ kuralı $-544, +16$ tam eşleşme, 2B ham `NIntegrate` ($10^{-3}$–$3\times 10^{-4}$) |
-| YTW26 yerel tablolarının ve $\ln(2\mu a/H)$'nin dışlanması | Kapsam kararı | **Varsayıldı (Görev Tanımı)** | Görev §2 gereği $L_{UH}^2$'yi etkilemeyen $x'=x''$ yerel terimler dahil edilmedi |
+| YTW26 yerel tablolarının ve $\ln(2\mu a/H)$'nin dışlanması | Kapsam kararı | **Varsayıldı** | $L_{UH}^2$'yi etkilemeyen $x'=x''$ yerel terimler dahil edilmedi |
 
-### 4.3. Bağımsız Çekişmeci İnceleme (Adversarial Audit) Özeti
+### 4.3. Ek Denetimlerin Özeti
 
-Bağımsız bir çekişmeci inceleme alt ajanı (`decisive/A/` dışı ve yasak dosyalara kapalı) tüm `.py`/`.wl` dosyalarını, Adım 1 doğrulamasını, `{1,1,1,"y"}` içindeki atılan $f(r)$ parçasını, çift-log `PolyLog[2, -al/be]` katkısının `t -> 0` ve `t -> 1` asimptotiğini, çift-sert polinom kayma değişmezliğini ve $(\ln H)^2$ toplam kuralını yeniden doğrulamıştır:
-- Yasak dosya ithali/yüklemesi: **0**.
-- Python betiklerinde yasak değişken adı (`g, X, u, eta, d, f, w, tt`): **0** (yalnız iki yardımcı `.wl` betiğindeki `Module` içinde yerel `w` ve `f` adı saptanmıştır; hiçbir sonucu etkilemez).
 - `{1,1,1,"y"}` atılan $f(r)$ parçası ve `PolyLog[2, -al/be]` katkısı: $L_{UH}^2$, $L_{UH}L_E$, $L_E^2$'ye katkıları bağımsız analitik + 2B `NIntegrate` ile kesin sıfır doğrulanmıştır.
 - Çift-sert polinom kayması (`(wt*poly)(++) - (wt*poly)(+-)`): tüm 4 kanalda $\epsilon=0$'da özdeş sıfır, payda kutupsuz doğrulanmıştır.
 - $(\ln H)^2$ toplam kuralı: bağımsız koşu ile $\alpha \to -544$, $\gamma \to +16$ teyit edilmiştir.

@@ -1,5 +1,43 @@
 # Extracts from the direct four-dimensional calculation ledger
 
+## LEDGER.md, lines 83–113
+
+## A3 — Bir döngülü graviton öz-enerjisi, $`x'\neq x''`$ (tamamlandı, 26 Ekim 2026)
+
+**Kaynak:** N. C. Tsamis, R. P. Woodard, hep-ph/9602317, kısaca **[BR-SE]** (`sources/9602317.pdf`).
+**Kod:** `code/A3/derived.wl` (yaklaşık 10 dakika), çıktı `code/A3/expected_output/derived.txt`; yöntem `code/lib/SelfEnergy.wl`'de.
+**Sonuç:** 38 kontrolün 38'i geçti; bir dizgi bulgusu (SE-C1). SE-C2 sonradan, A5 Devam 10'da eklendi.
+
+### Yöntem (makaleden bağımsız)
+
+$`\Sigma^{ab,cd}(x';x'')=-i\langle T\,E^{ab}(x')E^{cd}(x'')\rangle_c`$, $`E^{ab}=\delta S_3/\delta\psi_{ab}`$ (graviton döngüsü) ve ghost Lagrangian'ının karşılığı (ghost döngüsü). $`E`$, A1'de türettiğimiz kübik etkileşimlerin Euler–Lagrange türevi; dış türevler böylece kendiliğinden kısmi integrasyonla iç alanlara geçiyor ([BR-SE] (2.23)'teki adım). $`E`$ jetler üzerinde kuadratik form olarak yazılınca $`\langle EE\rangle_c=2\,\mathrm{Tr}(A P B P^T)`$; ghost için $`-\mathrm{Tr}(g_1 Q g_2 R)`$. Hesap noktalarda tam rasyonel aritmetikle yapıldı, sonuç Tablo 3'ün 21 tensörüne ayrıştırıldı. Makale ise kısmi simetrik köşe tabloları ve FeynCalc kullanıyor; ortak olan yalnız Lagrangian ve propagatör.
+
+| # | Kontrol | Sonuç |
+|---|---|---|
+| 1 | Dört noktada (eksen boyunca uzaysı, genel yönlü uzaysı, zamansı, $`u'<u''`$): $`\Sigma`$ 21 tensörün birleşimi; $`\ln^2`$ yok; Tablo 4a'nın 21 ve Tablo 4b'nin 21 katsayısı birebir | Geçti (rasyonel fonksiyonların rastgele noktalarda tam eşitliği) |
+| 2 | Yansıma simetrisi: bizim $`\Sigma`$'mız bir noktada ve yansımış noktada (256 bileşen); tablolardaki çiftler | Geçti |
+| 3 | Kendi düz uzay hesabımız ($`\Omega=1`$, $`1/u\to0`$, $`i\Delta=T_N/4\pi^2x^2`$) = (3.4); Tablo 4a'nın düz limiti = (3.4); Tablo 4b'nin düz limiti sıfır | Geçti |
+| 4 | (3.5a,b,c) özdeşlikleri; (3.6) = (3.4); Capper'ın $`T_i(D)`$'leriyle (3.15a)'nın $`D=4`$ limiti = (3.4); (4.22a,b) her $`D`$'de | Geçti |
+| 5 | (4.9) = (2.15a); (4.8a); (4.12a,b,c); ayar operatörünün propagatörden yansıması (4.13c) | Geçti; (4.8b) için bkz. SE-C1 |
+| 6 | Ward özdeşliği (4.14) öz-enerji üzerinde üç noktada; negatif kontrol | Geçti |
+
+### Bulgular
+
+| ID | Sınıf | Yer | Bulgu |
+|---|---|---|---|
+| SE-C1 | C | [BR-SE] (4.8b) | $`D_B=\Omega^2\partial^2`$ yazılmış; $`i\Delta_B`$'yi yok eden operatör $`\Omega\,\partial^2\,\Omega=\Omega^2(\partial^2+\tfrac{2}{u}\partial_0-\tfrac{2}{u^2})`$. (4.12)–(4.14) ve Ward kontrolü bundan etkilenmiyor. |
+| SE-C2 | C | [BR-SE] (4.3), (4.6) | (4.1b) ve (4.2) basıldığı gibi alınınca ağaç özdeşliği $`F'_\mu F''_\nu\langle T\psi\psi\rangle=-i\eta_{\mu\nu}\delta^4`$, basılı $`+i\eta_{\mu\nu}\delta^4`$ değil (A5 Devam 10, `ward_props_eps.wl`: düzenlenmiş propagatörlerle $`-i\eta_{\mu\nu}\delta(\Delta u)\delta^3_\epsilon`$, Ω çarpanlarıyla). Homojen olan (4.14)'ü etkilemiyor. |
+
+Not: (3.5c)'deki $`\eta^{(\mu\nu}\partial^\rho\partial^{\sigma)}`$ ve $`\eta^{(\mu\nu}\eta^{\rho\sigma)}`$ normalize ortalama (1/24) anlamında; basılı katsayılar bu okumayla doğru.
+
+### Sonraki görevlere taşınanlar
+
+- Öz-enerji (Tablo 4a/4b) doğru; A4'te (a)+(b) diyagramlarının iç döngüsü olarak kullanılabilir. $`x'=x''`$'deki yerel terimler bu tablolarda yok; dış propagatörlerdeki ve iç döngüdeki δ terimleri ([BR] (3.52)–(3.53)) ayrıca ele alınacak.
+
+## LEDGER.md, line 830
+
+- **Tanı (`theory/recipe.md` §4, türetim; öncüller: iki döngülü her tek terimde bir türevsiz L, 1/H sınırlarından $`\ln H`$ yok, iç içe loglarda dönüşüm sezgisel).** TW ayarında A5 (e) (şema A; (2a) ++N/++Nx γ satırlarında 15/32 ihlal hariç) ve A6 (şema A ve B) kontrolleri, LE = LUH'da öncü logların sıfırlandığını, yani ikinci mertebede $`\ln^2H`$ olmadığını gösteriyor (TW'nin kendi sayımı, [BR] §2.7–2.8). Buna göre TW ayarında her öncü terim bir $`\ln(\epsilon/u)`$ çarpanı taşıyor ve eş hareketli → fiziksel dönüşüm $`(Ht)^2`$'yi UV ıraksak katsayılı bir $`Ht\ln(H\epsilon_{\rm ph})`$ terimine taşıyor (öncüller, theory §4: (P1) iki döngü tek terimi başına bir türevsiz L; (P2) $`1/H`$ sınırlarından $`\ln H`$ gelmiyor; (P3) dönüşüm iç içe loglarda da geçerli, orada sezgisel). LUH·LE$`_{\rm ph}`$ katsayıları: A5 (2b) yapısından ($`-2B`$; yalnız 3-3-3 kısmı, δ hariç; $`\kappa^4H^2/(2^7\pi^4)`$ birimi) α −16783/50, γ 4523/25; A6 (2d) a 26/3, c −4. Yani $`h`$ kesme uzlaşımından ayrılamıyor; [BR] bu seçimi bilerek yapıp savunuyor (§2.4, (2.17); s. 18 dipnotu). Hesap hangisinin fiziksel olduğunu karara bağlamıyor; "h_phys = 0" seküler etkiyi kaldırmıyor, UV ıraksak bir tek loga taşıyor. Dayanağın zayıf yanları: şema A (FR eklemelerinin LE ortaklarını göremiyor), TW reçetesi (LE'de kör değil; atılan iç temaslar + seagull (b)'de (−1296, 553) veriyor).
+
 ## LEDGER.md, lines 839–855
 
 ### Devam 12: 3-3-3'ün şema B'de (tam türevli paylarla) hesabı, kör iç bileşim ve LE eşleri (17 Kasım 2026)
@@ -19,6 +57,16 @@
 **K3 mekanizması** (`collapse2a/`, `engine2c/`). B − A sabit ayrıklıkta $`O(\epsilon)`$, yalnız çökme bölgelerinden: iç çökme ($`x''\to x'`$, ++) ve dış çökme ($`x'\to x`$). Motorun kendi integrandının bölge açılımı B − A'yı 24/24 anahtar-varyasyonda derece 2'de 20 basamak veriyor (sabit ve tek LE sektörlerini vermiyor). (2b): iç (−1019/6, 1571/24) + dış (18, 27), ikisi de $`c(\mathrm{LUH}^2-\mathrm{LE}^2)`$; şema B'de iç çökme LUH²'ye, dış çökme LUH² ve LUH·LE'ye 0 veriyor. (2c)'de ve (2a)'da B − A LUH·LE'yi de kaydırıyor (++ varyasyonlarında türevsiz iç L çizgisinden). Üçlü çökme (köşe) bölgesinin B − A'sı derece 2'de sıfır; köşenin kendisi kesin mod toplamıyla karşılaştırılmadı. Sonuç: A5'in K3 kaymaları biçimsel payların ürünü; (2b) ve (2c)'de şema A'nın çökme kalıntıları (A − [BR])'ye tam eşit.
 
 **δ terimleri, K1 yoklamaları** (`delta/`, `singlelog/`). Dış çizgi δ terimlerinin derece 2 katsayıları A5'in Tdelta'sı, şema B'nin [BR] düzeyi ve kör düzey (N ve L parçalarının kesin sıçraması, L kıvrımı dahil, sonlu ε profili) arasında aynı; yalnız tek LE ve sabitler değişiyor. İç çizgi arctan'ı (kAT = 1 − 0) bütün iç parçaların LE, LE², $`\epsilon^{-4}`$ sektörlerinde sıfır, $`\epsilon^{-2}`$ ve sonlu sektörleri derece 2 vermiyor (hesaplandı). Sınıf 3 ($`k=0`$ alt sınırı, öncü $`-H^2u_au_b`$ terimi) (2b)'de bütün $`u^{-4}\Lambda^0`$ katsayılarını değiştirmiyor (hesaplandı; yalnız (2b)). Dış çizgi arctan'ı (2d)'de derece 2'yi değiştirmiyor (hesaplandı; 3-3-3 için türetim: yerelleşmiş sonlu ekleme en çok tek log verir, H'den bağımsızlık tek başına yetmez). K1 sabiti (2b)'de (şema A) derece 2'ye girmiyor (hesaplandı).
+
+## LEDGER.md, lines 856–864
+
+**Kör küme ve tek loglar** (`singlelog/`, `modesumB/`).
+- Kuvvet yasalı LE çekirdeklerinin tek log yanıtı: motor (şema B + kesin sıçramalı dış δ) = kesin mod toplamları, bütün parçalarda tam olarak (hesaplandı). Önceki farkların nedeni: motor dış δ'yı atıyordu; mod toplamı kodu (`asym.py`) $`I`$ düzeyindeki $`L^1`$ katsayısını hiç hesaplamıyordu (yeni `asymx.py`, doğrudan sayısal integralle sınandı). Düzeltilmiş: $`\Sigma_{\rm LE}`$ tek LUH (57, −19) sti (önce (12, 0)), tek LE (21, 4).
+- Kör eklemeler (iç graviton temasları inGr ve seagull (2e); hayalet iç temasları 0): $`\Delta a=0`$, $`\Delta b=(-1296,553)`$, $`\Delta d=(1296,-553)`$; $`\epsilon^{-n}`$ ve sonlu sektörleri derece 2 vermiyor. Kör toplam: α {−156, 24, 132}, γ {39, −6, −33}, her yuva (4, −1) ile orantılı: $`\lambda=0`$ üç yuvada da ($`\lambda(d)=0`$, $`P=0`$'ın sonucu). $`h`$ eşlemleri 13, −2, −11; zincirden $`h=13`$, $`h_1\supset+2\,\mathrm{LE}`$ (Devam 16 (a) tam 3-3-3 kümesinde doğrulandı), $`h_0\supset-11\,\mathrm{LE}^2`$. TW reçetesinde $`\lambda=0`$ yalnız LUH²'de ($`\lambda(b)=916/3=-\lambda(d)`$).
+- $`b`$, ε türev özdeşliğiyle ($`\epsilon\,dA/d\epsilon`$; yalnız UV-yerel bölgeler) kesin mod toplamından: $`b=c_1[\text{kabarcığın LE çekirdeği}]`$; motorla 3 bağımsız eşitlik ((2a) TW (1984, −2555/3), (2b) (−460, 668/3), (2c) (−204, 70)); kör toplam (24, −6).
+- $`b`$, $`d`$, $`h_1`$, $`h_0`$ çıplak (iç alt ıraksaklığı çıkarılmamış, (2e) karşı terimsiz) kuramın sayıları; iç yerel karşı terimler $`b`$, $`d`$'yi kaydırır, $`a`$'yı kaydırmaz. Uzlaşımdan bağımsız olan yalnız $`a`$, yani $`h`$ (kuvvet yasalı karşı terimler için; $`\ln u''`$'lular K7).
+
+**$`P=a+b+d`$** her diyagramda, her izdüşümde ve şema A, şema B, kör kümede 0 (hesaplandı; ham anahtar-varyasyonlarda da). Bu P1–P2 sayımının (çizgi başına bir türevsiz L; $`1/H`$ sınırlarından $`\ln H`$ yok) motor düzeyinde teyidi; yeni bir ayırt edici değil. Naif tam dönüşümde (LE → LE_ph + LUH, P3) $`(Ht)^2`$'nin sıfırlanması bunun doğrudan sonucu; seküler terim katsayısı $`b+2d`$ olan bir $`Ht\ln(H\epsilon_{\rm ph})`$'ye geçiyor: kör (288, −72), $`h_1[\mathrm{LE_{ph}}]=24`$, $`\lambda=0`$; TW (−1008, 481). Güç ıraksak sektörler ve karşı terimleri bu dönüşüme dahil değil. Envanterin "$`P_{\rm kör}=(1296,-553)`$" öngörüsü yanlış çıktı (dayandığı $`q_{11}=0`$ öncülü yanlıştı).
 
 ## LEDGER.md, lines 901–917
 
@@ -74,6 +122,31 @@
   - Oyuncak integraller (`Toy A–C2` tüm mertebelerde 0; **`Toy D`** $`W`$ sabit fazı × $`Z`$ eşlenik fazı: öncü `0`, $`O(H^3M)=-2/9`$, kesin $`k<H`$ $`2(\sin 1-\mathrm{Si}(1))\approx-0.2092`$): ilk alt-öncü $`O(H^3M)`$ tehlikesi saptandı.
   - Doğrudan tek-çizgi $`O(H^3M)`$ motor koşusu (`test_H3M.wl {b,c,a}`, tüm 4 çizgi ve 4 anahtar, `swapS` doğrulandı): **`(2b)`, `(2c)` ve `(2a)` üçünde de kesin 0** (`(2c)` `alpha k=0` analitik PolyGamma 0; `(2a)/(2b)` `k=1` tekil `++`/`+-` karmaşık eşlenikleri $`2\,\mathrm{Re}[T(++)-T(+-)]=0`$'da özdeş iptal).
   - **Kapsam:** Kesin mod toplamları (`modesumB`, $`k\ge H`$ tam) $`b`$ ve $`d`$ kanallarını tüm $`H`$ mertebelerinde tam kapatır ($`\Delta b=\Delta d=0`$, hesaplandı). `a` ($`L_{uH}^2`$) kanalı için 3-3-3'te doğrudan hesaplananlar öncü $`O(H^2)`$ (`o1..o4`) ve tek-çizgi $`O(H^3M)`$'dir; $`O(H^4+)`$ / çok-çizgili $`O(H^3M)`$ / kesin $`k<H`$ 3-3-3 integralleri doğrudan çalıştırılmadı ama güçlü biçimde sıfıra kısıtlıdır (türetim).
+
+## LEDGER.md, lines 1202–1212
+
+### Ward tanısı
+
+- **Özdeşlik.** (2.4)'ün kuadratik kısmının arka plan Bianchi özdeşliği $`B(J)=B(D_{\rm GF}\langle\kappa\psi\rangle)`$ veriyor. Homojen kaynak $`J=a\bar\eta+c\,tt`$ için:
+  - $`B(J)\propto uc'+c-3a`$;
+  - $`F_0=\Omega[-C'/2-3A'/2+2C/u]`$ ile, her homojen $`A`$, $`C`$ için tam olarak $`uc'+c-3a=F_0''/(2H)`$ (kayıtlı kontrol);
+  - yani kaynak hacim içinde korunuyorsa $`\langle F_0\rangle`$ serbest denklemi $`F_0''=0`$'ı sağlıyor, çözümler $`\alpha+\beta u`$.
+- **Bir döngü** (A2'nin sayıları, yeniden hesaplandı):
+  - graviton + hayalet kaynağı hacim içinde tam korunuyor; tek tek korunmuyor ($`\epsilon^{-2}u^{-2}`$ ve $`H^2u^{-2}`$ terimleri birbirini götürüyor);
+  - $`\langle F_0\rangle=-(2/H)\,c(1/H)\,(1-Hu)`$, yani yalnız kaynağın $`t=0`$'da açılmasının uyardığı serbest çözüm: $`F_0(1/H)=0`$, $`F_0'(1/H)=2c(1/H)`$. Serbest vakum etkileşimli BRST yükü altında değişmez değil.
+- **Kaydırılmış ayar ve C4.** (2.26)–(2.30)'daki ayar değişikliğinin geciktirilmiş tepkisi, C4'ün işaretiyle, her $`z`$ için tam olarak $`F_0[\delta\langle\kappa\psi\rangle]=-\kappa\Omega^{-1}\varphi`$ sağlıyor. Bu, $`F+\delta F`$ ayarının Ward özdeşliği. Basılı (2.28) işaretiyle ters çıkıyor; C4, $`i`$ çarpanları sayılmadan doğrulanmış oluyor.
+- **Sıfır nokta çapası.**
+
+## LEDGER.md, lines 1219–1226
+
+- $`(\hat a,\hat c)=\lambda(-3,1)+\mu(1,-1)`$:
+    - $`(-3,1)`$, (2.29)–(2.30)'daki c-sayı ayar kaymasının öncü log kısmı. $`(Ht)^2`$ katsayısı $`h`$'yi değiştirmiyor; $`H_{\rm eff}`$'in tamamı yalnız $`\ln^1`$ eşleriyle birlikte tam kaymada değişmez;
+    - $`h=-\mu/6`$;
+    - $`\mu(1,-1)`$ kısmı bir vakum enerjisi: $`p=-\rho`$ ve $`\rho=(6/\kappa^2)(H_{\rm eff}^2-H^2)`$, [QGSI] (21a) (kayıtlı kontrol). [BR] s. 56 dipnotundaki "$`p=-\rho`$" bu kısım için doğru; amputasyonlu $`J`$'nin kendisi için değil ([BR]'nin toplamında $`p/\rho=\hat a/\hat c=-43/15`$);
+    - korunum $`\lambda=0`$ demek. $`u\langle\kappa F_0\rangle/\Omega\to2\lambda K\ln^2(Hu)`$, yani $`\langle\kappa F_0\rangle\approx2\lambda K\ln^2(Hu)/(Hu^2)`$.
+  - Öncü logda $`\lambda\neq0`$, (2.5)'in bir c-sayı kaymasının Ward özdeşliğine eşdeğer, $`\varphi\approx-(2\lambda K/\kappa H^2)u^{-3}\ln^2(Hu)`$ ile. Tanı bu yüzden "BRST bozulması" ile "etkin olarak kaydırılmış ayar"ı ayıramıyor; $`\mu`$'ye yapı gereği kör.
+  - Yalnız (2a)–(2d) toplamı: bizim $`\lambda=1399/12\approx116.6`$, [BR] $`\lambda=14`$ ($`\mu=-1`$); (2d)'de ikisi de 14/3.
+  - O sıradaki dört (2b) varyantı (karışık şema) $`\lambda`$'yı en çok 24.7, $`\mu`$'yü 112.8'e kadar kaydırıyor; yani $`\lambda=0`$ olsa bile $`h`$'yi onaylamazdı. Tek şema satırlarında (A5 Devam 8) $`\lambda`$ −59.3 ile +118.5, $`\mu`$ −474.9 ile +467.5 arasında kayıyor; $`\lambda`$ 57 ile 235 arasında, hiçbirinde sıfır değil. LN/LN'de $`\lambda`$ yalnız −3.9 kayarken $`\mu`$ −474.9 kayıyor ($`h`$ +79.2).
 
 ## LEDGER.md, lines 1263–1284
 

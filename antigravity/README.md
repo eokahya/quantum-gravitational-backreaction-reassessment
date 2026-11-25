@@ -1,6 +1,6 @@
 # Antigravity calculation and Ward check
 
-This directory preserves the four-dimensional corrected-kernel calculation labeled **A** in the research archive, and the subsequent standalone test of Yeşilyurt, Tsamis and Woodard (YTW) v1 Eq. (86). The dated route-A report and generated expressions are contemporaneous calculation records. The manuscript gives the interpretation of those records and the limits of the result. [Route-A report](calculation/RESULT.md) · [Ward report](ward/WARD_EQ86_REPORT.md) · [File provenance](../checks/source-sha256.tsv) · [Additional script provenance](provenance-extra.tsv)
+This directory preserves the four-dimensional corrected-kernel calculation labeled **A** in the research archive, and the subsequent standalone test of Yeşilyurt, Tsamis and Woodard (YTW) v1 Eq. (86). The dated route-A report and generated expressions are contemporaneous calculation records. The manuscript and the archival errata explain how the scope of the claims in these records has been qualified. [Archival errata](../ERRATA.md) [Route-A report](calculation/RESULT.md) · [Ward report](ward/WARD_EQ86_REPORT.md) · [File provenance](../checks/source-sha256.tsv) · [Additional script provenance](provenance-extra.tsv)
 
 ## Outputs and interpretation
 
@@ -8,15 +8,14 @@ For each diagram the two numbers below are the coefficients of u⁻⁴ ln²(Hu) 
 
 | Inputs used in route A | Diagram (2b), ghost | Diagram (2a), graviton |
 |---|---:|---:|
-| YTW v1 as transcribed, Table 7 row 18 reading A | (103, −551/6) | (−785/3, 5623/48) |
 | Proposed corrected kernel | (234, −400/3) | (−576, 673/3) |
 | TW reported coefficients in matched conventions | (234, −400/3) | (−492, 1157/6) |
 
-Both ghost projections give a calibration ratio of one with the corrected kernel. For corrected (2a), the no/single-log master sector gives (−1144/3, 845/3) and the double-log sector gives (−584/3, −172/3). The change from corrected to printed reading A is (943/3, −1715/16). It has only no/single-log masters. Reading B has a separate Ward test below. Its integrated two-loop coefficients have not been calculated here. Mixed regulator-log and pure regulator-log coefficients for (2a) in the archived double-log sector include high-precision numerical basis integrals. The leading ln²(Hu) numbers shown here are exact. [Saved Wolfram results](calculation/work/final_summary_all.wl)
+Both ghost projections give a calibration ratio of one with the corrected kernel when the outer derivatives act on the complete regulated propagators. For corrected (2a), the no/single-log master sector gives (−1144/3, 845/3) and the double-log sector gives (−584/3, −172/3). As a diagnostic, route A also inserted the v1 table entries with Table 7 row 18’s factor 16 applied to the first term alone. It obtained (103, −551/6) for (2b) and (−785/3, 5623/48) for (2a). The latter is the corrected value plus (943/3, −1715/16) from no/single-log masters. YTW v1 reports a one-loop self-energy. The outer integral for the alternate bracket placement remains unevaluated. Mixed regulator-log and pure regulator-log coefficients for (2a) in the archived double-log sector include high-precision numerical basis integrals. The leading ln²(Hu) numbers shown here are exact. [Saved Wolfram results](calculation/work/final_summary_all.wl)
 
 ## Exact Ward counterexample
 
-From the repository root, use Python 3 with SymPy. The preparation checks used Python 3.14.6 and SymPy 1.14.0.
+From the repository root, use Python 3 with SymPy. The checks were run in Python 3.13.1 and 3.14.6 with SymPy 1.14.0.
 
 ```sh
 python3 -B antigravity/ward/verify_ward_ytw26_v1.py
@@ -27,13 +26,22 @@ The first command applies both Ward operators to the full **in-out** total from 
 
 | Table 7 row 18 | Coefficient of 1 | Coefficient of ℓ |
 |---|---:|---:|
-| Printed A, factor 16 acting on the first term | 10965700/2187 | −310672/729 |
-| Printed B, factor 16 acting on both bracketed terms | −9401300/2187 | −310672/729 |
+| Printed, factor 16 acting on the first term | 10965700/2187 | −310672/729 |
+| Printed, factor 16 acting on both bracketed terms | −9401300/2187 | −310672/729 |
 | Candidate correction | 0 | 0 |
 
-The spacelike separation puts the test point outside the support of coincidence-local terms and their derivatives. The witness establishes a failure of the two transcriptions of the printed identity at this pair. A zero for the candidate tests a necessary condition and leaves multiple possible representatives. Its distributional extension and initial-surface terms require additional information. [Exact row-by-row output](ward/verified-output.txt)
+The spacelike separation puts the test point outside the support of coincidence-local terms and their derivatives. Under either bracket reading, the kernel as printed in v1 fails Eq. (86) at this pair. A zero for the candidate tests a necessary condition. Route A used the Ward test and agreement with the 1996 separated kernel as checks on the proposed expressions. Several representations can give the same separated tensor. Its distributional extension and initial-surface terms require additional information. [Exact row-by-row output](ward/verified-output.txt)
 
-The second command tests reflection, the separated total against TW self-energy Tables 4a–4b, the ghost loop against a direct Euler–Lagrange calculation, and the Ward tensor. At each of three specified rational pairs, printed reading A differs from TW in 256/256 constant components and 49/256 logarithmic components. Its ghost constant sector differs in 232/256 components. Its Ward residual has 16/16 nonzero components in both sectors. The candidate has zero differences in these comparisons, and zero Ward components at each pair. The program prints a summary for each input. [Three-point output](../checks/antigravity-suite-output.txt)
+The standalone verifier and the A component suite come from the same calculation. A separate fresh transcription for the standalone script is undocumented. The second command tests reflection, the separated total against TW self-energy Tables 4a–4b, the ghost loop against a direct Euler–Lagrange calculation, and the Ward tensor. At each of three specified rational pairs, the printed 16-first reading differs from TW in 256/256 constant components and 49/256 logarithmic components. Its ghost constant sector differs in 232/256 components. Its Ward residual has 16/16 nonzero components in both sectors. The candidate has zero differences in these comparisons, and zero Ward components at each pair. The program prints a summary for each input. [Three-point output](../checks/antigravity-suite-output.txt)
+
+## Which computations can be repeated
+
+| Computation | What the package supplies |
+|---|---|
+| Exact Ward residual and three-point tensor tests | Python with SymPy evaluates the derivatives and contractions from tabulated operators. Both expected outputs are linked above. |
+| Equality of the A and B candidate kernels at separated points | `python3 -B checks/compare_kernels.py` from the repository root compares 21 ghost and 21 total structures in both log sectors. [Output](../checks/kernel-output.txt) |
+| Diagram arithmetic and the total | `python3 -B direct/recompute.py` reconstructs the coefficient chain from stored diagram values. [Output](../checks/direct-output.txt) |
+| Route-A space and time integrations | The archive supplies Python integrand builders, 20 saved projected channel expressions, and the Wolfram routines for integration and assembly. A local Wolfram installation is required. The full integration generates the 14 double-log spatial masters in `work/masterWY_cache.wl`. The archive omits this generated cache. [Saved channels](calculation/work/) |
 
 ## Reassemble the archived channel integrals
 
@@ -46,7 +54,7 @@ cd "$scratch/antigravity/calculation"
 WOLFRAM=wolframscript
 ```
 
-Use an active local Wolfram installation. On the preparation Mac its launcher was `/Applications/Wolfram.app/Contents/MacOS/wolframscript`. Assign this path to `WOLFRAM` if the launcher is outside your shell's search path.
+Use an active local Wolfram installation. If the launcher is outside the shell's search path, assign its full path to `WOLFRAM`.
 
 ```sh
 "$WOLFRAM" -file step3_eval_diagram.wl 2b_fixed
@@ -77,7 +85,7 @@ python3 -B step4_build_delta_2a.py
 "$WOLFRAM" -file step4_assemble_all.wl
 ```
 
-Step 2 checks the D = 4 propagator tensors and reconstructs a projected outer vertex from TW Eq. (2.4). Its check against Eq. (3.6) uses five seeded integer tensor samples. The resulting four projected channels contain 78, 23, 78 and 21 outer blocks for α₀, α₁, γ₀, γ₁, respectively. The preparation audit regenerated those blocks and all five regulated integrand files. Each new integrand matched the archived file byte for byte. An independent symbolic check also verified the printed-minus-candidate identity across all 1,136 graviton branch, projection and master combinations. Step 3 combines them with the 21 separated self-energy structures and tests the ghost calibration. Step 4 uses the same outer vertex and normalization for the graviton graph. Its candidate integrands have 192 distinct master labels, including 28 double-log labels related by leg exchange to 14 spatial masters. Integration is over the regulated time-ordering triangle u ≤ u′ ≤ u″ ≤ Λ, with HΛ = 1. The common spatial integration analytically continues the small-momentum behavior of individual branches. The derivation addresses the nonlocal contribution with the regulator, boundary prescription and gauge specified in the manuscript.
+Step 2 checks the D = 4 propagator tensors and reconstructs a projected outer vertex from TW Eq. (2.4). Its check against Eq. (3.6) uses five seeded integer tensor samples. The resulting four projected channels contain 78, 23, 78 and 21 outer blocks for α₀, α₁, γ₀, γ₁, respectively. Step 3 combines these blocks with the 21 separated self-energy structures and tests the ghost calibration. Step 4 uses the same outer vertex and normalization for the graviton graph. Its candidate integrands have 192 distinct master labels, including 28 double-log labels related by leg exchange to 14 spatial masters. Integration is over the regulated time-ordering triangle u ≤ u′ ≤ u″ ≤ Λ, with HΛ = 1. The common spatial integration analytically continues the small-momentum behavior of individual branches. The derivation addresses the nonlocal contribution with the regulator, boundary prescription and gauge specified in the manuscript.
 
 ## Numerical coverage
 
@@ -93,6 +101,5 @@ Run the following from the disposable calculation directory after the cold calcu
 - The master test differentiates each of 14 double-log spatial expressions at a real and two complex mass points. It compares their finite differences across a real interval with one-dimensional quadrature. It also checks five convergent no-log Fourier–Bessel integrals and one single-log integral at a fixed mass triple. Its time test samples the {1, 4, 1, y} master for both branches at u = 10⁻³, ε = 10⁻⁷ and Λ = 1.
 - The direct two-dimensional quadrature uses {1, 5, 1, y} with (u, ε) = (10⁻², 10⁻⁵) and (10⁻³, 10⁻⁷). It also uses the unstripped {0, 2, 2, wy} master at u = 10⁻², 10⁻³, 10⁻⁴ with ε = 10⁻⁸. These are representative weighted integrals. The remaining masters enter through the analytic assembly.
 - The polylogarithm driver isolates the ++ branch's dilogarithm weight in each of four projected channels, expands the inner integral, and samples its weighted two-dimensional integral at three times. The last driver checks the coefficient of ln² H via log-free masters. The archived report gives −544 and +16 for the two projected sum rules.
-- A separate legacy helper named `step5_check5c_timenum.wl` uses a four-argument `timeNumeric` call. The shared library accepts an expression and a rule list. The compatible drivers above supply the documented numerical checks.
 
-The package retains the command inputs and the original report for these numerical tests. The fresh checks during manuscript preparation included the exact Ward and component tests and reassembly from saved projection channels. The full cold Wolfram integration and numerical diagnostic suite are optional reproduction runs. The related outer-integral calculation in the [Claude directory](../claude/) shares physical inputs and integral machinery.
+Section 4.2 of the calculation report gives discrepancies of order 3 × 10⁻⁴ to 10⁻³ for the representative raw two-dimensional comparisons. The four drivers are present. For those numerical results the report is the only archived evidence. There are no per-run transcripts or raw quadrature outputs from these four drivers in the package. The diagram coefficients use the shared spatial and time integration routines in the no/single-log sector. [Calculation report](calculation/RESULT.md) · [Claude calculation](../claude/)

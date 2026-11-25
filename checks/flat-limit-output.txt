@@ -1,0 +1,9 @@
+row    TW converted    YTW Table 6 printed    printed/TW
+  1        23/61440               23/61440    1
+  2        61/61440               61/61440    1
+  7       -23/61440              -23/61440    1
+ 12       -61/30720              -61/30720    1
+ 21          7/5120                 7/1024    5
+flat Ward metric coefficient: 0
+flat Ward required row 21: 7/5120
+flat Ward longitudinal coefficient with printed row 21: 7/1280

@@ -1,0 +1,2358 @@
+{
+ "meta": {
+  "source": "sources/2611.02120v1-2.pdf (YTW26: Yesilyurt, Tsamis, Woodard, arXiv:2611.02120v1)",
+  "pdf_pages": {
+   "table1": 7,
+   "table5": 18,
+   "table6": 20,
+   "table7": 21,
+   "eq79": 16,
+   "eq12_13": 4,
+   "eq14_23": 5,
+   "eq37_39": 8
+  },
+  "symbols": {
+   "a": "a(eta) at x",
+   "ap": "a(eta') at x'",
+   "H": "Hubble constant",
+   "d0": "partial_0 (lower index) w.r.t. x",
+   "box": "partial^2 = eta^{ab} partial_a partial_b w.r.t. x",
+   "pi": "pi"
+  },
+  "operator_ordering": "All a, ap factors stand to the LEFT of all derivatives; derivatives (d0, box, and those inside D_i) act on f_j(x-x') with respect to the unprimed point (paper p.7 printed). Hence the coefficient strings can be treated as commutative polynomials in a, ap, H, d0, box. Strings keep the printed order even where a, ap are printed to the right of a derivative.",
+  "normalization": "-i[Sigma](x;x') = sum_i sum_j C_ij(a,a',partial) [D_i] f_j(x-x') (eq. 30). Each table entry is the coefficient of kappa^2 [D_i] f_j, i.e. C_ij = kappa^2 * (entry). Table 5 and Table 6 columns 'ln2' -> j=2, f_2 = ln^2(H^2 Dx^2/4); Table 5 column 'ln' and Table 7 -> j=3, f_3 = ln(H^2 Dx^2/4). Dx^2 = |x-x'|^2 - (|eta-eta'| - i eps)^2 (eq. 33). D = 4 for C_i2, C_i3.",
+  "cell_fields": "pieces = printed stacked fractions (outer_sign, numerator_printed with printed brackets, denominator, numerator_sympy); expr_sympy = sum of pieces as a sympy string; common_denominator = lcm of the printed denominators; numerator_over_common_denominator = expanded numerator over that lcm (may keep rational coefficients such as 3/2 where the printed numerator has internal fractions). The cell value is numerator_over_common_denominator / common_denominator.",
+  "rows_printed": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   9,
+   11,
+   12,
+   13,
+   14,
+   16,
+   18,
+   19,
+   21
+  ],
+  "rows_by_reflection": [
+   4,
+   6,
+   8,
+   10,
+   15,
+   17,
+   20
+  ],
+  "checksum_definition": "n_pieces = number of printed stacked fractions; n_distributed_terms = number of monomials obtained by distributing the printed bracket structure WITHOUT collecting like terms (computed from the parse tree with evaluate=False); n_expanded_monomials = number of distinct monomials in a, ap, H, d0, box after full expansion over the common denominator.",
+  "claim_labels": {
+   "transcription": "observed (read from page images; cross-checked against the PDF text layer)",
+   "derived rows": "derived (reflection relations (38)-(39) applied to printed rows)",
+   "symmetrization weight": "derived (from (24))",
+   "aH pairing": "observed regularity, not a stated rule"
+  }
+ },
+ "table1": {
+  "meta": {
+   "caption": "Table 1: The 21 basis tensors.",
+   "pdf_page": 7,
+   "printed_page": 6,
+   "symmetrization": "Paper (p.4 printed, below (15)): 'parenthesized indices are symmetrized'. The weight is not stated. Unit-strength (average) symmetrization, X^{(mu nu)} = (X^{mu nu}+X^{nu mu})/2, is DERIVED here from (24): 2 eta_{mu(rho} eta_{sigma)nu} must equal eta_{mu rho}eta_{sigma nu}+eta_{mu sigma}eta_{rho nu} for the first line of (24) to be the standard flat-space propagator tensor, as the text below (24) states. Label: derived.",
+   "metric_signature": "eta = diag(-1,+1,+1,+1) (from (1): ds^2 = a^2[-d eta^2 + dx.dx]); partial^mu = eta^{mu alpha} partial_alpha. [observed]",
+   "derivative_count_dim_D": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 1,
+    "7": 2,
+    "8": 2,
+    "9": 0,
+    "10": 1,
+    "11": 1,
+    "12": 2,
+    "13": 0,
+    "14": 1,
+    "15": 1,
+    "16": 2,
+    "17": 2,
+    "18": 2,
+    "19": 3,
+    "20": 3,
+    "21": 4
+   },
+   "reflection_partner": {
+    "3": 4,
+    "5": 6,
+    "7": 8,
+    "10": 11,
+    "14": 15,
+    "16": 17,
+    "19": 20
+   },
+   "self_reflective": [
+    1,
+    2,
+    9,
+    12,
+    13,
+    18,
+    21
+   ]
+  },
+  "rows": {
+   "1": {
+    "latex": "\\eta^{\\mu\\nu}\\eta^{\\rho\\sigma}",
+    "factors": [
+     [
+      "eta",
+      "mu",
+      "nu"
+     ],
+     [
+      "eta",
+      "rho",
+      "sigma"
+     ]
+    ],
+    "sym": []
+   },
+   "2": {
+    "latex": "\\eta^{\\mu(\\rho}\\eta^{\\sigma)\\nu}",
+    "factors": [
+     [
+      "eta",
+      "mu",
+      "rho"
+     ],
+     [
+      "eta",
+      "sigma",
+      "nu"
+     ]
+    ],
+    "sym": [
+     [
+      "rho",
+      "sigma"
+     ]
+    ]
+   },
+   "3": {
+    "latex": "\\eta^{\\mu\\nu}\\delta^{\\rho}_{\\ 0}\\delta^{\\sigma}_{\\ 0}",
+    "factors": [
+     [
+      "eta",
+      "mu",
+      "nu"
+     ],
+     [
+      "delta0",
+      "rho"
+     ],
+     [
+      "delta0",
+      "sigma"
+     ]
+    ],
+    "sym": []
+   },
+   "4": {
+    "latex": "\\delta^{\\mu}_{\\ 0}\\delta^{\\nu}_{\\ 0}\\eta^{\\rho\\sigma}",
+    "factors": [
+     [
+      "delta0",
+      "mu"
+     ],
+     [
+      "delta0",
+      "nu"
+     ],
+     [
+      "eta",
+      "rho",
+      "sigma"
+     ]
+    ],
+    "sym": []
+   },
+   "5": {
+    "latex": "\\eta^{\\mu\\nu}\\delta^{(\\rho}_{\\ 0}\\partial^{\\sigma)}",
+    "factors": [
+     [
+      "eta",
+      "mu",
+      "nu"
+     ],
+     [
+      "delta0",
+      "rho"
+     ],
+     [
+      "d",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "rho",
+      "sigma"
+     ]
+    ]
+   },
+   "6": {
+    "latex": "\\delta^{(\\mu}_{\\ 0}\\partial^{\\nu)}\\eta^{\\rho\\sigma}",
+    "factors": [
+     [
+      "delta0",
+      "mu"
+     ],
+     [
+      "d",
+      "nu"
+     ],
+     [
+      "eta",
+      "rho",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "mu",
+      "nu"
+     ]
+    ]
+   },
+   "7": {
+    "latex": "\\eta^{\\mu\\nu}\\partial^{\\rho}\\partial^{\\sigma}",
+    "factors": [
+     [
+      "eta",
+      "mu",
+      "nu"
+     ],
+     [
+      "d",
+      "rho"
+     ],
+     [
+      "d",
+      "sigma"
+     ]
+    ],
+    "sym": []
+   },
+   "8": {
+    "latex": "\\partial^{\\mu}\\partial^{\\nu}\\eta^{\\rho\\sigma}",
+    "factors": [
+     [
+      "d",
+      "mu"
+     ],
+     [
+      "d",
+      "nu"
+     ],
+     [
+      "eta",
+      "rho",
+      "sigma"
+     ]
+    ],
+    "sym": []
+   },
+   "9": {
+    "latex": "\\delta^{(\\mu}_{\\ 0}\\eta^{\\nu)(\\rho}\\delta^{\\sigma)}_{\\ 0}",
+    "factors": [
+     [
+      "delta0",
+      "mu"
+     ],
+     [
+      "eta",
+      "nu",
+      "rho"
+     ],
+     [
+      "delta0",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "mu",
+      "nu"
+     ],
+     [
+      "rho",
+      "sigma"
+     ]
+    ]
+   },
+   "10": {
+    "latex": "\\delta^{(\\mu}_{\\ 0}\\eta^{\\nu)(\\rho}\\partial^{\\sigma)}",
+    "factors": [
+     [
+      "delta0",
+      "mu"
+     ],
+     [
+      "eta",
+      "nu",
+      "rho"
+     ],
+     [
+      "d",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "mu",
+      "nu"
+     ],
+     [
+      "rho",
+      "sigma"
+     ]
+    ]
+   },
+   "11": {
+    "latex": "\\partial^{(\\mu}\\eta^{\\nu)(\\rho}\\delta^{\\sigma)}_{\\ 0}",
+    "factors": [
+     [
+      "d",
+      "mu"
+     ],
+     [
+      "eta",
+      "nu",
+      "rho"
+     ],
+     [
+      "delta0",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "mu",
+      "nu"
+     ],
+     [
+      "rho",
+      "sigma"
+     ]
+    ]
+   },
+   "12": {
+    "latex": "\\partial^{(\\mu}\\eta^{\\nu)(\\rho}\\partial^{\\sigma)}",
+    "factors": [
+     [
+      "d",
+      "mu"
+     ],
+     [
+      "eta",
+      "nu",
+      "rho"
+     ],
+     [
+      "d",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "mu",
+      "nu"
+     ],
+     [
+      "rho",
+      "sigma"
+     ]
+    ]
+   },
+   "13": {
+    "latex": "\\delta^{\\mu}_{\\ 0}\\delta^{\\nu}_{\\ 0}\\delta^{\\rho}_{\\ 0}\\delta^{\\sigma}_{\\ 0}",
+    "factors": [
+     [
+      "delta0",
+      "mu"
+     ],
+     [
+      "delta0",
+      "nu"
+     ],
+     [
+      "delta0",
+      "rho"
+     ],
+     [
+      "delta0",
+      "sigma"
+     ]
+    ],
+    "sym": []
+   },
+   "14": {
+    "latex": "\\delta^{\\mu}_{\\ 0}\\delta^{\\nu}_{\\ 0}\\delta^{(\\rho}_{\\ 0}\\partial^{\\sigma)}",
+    "factors": [
+     [
+      "delta0",
+      "mu"
+     ],
+     [
+      "delta0",
+      "nu"
+     ],
+     [
+      "delta0",
+      "rho"
+     ],
+     [
+      "d",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "rho",
+      "sigma"
+     ]
+    ]
+   },
+   "15": {
+    "latex": "\\delta^{(\\mu}_{\\ 0}\\partial^{\\nu)}\\delta^{\\rho}_{\\ 0}\\delta^{\\sigma}_{\\ 0}",
+    "factors": [
+     [
+      "delta0",
+      "mu"
+     ],
+     [
+      "d",
+      "nu"
+     ],
+     [
+      "delta0",
+      "rho"
+     ],
+     [
+      "delta0",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "mu",
+      "nu"
+     ]
+    ]
+   },
+   "16": {
+    "latex": "\\delta^{\\mu}_{\\ 0}\\delta^{\\nu}_{\\ 0}\\partial^{\\rho}\\partial^{\\sigma}",
+    "factors": [
+     [
+      "delta0",
+      "mu"
+     ],
+     [
+      "delta0",
+      "nu"
+     ],
+     [
+      "d",
+      "rho"
+     ],
+     [
+      "d",
+      "sigma"
+     ]
+    ],
+    "sym": []
+   },
+   "17": {
+    "latex": "\\partial^{\\mu}\\partial^{\\nu}\\delta^{\\rho}_{\\ 0}\\delta^{\\sigma}_{\\ 0}",
+    "factors": [
+     [
+      "d",
+      "mu"
+     ],
+     [
+      "d",
+      "nu"
+     ],
+     [
+      "delta0",
+      "rho"
+     ],
+     [
+      "delta0",
+      "sigma"
+     ]
+    ],
+    "sym": []
+   },
+   "18": {
+    "latex": "\\delta^{(\\mu}_{\\ 0}\\partial^{\\nu)}\\delta^{(\\rho}_{\\ 0}\\partial^{\\sigma)}",
+    "factors": [
+     [
+      "delta0",
+      "mu"
+     ],
+     [
+      "d",
+      "nu"
+     ],
+     [
+      "delta0",
+      "rho"
+     ],
+     [
+      "d",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "mu",
+      "nu"
+     ],
+     [
+      "rho",
+      "sigma"
+     ]
+    ]
+   },
+   "19": {
+    "latex": "\\delta^{(\\mu}_{\\ 0}\\partial^{\\nu)}\\partial^{\\rho}\\partial^{\\sigma}",
+    "factors": [
+     [
+      "delta0",
+      "mu"
+     ],
+     [
+      "d",
+      "nu"
+     ],
+     [
+      "d",
+      "rho"
+     ],
+     [
+      "d",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "mu",
+      "nu"
+     ]
+    ]
+   },
+   "20": {
+    "latex": "\\partial^{\\mu}\\partial^{\\nu}\\delta^{(\\rho}_{\\ 0}\\partial^{\\sigma)}",
+    "factors": [
+     [
+      "d",
+      "mu"
+     ],
+     [
+      "d",
+      "nu"
+     ],
+     [
+      "delta0",
+      "rho"
+     ],
+     [
+      "d",
+      "sigma"
+     ]
+    ],
+    "sym": [
+     [
+      "rho",
+      "sigma"
+     ]
+    ]
+   },
+   "21": {
+    "latex": "\\partial^{\\mu}\\partial^{\\nu}\\partial^{\\rho}\\partial^{\\sigma}",
+    "factors": [
+     [
+      "d",
+      "mu"
+     ],
+     [
+      "d",
+      "nu"
+     ],
+     [
+      "d",
+      "rho"
+     ],
+     [
+      "d",
+      "sigma"
+     ]
+    ],
+    "sym": []
+   }
+  }
+ },
+ "table5": {
+  "ln2": {
+   "1": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "[box**4+4*(a-ap)*H*d0*box**3+40*a*ap*H**2*box**3]",
+      "denominator": "2**13*3*pi**4",
+      "numerator_sympy": "(box**4+4*(a-ap)*H*d0*box**3+40*a*ap*H**2*box**3)"
+     },
+     {
+      "outer_sign": "+",
+      "numerator_printed": "[(6*a**2-16*a*ap+6*ap**2)*H**2*d0**2*box**2-12*(a*ap)**2*H**4*box**2]",
+      "denominator": "2**13*3*pi**4",
+      "numerator_sympy": "((6*a**2-16*a*ap+6*ap**2)*H**2*d0**2*box**2-12*(a*ap)**2*H**4*box**2)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(-1)*((box**4+4*(a-ap)*H*d0*box**3+40*a*ap*H**2*box**3))/(2**13*3*pi**4) + (1)*(((6*a**2-16*a*ap+6*ap**2)*H**2*d0**2*box**2-12*(a*ap)**2*H**4*box**2))/(2**13*3*pi**4)",
+    "common_denominator": "24576*pi**4",
+    "numerator_over_common_denominator": "-12*H**4*a**2*ap**2*box**2 + 6*H**2*a**2*box**2*d0**2 - 40*H**2*a*ap*box**3 - 16*H**2*a*ap*box**2*d0**2 + 6*H**2*ap**2*box**2*d0**2 - 4*H*a*box**3*d0 + 4*H*ap*box**3*d0 - box**4",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 8,
+     "n_expanded_monomials": 8
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "2": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "[box**4+4*(a-ap)*H*d0*box**3-6*(a-ap)**2*H**2*box**3]",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "(box**4+4*(a-ap)*H*d0*box**3-6*(a-ap)**2*H**2*box**3)"
+     },
+     {
+      "outer_sign": "+",
+      "numerator_printed": "[24*a*ap*H**2*d0**2*box**2-24*a*ap*(a-ap)*H**3*d0*box**2-60*(a*ap)**2*H**4*box**2]",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "(24*a*ap*H**2*d0**2*box**2-24*a*ap*(a-ap)*H**3*d0*box**2-60*(a*ap)**2*H**4*box**2)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(-1)*((box**4+4*(a-ap)*H*d0*box**3-6*(a-ap)**2*H**2*box**3))/(2**11*3*pi**4) + (1)*((24*a*ap*H**2*d0**2*box**2-24*a*ap*(a-ap)*H**3*d0*box**2-60*(a*ap)**2*H**4*box**2))/(2**11*3*pi**4)",
+    "common_denominator": "6144*pi**4",
+    "numerator_over_common_denominator": "-60*H**4*a**2*ap**2*box**2 - 24*H**3*a**2*ap*box**2*d0 + 24*H**3*a*ap**2*box**2*d0 + 6*H**2*a**2*box**3 - 12*H**2*a*ap*box**3 + 24*H**2*a*ap*box**2*d0**2 + 6*H**2*ap**2*box**3 - 4*H*a*box**3*d0 + 4*H*ap*box**3*d0 - box**4",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 11,
+     "n_expanded_monomials": 10
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "3": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "[a*(3*a-13*ap)*H**2*box**3+3*a*ap*(3*a+ap)*H**3*d0*box**2-3*(a*ap)**2*H**4*box**2]",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "(a*(3*a-13*ap)*H**2*box**3+3*a*ap*(3*a+ap)*H**3*d0*box**2-3*(a*ap)**2*H**4*box**2)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((a*(3*a-13*ap)*H**2*box**3+3*a*ap*(3*a+ap)*H**3*d0*box**2-3*(a*ap)**2*H**4*box**2))/(2**11*3*pi**4)",
+    "common_denominator": "6144*pi**4",
+    "numerator_over_common_denominator": "-3*H**4*a**2*ap**2*box**2 + 9*H**3*a**2*ap*box**2*d0 + 3*H**3*a*ap**2*box**2*d0 + 3*H**2*a**2*box**3 - 13*H**2*a*ap*box**3",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 5,
+     "n_expanded_monomials": 5
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "5": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "[(4*a-6*ap)*H*box**3-(3*a**2-4*a*ap+3*ap**2)*H**2*d0*box**2+6*a**2*ap*H**3*box**2]",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "((4*a-6*ap)*H*box**3-(3*a**2-4*a*ap+3*ap**2)*H**2*d0*box**2+6*a**2*ap*H**3*box**2)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(((4*a-6*ap)*H*box**3-(3*a**2-4*a*ap+3*ap**2)*H**2*d0*box**2+6*a**2*ap*H**3*box**2))/(2**11*3*pi**4)",
+    "common_denominator": "6144*pi**4",
+    "numerator_over_common_denominator": "6*H**3*a**2*ap*box**2 - 3*H**2*a**2*box**2*d0 + 4*H**2*a*ap*box**2*d0 - 3*H**2*ap**2*box**2*d0 + 4*H*a*box**3 - 6*H*ap*box**3",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 6,
+     "n_expanded_monomials": 6
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "7": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "[3*box**3-(6*a-8*ap)*H*d0*box**2+12*ap**2*H**2*box**2]",
+      "denominator": "2**12*3*pi**4",
+      "numerator_sympy": "(3*box**3-(6*a-8*ap)*H*d0*box**2+12*ap**2*H**2*box**2)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((3*box**3-(6*a-8*ap)*H*d0*box**2+12*ap**2*H**2*box**2))/(2**12*3*pi**4)",
+    "common_denominator": "12288*pi**4",
+    "numerator_over_common_denominator": "12*H**2*ap**2*box**2 - 6*H*a*box**2*d0 + 8*H*ap*box**2*d0 + 3*box**3",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 4,
+     "n_expanded_monomials": 4
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "9": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "[(3*a**2+4*a*ap+3*ap**2)*H**2*box**3-6*a*ap*(a-ap)*H**3*d0*box**2+54*(a*ap)**2*H**4*box**2",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "(3*a**2+4*a*ap+3*ap**2)*H**2*box**3-6*a*ap*(a-ap)*H**3*d0*box**2+54*(a*ap)**2*H**4*box**2",
+      "override": {
+       "kind": "typographic_unbalanced_bracket",
+       "note": "Printed numerator opens '[' and never closes it. Dropping the unmatched '[' is the only reading; it does not change the value (the bracket would enclose the whole numerator).",
+       "alternatives": {}
+      }
+     }
+    ],
+    "notes": [
+     "piece 0: typographic_unbalanced_bracket: Printed numerator opens '[' and never closes it. Dropping the unmatched '[' is the only reading; it does not change the value (the bracket would enclose the whole numerator)."
+    ],
+    "expr_sympy": "(-1)*((3*a**2+4*a*ap+3*ap**2)*H**2*box**3-6*a*ap*(a-ap)*H**3*d0*box**2+54*(a*ap)**2*H**4*box**2)/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "-54*H**4*a**2*ap**2*box**2 + 6*H**3*a**2*ap*box**2*d0 - 6*H**3*a*ap**2*box**2*d0 - 3*H**2*a**2*box**3 - 4*H**2*a*ap*box**3 - 3*H**2*ap**2*box**3",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 6,
+     "n_expanded_monomials": 6
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "11": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "[(a+ap)*H*box**3-2*(7*a-3*ap)*ap*H**2*d0*box**2+2*a*ap*(a-ap)*H**3*box**2]",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "((a+ap)*H*box**3-2*(7*a-3*ap)*ap*H**2*d0*box**2+2*a*ap*(a-ap)*H**3*box**2)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(((a+ap)*H*box**3-2*(7*a-3*ap)*ap*H**2*d0*box**2+2*a*ap*(a-ap)*H**3*box**2))/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "2*H**3*a**2*ap*box**2 - 2*H**3*a*ap**2*box**2 - 14*H**2*a*ap*box**2*d0 + 6*H**2*ap**2*box**2*d0 + H*a*box**3 + H*ap*box**3",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 6,
+     "n_expanded_monomials": 6
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "12": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "[box**3+12*(a-ap)*H*d0*box**2-6*(a-ap)**2*H**2*box**2]",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "(box**3+12*(a-ap)*H*d0*box**2-6*(a-ap)**2*H**2*box**2)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((box**3+12*(a-ap)*H*d0*box**2-6*(a-ap)**2*H**2*box**2))/(2**11*3*pi**4)",
+    "common_denominator": "6144*pi**4",
+    "numerator_over_common_denominator": "-6*H**2*a**2*box**2 + 12*H**2*a*ap*box**2 - 6*H**2*ap**2*box**2 + 12*H*a*box**2*d0 - 12*H*ap*box**2*d0 + box**3",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 7,
+     "n_expanded_monomials": 6
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "13": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "7*(a*ap)**2*H**4*box**2",
+      "denominator": "2**9*pi**4",
+      "numerator_sympy": "7*(a*ap)**2*H**4*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(-1)*(7*(a*ap)**2*H**4*box**2)/(2**9*pi**4)",
+    "common_denominator": "512*pi**4",
+    "numerator_over_common_denominator": "-7*H**4*a**2*ap**2*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 1,
+     "n_expanded_monomials": 1
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "14": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "a*ap*(a-ap)*H**3*box**2",
+      "denominator": "2**10*pi**4",
+      "numerator_sympy": "a*ap*(a-ap)*H**3*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(a*ap*(a-ap)*H**3*box**2)/(2**10*pi**4)",
+    "common_denominator": "1024*pi**4",
+    "numerator_over_common_denominator": "H**3*a**2*ap*box**2 - H**3*a*ap**2*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 2,
+     "n_expanded_monomials": 2
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "16": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "3*a*ap*H**2*box**2",
+      "denominator": "2**10*pi**4",
+      "numerator_sympy": "3*a*ap*H**2*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(3*a*ap*H**2*box**2)/(2**10*pi**4)",
+    "common_denominator": "1024*pi**4",
+    "numerator_over_common_denominator": "3*H**2*a*ap*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 1,
+     "n_expanded_monomials": 1
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "18": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "(3*a**2-8*a*ap+3*ap**2)*H**2*box**2",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "(3*a**2-8*a*ap+3*ap**2)*H**2*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(-1)*((3*a**2-8*a*ap+3*ap**2)*H**2*box**2)/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "-3*H**2*a**2*box**2 + 8*H**2*a*ap*box**2 - 3*H**2*ap**2*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 3,
+     "n_expanded_monomials": 3
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "19": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "[(2*ap-3*a)*H]*box**2",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "((2*ap-3*a)*H)*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(((2*ap-3*a)*H)*box**2)/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "-3*H*a*box**2 + 2*H*ap*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 2,
+     "n_expanded_monomials": 2
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 5,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "21": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "box**2",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(-1)*(box**2)/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "-box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 1,
+     "n_expanded_monomials": 1
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 4,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   }
+  },
+  "ln": {
+   "1": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "-3*a**2*ap**2*H**4*box*d0**2+3/2*a*ap**2*H**3*box*d0**3-3/2*a**2*ap*H**3*box*d0**3+(-3/4*a**2*H**2+5*a*ap*H**2-3/4*H**2*ap**2)*box**2*d0**2",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "-3*a**2*ap**2*H**4*box*d0**2+3/2*a*ap**2*H**3*box*d0**3-3/2*a**2*ap*H**3*box*d0**3+(-3/4*a**2*H**2+5*a*ap*H**2-3/4*H**2*ap**2)*box**2*d0**2"
+     },
+     {
+      "outer_sign": "+",
+      "numerator_printed": "(3/2*a*ap**2*H**3-3/2*a**2*ap)*H**3*box**2*d0+(1/2*a*H-1/2*ap*H)*box**3*d0-6*a**2*ap**2*H**4*d0**4+(3/2*a**2*ap**2*H**4+8*a*ap*H**2*box+7/8*box**2)*box**2",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(3/2*a*ap**2*H**3-3/2*a**2*ap)*H**3*box**2*d0+(1/2*a*H-1/2*ap*H)*box**3*d0-6*a**2*ap**2*H**4*d0**4+(3/2*a**2*ap**2*H**4+8*a*ap*H**2*box+7/8*box**2)*box**2",
+      "override": {
+       "kind": "apparent_misprint_extra_factor",
+       "note": "APPARENT MISPRINT: the printed term (3/2 aa'^2 H^3 - 3/2 a^2 a')H^3 d^4 d_0 carries H^3 twice; its first part has mass dimension 11 (required 8) and H-degree 6 vs a-degree 3. The literal printed reading is kept as the main expression. Alternative 'inner_H3_absent' drops the inner H^3; it is dimensionally consistent AND makes the self-reflective row 1 exactly reflection symmetric (see self_reflection_diagnostic), two checks independent of any physics target.",
+       "alternatives": {
+        "inner_H3_absent": "(3/2*a*ap**2-3/2*a**2*ap)*H**3*box**2*d0+(1/2*a*H-1/2*ap*H)*box**3*d0-6*a**2*ap**2*H**4*d0**4+(3/2*a**2*ap**2*H**4+8*a*ap*H**2*box+7/8*box**2)*box**2"
+       }
+      }
+     }
+    ],
+    "notes": [
+     "piece 1: apparent_misprint_extra_factor: APPARENT MISPRINT: the printed term (3/2 aa'^2 H^3 - 3/2 a^2 a')H^3 d^4 d_0 carries H^3 twice; its first part has mass dimension 11 (required 8) and H-degree 6 vs a-degree 3. The literal printed reading is kept as the main expression. Alternative 'inner_H3_absent' drops the inner H^3; it is dimensionally consistent AND makes the self-reflective row 1 exactly reflection symmetric (see self_reflection_diagnostic), two checks independent of any physics target."
+    ],
+    "expr_sympy": "(1)*(-3*a**2*ap**2*H**4*box*d0**2+3/2*a*ap**2*H**3*box*d0**3-3/2*a**2*ap*H**3*box*d0**3+(-3/4*a**2*H**2+5*a*ap*H**2-3/4*H**2*ap**2)*box**2*d0**2)/(2**9*3*pi**4) + (1)*((3/2*a*ap**2*H**3-3/2*a**2*ap)*H**3*box**2*d0+(1/2*a*H-1/2*ap*H)*box**3*d0-6*a**2*ap**2*H**4*d0**4+(3/2*a**2*ap**2*H**4+8*a*ap*H**2*box+7/8*box**2)*box**2)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "3*H**6*a*ap**2*box**2*d0/2 + 3*H**4*a**2*ap**2*box**2/2 - 3*H**4*a**2*ap**2*box*d0**2 - 6*H**4*a**2*ap**2*d0**4 - 3*H**3*a**2*ap*box**2*d0/2 - 3*H**3*a**2*ap*box*d0**3/2 + 3*H**3*a*ap**2*box*d0**3/2 - 3*H**2*a**2*box**2*d0**2/4 + 8*H**2*a*ap*box**3 + 5*H**2*a*ap*box**2*d0**2 - 3*H**2*ap**2*box**2*d0**2/4 + H*a*box**3*d0/2 - H*ap*box**3*d0/2 + 7*box**4/8",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 14,
+     "n_expanded_monomials": 14
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [
+      "3*H**6*a*ap**2*box**2*d0/2"
+     ],
+     "aH_pairing_violations_per_piece": [
+      "3*H**6*a*ap**2*box**2*d0/2"
+     ]
+    },
+    "alternative_readings": {
+     "inner_H3_absent": {
+      "piece": 1,
+      "numerator_sympy": "(3/2*a*ap**2-3/2*a**2*ap)*H**3*box**2*d0+(1/2*a*H-1/2*ap*H)*box**3*d0-6*a**2*ap**2*H**4*d0**4+(3/2*a**2*ap**2*H**4+8*a*ap*H**2*box+7/8*box**2)*box**2",
+      "numerator_over_common_denominator": "3*H**4*a**2*ap**2*box**2/2 - 3*H**4*a**2*ap**2*box*d0**2 - 6*H**4*a**2*ap**2*d0**4 - 3*H**3*a**2*ap*box**2*d0/2 - 3*H**3*a**2*ap*box*d0**3/2 + 3*H**3*a*ap**2*box**2*d0/2 + 3*H**3*a*ap**2*box*d0**3/2 - 3*H**2*a**2*box**2*d0**2/4 + 8*H**2*a*ap*box**3 + 5*H**2*a*ap*box**2*d0**2 - 3*H**2*ap**2*box**2*d0**2/4 + H*a*box**3*d0/2 - H*ap*box**3*d0/2 + 7*box**4/8",
+      "n_expanded_monomials": 14,
+      "mass_dimension_violations": [],
+      "aH_pairing_violations": []
+     }
+    }
+   },
+   "2": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(16*a**2*box*H**3*ap-16*a*box*H**3*ap**2-36*a**2*ap**2*H**4*d0-12*a*ap*H**2*box*d0)*box*d0",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(16*a**2*box*H**3*ap-16*a*box*H**3*ap**2-36*a**2*ap**2*H**4*d0-12*a*ap*H**2*box*d0)*box*d0"
+     },
+     {
+      "outer_sign": "+",
+      "numerator_printed": "(+14*a**2*ap**2*H**4-2*ap*H*box*d0+2*a*H*box*d0+8*a*ap*H**2*box-3*ap**2*H**2*box-3*a**2*H**2*box+box**2/2)*box**2",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(+14*a**2*ap**2*H**4-2*ap*H*box*d0+2*a*H*box*d0+8*a*ap*H**2*box-3*ap**2*H**2*box-3*a**2*H**2*box+box**2/2)*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((16*a**2*box*H**3*ap-16*a*box*H**3*ap**2-36*a**2*ap**2*H**4*d0-12*a*ap*H**2*box*d0)*box*d0)/(2**9*3*pi**4) + (1)*((+14*a**2*ap**2*H**4-2*ap*H*box*d0+2*a*H*box*d0+8*a*ap*H**2*box-3*ap**2*H**2*box-3*a**2*H**2*box+box**2/2)*box**2)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "14*H**4*a**2*ap**2*box**2 - 36*H**4*a**2*ap**2*box*d0**2 + 16*H**3*a**2*ap*box**2*d0 - 16*H**3*a*ap**2*box**2*d0 - 3*H**2*a**2*box**3 + 8*H**2*a*ap*box**3 - 12*H**2*a*ap*box**2*d0**2 - 3*H**2*ap**2*box**3 + 2*H*a*box**3*d0 - 2*H*ap*box**3*d0 + box**4/2",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 11,
+     "n_expanded_monomials": 11
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "3": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(-13/2*a**2*ap*H**3*box-6*a*ap**2*H**3*box+6*a**2*ap**2*H**4*d0)*box*d0+(9/2*a**2*ap**2*H**4+13/2*a*ap*H**2*box-3/2*a**2*H**2*box)*box**2",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(-13/2*a**2*ap*H**3*box-6*a*ap**2*H**3*box+6*a**2*ap**2*H**4*d0)*box*d0+(9/2*a**2*ap**2*H**4+13/2*a*ap*H**2*box-3/2*a**2*H**2*box)*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((-13/2*a**2*ap*H**3*box-6*a*ap**2*H**3*box+6*a**2*ap**2*H**4*d0)*box*d0+(9/2*a**2*ap**2*H**4+13/2*a*ap*H**2*box-3/2*a**2*H**2*box)*box**2)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "9*H**4*a**2*ap**2*box**2/2 + 6*H**4*a**2*ap**2*box*d0**2 - 13*H**3*a**2*ap*box**2*d0/2 - 6*H**3*a*ap**2*box**2*d0 - 3*H**2*a**2*box**3/2 + 13*H**2*a*ap*box**3/2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 6,
+     "n_expanded_monomials": 6
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "5": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(+3*a**2*ap**2*H**4+3*a**2*ap*H**3*d0+3*a*ap**2*H**3*d0-2*a*ap*H**2*box+3/2*ap**2*H**2*box+3/2*a**2*H**2*box)*box*d0",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(+3*a**2*ap**2*H**4+3*a**2*ap*H**3*d0+3*a*ap**2*H**3*d0-2*a*ap*H**2*box+3/2*ap**2*H**2*box+3/2*a**2*H**2*box)*box*d0"
+     },
+     {
+      "outer_sign": "+",
+      "numerator_printed": "12*a**2*H**4*ap**2*d0**3-(8*a**2*ap*H**3+15/2*a*ap**2*H**3+3*H*ap*box-2*a*H*box)*box**2",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "12*a**2*H**4*ap**2*d0**3-(8*a**2*ap*H**3+15/2*a*ap**2*H**3+3*H*ap*box-2*a*H*box)*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((+3*a**2*ap**2*H**4+3*a**2*ap*H**3*d0+3*a*ap**2*H**3*d0-2*a*ap*H**2*box+3/2*ap**2*H**2*box+3/2*a**2*H**2*box)*box*d0)/(2**9*3*pi**4) + (1)*(12*a**2*H**4*ap**2*d0**3-(8*a**2*ap*H**3+15/2*a*ap**2*H**3+3*H*ap*box-2*a*H*box)*box**2)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "3*H**4*a**2*ap**2*box*d0 + 12*H**4*a**2*ap**2*d0**3 - 8*H**3*a**2*ap*box**2 + 3*H**3*a**2*ap*box*d0**2 - 15*H**3*a*ap**2*box**2/2 + 3*H**3*a*ap**2*box*d0**2 + 3*H**2*a**2*box**2*d0/2 - 2*H**2*a*ap*box**2*d0 + 3*H**2*ap**2*box**2*d0/2 + 2*H*a*box**3 - 3*H*ap*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 11,
+     "n_expanded_monomials": 11
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "7": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(6*a**2*ap*H**3-6*a*ap**2*H**3-3*a*ap*H**2*d0-2*ap*H*box+3/2*a*H*box)*box*d0+12*a**2*ap**2*H**4*d0**2",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(6*a**2*ap*H**3-6*a*ap**2*H**3-3*a*ap*H**2*d0-2*ap*H*box+3/2*a*H*box)*box*d0+12*a**2*ap**2*H**4*d0**2"
+     },
+     {
+      "outer_sign": "+",
+      "numerator_printed": "(3*a**2*ap**2*H**4-3*a*ap*H**2*box-3/2*ap**2*H**2*box-3/4*box**2)*box",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(3*a**2*ap**2*H**4-3*a*ap*H**2*box-3/2*ap**2*H**2*box-3/4*box**2)*box"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((6*a**2*ap*H**3-6*a*ap**2*H**3-3*a*ap*H**2*d0-2*ap*H*box+3/2*a*H*box)*box*d0+12*a**2*ap**2*H**4*d0**2)/(2**9*3*pi**4) + (1)*((3*a**2*ap**2*H**4-3*a*ap*H**2*box-3/2*ap**2*H**2*box-3/4*box**2)*box)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "3*H**4*a**2*ap**2*box + 12*H**4*a**2*ap**2*d0**2 + 6*H**3*a**2*ap*box*d0 - 6*H**3*a*ap**2*box*d0 - 3*H**2*a*ap*box**2 - 3*H**2*a*ap*box*d0**2 - 3*H**2*ap**2*box**2/2 + 3*H*a*box**2*d0/2 - 2*H*ap*box**2*d0 - 3*box**3/4",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 10,
+     "n_expanded_monomials": 10
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "9": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(-16*a**2*ap*d0+16*a*ap**2*d0-2*a**2*ap**2*H+24*a**3*ap*H+24*a*ap**3*H)*H**3*box**2 (6*a*ap+3*ap**2+3*a**2)*H**2*box**3",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(-16*a**2*ap*d0+16*a*ap**2*d0-2*a**2*ap**2*H+24*a**3*ap*H+24*a*ap**3*H)*H**3*box**2*(6*a*ap+3*ap**2+3*a**2)*H**2*box**3",
+      "override": {
+       "kind": "apparent_misprint_missing_operator",
+       "note": "APPARENT MISPRINT: no binary operator is printed between '...)H^3 d^4' and '(6aa'+3a'^2+3a^2)H^2 d^6' (the PDF text layer also has none). The literal juxtaposition (product) has mass dimension 16 instead of the required 8 and is not a valid reading; '+' or '-' are both dimensionally consistent. Not resolved here.",
+       "alternatives": {
+        "plus": "(-16*a**2*ap*d0+16*a*ap**2*d0-2*a**2*ap**2*H+24*a**3*ap*H+24*a*ap**3*H)*H**3*box**2+(6*a*ap+3*ap**2+3*a**2)*H**2*box**3",
+        "minus": "(-16*a**2*ap*d0+16*a*ap**2*d0-2*a**2*ap**2*H+24*a**3*ap*H+24*a*ap**3*H)*H**3*box**2-(6*a*ap+3*ap**2+3*a**2)*H**2*box**3"
+       }
+      }
+     }
+    ],
+    "notes": [
+     "piece 0: apparent_misprint_missing_operator: APPARENT MISPRINT: no binary operator is printed between '...)H^3 d^4' and '(6aa'+3a'^2+3a^2)H^2 d^6' (the PDF text layer also has none). The literal juxtaposition (product) has mass dimension 16 instead of the required 8 and is not a valid reading; '+' or '-' are both dimensionally consistent. Not resolved here."
+    ],
+    "expr_sympy": "(1)*((-16*a**2*ap*d0+16*a*ap**2*d0-2*a**2*ap**2*H+24*a**3*ap*H+24*a*ap**3*H)*H**3*box**2*(6*a*ap+3*ap**2+3*a**2)*H**2*box**3)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "72*H**6*a**5*ap*box**5 + 138*H**6*a**4*ap**2*box**5 + 132*H**6*a**3*ap**3*box**5 + 138*H**6*a**2*ap**4*box**5 + 72*H**6*a*ap**5*box**5 - 48*H**5*a**4*ap*box**5*d0 - 48*H**5*a**3*ap**2*box**5*d0 + 48*H**5*a**2*ap**3*box**5*d0 + 48*H**5*a*ap**4*box**5*d0",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 15,
+     "n_expanded_monomials": 9
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [
+      "72*H**6*a**5*ap*box**5",
+      "138*H**6*a**4*ap**2*box**5",
+      "-48*H**5*a**4*ap*box**5*d0",
+      "132*H**6*a**3*ap**3*box**5",
+      "-48*H**5*a**3*ap**2*box**5*d0",
+      "138*H**6*a**2*ap**4*box**5",
+      "48*H**5*a**2*ap**3*box**5*d0",
+      "72*H**6*a*ap**5*box**5",
+      "48*H**5*a*ap**4*box**5*d0"
+     ],
+     "aH_pairing_violations_per_piece": []
+    },
+    "alternative_readings": {
+     "plus": {
+      "piece": 0,
+      "numerator_sympy": "(-16*a**2*ap*d0+16*a*ap**2*d0-2*a**2*ap**2*H+24*a**3*ap*H+24*a*ap**3*H)*H**3*box**2+(6*a*ap+3*ap**2+3*a**2)*H**2*box**3",
+      "numerator_over_common_denominator": "24*H**4*a**3*ap*box**2 - 2*H**4*a**2*ap**2*box**2 + 24*H**4*a*ap**3*box**2 - 16*H**3*a**2*ap*box**2*d0 + 16*H**3*a*ap**2*box**2*d0 + 3*H**2*a**2*box**3 + 6*H**2*a*ap*box**3 + 3*H**2*ap**2*box**3",
+      "n_expanded_monomials": 8,
+      "mass_dimension_violations": [],
+      "aH_pairing_violations": []
+     },
+     "minus": {
+      "piece": 0,
+      "numerator_sympy": "(-16*a**2*ap*d0+16*a*ap**2*d0-2*a**2*ap**2*H+24*a**3*ap*H+24*a*ap**3*H)*H**3*box**2-(6*a*ap+3*ap**2+3*a**2)*H**2*box**3",
+      "numerator_over_common_denominator": "24*H**4*a**3*ap*box**2 - 2*H**4*a**2*ap**2*box**2 + 24*H**4*a*ap**3*box**2 - 16*H**3*a**2*ap*box**2*d0 + 16*H**3*a*ap**2*box**2*d0 - 3*H**2*a**2*box**3 - 6*H**2*a*ap*box**3 - 3*H**2*ap**2*box**3",
+      "n_expanded_monomials": 8,
+      "mass_dimension_violations": [],
+      "aH_pairing_violations": []
+     }
+    }
+   },
+   "11": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(42*a**2*ap**2*H**4+10*a*ap*H**2*box-6*ap**2*H**2*box)*box*d0+(-9*a**2*ap*H**3+33*a*ap**2*H**3+ap*H*box+a*H*box)*box**2",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(42*a**2*ap**2*H**4+10*a*ap*H**2*box-6*ap**2*H**2*box)*box*d0+(-9*a**2*ap*H**3+33*a*ap**2*H**3+ap*H*box+a*H*box)*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((42*a**2*ap**2*H**4+10*a*ap*H**2*box-6*ap**2*H**2*box)*box*d0+(-9*a**2*ap*H**3+33*a*ap**2*H**3+ap*H*box+a*H*box)*box**2)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "42*H**4*a**2*ap**2*box*d0 - 9*H**3*a**2*ap*box**2 + 33*H**3*a*ap**2*box**2 + 10*H**2*a*ap*box**2*d0 - 6*H**2*ap**2*box**2*d0 + H*a*box**3 + H*ap*box**3",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 7,
+     "n_expanded_monomials": 7
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "12": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(-18*a**2*ap*H**2+18*a*ap**2*H**2+6*ap*box-6*a*box)*H*box*d0",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "(-18*a**2*ap*H**2+18*a*ap**2*H**2+6*ap*box-6*a*box)*H*box*d0"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "(+24*a**2*H**4*ap**2-18*a*ap*H**2*box+3*ap**2*box*H**2+3*a**2*H**2*box-1/2*box**2)*box",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "(+24*a**2*H**4*ap**2-18*a*ap*H**2*box+3*ap**2*box*H**2+3*a**2*H**2*box-1/2*box**2)*box"
+     }
+    ],
+    "notes": [
+     "piece 1: no operator printed in front of this stacked fraction; read as '+' (sum)"
+    ],
+    "expr_sympy": "(1)*((-18*a**2*ap*H**2+18*a*ap**2*H**2+6*ap*box-6*a*box)*H*box*d0)/(2**10*3*pi**4) + (1)*((+24*a**2*H**4*ap**2-18*a*ap*H**2*box+3*ap**2*box*H**2+3*a**2*H**2*box-1/2*box**2)*box)/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "24*H**4*a**2*ap**2*box - 18*H**3*a**2*ap*box*d0 + 18*H**3*a*ap**2*box*d0 + 3*H**2*a**2*box**2 - 18*H**2*a*ap*box**2 + 3*H**2*ap**2*box**2 - 6*H*a*box**2*d0 + 6*H*ap*box**2*d0 - box**3/2",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 9,
+     "n_expanded_monomials": 9
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "13": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(26*a**2*ap**2+24*a**3*ap+24*a*ap**3)*H**4*box**2",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(26*a**2*ap**2+24*a**3*ap+24*a*ap**3)*H**4*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((26*a**2*ap**2+24*a**3*ap+24*a*ap**3)*H**4*box**2)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "24*H**4*a**3*ap*box**2 + 26*H**4*a**2*ap**2*box**2 + 24*H**4*a*ap**3*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 3,
+     "n_expanded_monomials": 3
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "14": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "-12*a**2*ap**2*H**4*box*d0-16*a**2*ap*H**3*box**2+6*a*ap**2*H**3*box**2",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "-12*a**2*ap**2*H**4*box*d0-16*a**2*ap*H**3*box**2+6*a*ap**2*H**3*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(-12*a**2*ap**2*H**4*box*d0-16*a**2*ap*H**3*box**2+6*a*ap**2*H**3*box**2)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "-12*H**4*a**2*ap**2*box*d0 - 16*H**3*a**2*ap*box**2 + 6*H**3*a*ap**2*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 3,
+     "n_expanded_monomials": 3
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "16": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "-18*a**2*box*H**4*ap**2-9*a*box**2*H**2*ap",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "-18*a**2*box*H**4*ap**2-9*a*box**2*H**2*ap"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(-18*a**2*box*H**4*ap**2-9*a*box**2*H**2*ap)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "-18*H**4*a**2*ap**2*box - 9*H**2*a*ap*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 2,
+     "n_expanded_monomials": 2
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "18": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(6*a**2*ap*d0-6*a*ap**2*d0+12*a**2*ap**2*H)*H**3*box-24*a**2*H**4*ap**2*d0**2+(-12*a*ap+3*ap**2+3*a**2)*H**2*box**2",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(6*a**2*ap*d0-6*a*ap**2*d0+12*a**2*ap**2*H)*H**3*box-24*a**2*H**4*ap**2*d0**2+(-12*a*ap+3*ap**2+3*a**2)*H**2*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((6*a**2*ap*d0-6*a*ap**2*d0+12*a**2*ap**2*H)*H**3*box-24*a**2*H**4*ap**2*d0**2+(-12*a*ap+3*ap**2+3*a**2)*H**2*box**2)/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "12*H**4*a**2*ap**2*box - 24*H**4*a**2*ap**2*d0**2 + 6*H**3*a**2*ap*box*d0 - 6*H**3*a*ap**2*box*d0 + 3*H**2*a**2*box**2 - 12*H**2*a*ap*box**2 + 3*H**2*ap**2*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 7,
+     "n_expanded_monomials": 7
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "19": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "[(3*a-2*ap)*H*box**2+6*a*ap*H**2*d0*box+6*a*ap*(2*a-ap)*H**3*box-24*(a*ap)**2*H**4*d0]",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "((3*a-2*ap)*H*box**2+6*a*ap*H**2*d0*box+6*a*ap*(2*a-ap)*H**3*box-24*(a*ap)**2*H**4*d0)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(((3*a-2*ap)*H*box**2+6*a*ap*H**2*d0*box+6*a*ap*(2*a-ap)*H**3*box-24*(a*ap)**2*H**4*d0))/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "-24*H**4*a**2*ap**2*d0 + 12*H**3*a**2*ap*box - 6*H**3*a*ap**2*box + 6*H**2*a*ap*box*d0 + 3*H*a*box**2 - 2*H*ap*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 6,
+     "n_expanded_monomials": 6
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 5,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "21": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "[box**2+12*a*ap*H**2*box-24*(a*ap)**2*H**4]",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(box**2+12*a*ap*H**2*box-24*(a*ap)**2*H**4)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((box**2+12*a*ap*H**2*box-24*(a*ap)**2*H**4))/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "-24*H**4*a**2*ap**2 + 12*H**2*a*ap*box + box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 3,
+     "n_expanded_monomials": 3
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 4,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   }
+  }
+ },
+ "table6": {
+  "ln2": {
+   "1": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "10*(161*a*ap*H*(ap-a)*d0+8*(a**2-25*a*ap+ap**2)*d0**2+2*a*H**2*ap*(24*a**2-37*a*ap+24*ap**2))*H**2*box**2",
+      "denominator": "2**13*3*5*pi**4",
+      "numerator_sympy": "10*(161*a*ap*H*(ap-a)*d0+8*(a**2-25*a*ap+ap**2)*d0**2+2*a*H**2*ap*(24*a**2-37*a*ap+24*ap**2))*H**2*box**2"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "-960*a**2*ap**2*(ap*H*(3*d0+2*a*H)+(d0-3*a*H)*d0)*H**4*box",
+      "denominator": "2**13*3*5*pi**4",
+      "numerator_sympy": "-960*a**2*ap**2*(ap*H*(3*d0+2*a*H)+(d0-3*a*H)*d0)*H**4*box"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "+5*(30*(a-ap)*d0+(3*ap+68*a)*ap*H+3*a**2*H)*H*box**3+960*a**2*H**5*ap**2*((a-ap)*d0+2*a*ap*H)*d0**2+46*box**4",
+      "denominator": "2**13*3*5*pi**4",
+      "numerator_sympy": "+5*(30*(a-ap)*d0+(3*ap+68*a)*ap*H+3*a**2*H)*H*box**3+960*a**2*H**5*ap**2*((a-ap)*d0+2*a*ap*H)*d0**2+46*box**4"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(10*(161*a*ap*H*(ap-a)*d0+8*(a**2-25*a*ap+ap**2)*d0**2+2*a*H**2*ap*(24*a**2-37*a*ap+24*ap**2))*H**2*box**2)/(2**13*3*5*pi**4) + (1)*(-960*a**2*ap**2*(ap*H*(3*d0+2*a*H)+(d0-3*a*H)*d0)*H**4*box)/(2**13*3*5*pi**4) + (1)*(+5*(30*(a-ap)*d0+(3*ap+68*a)*ap*H+3*a**2*H)*H*box**3+960*a**2*H**5*ap**2*((a-ap)*d0+2*a*ap*H)*d0**2+46*box**4)/(2**13*3*5*pi**4)",
+    "common_denominator": "122880*pi**4",
+    "numerator_over_common_denominator": "-1920*H**6*a**3*ap**3*box + 1920*H**6*a**3*ap**3*d0**2 + 2880*H**5*a**3*ap**2*box*d0 + 960*H**5*a**3*ap**2*d0**3 - 2880*H**5*a**2*ap**3*box*d0 - 960*H**5*a**2*ap**3*d0**3 + 480*H**4*a**3*ap*box**2 - 740*H**4*a**2*ap**2*box**2 - 960*H**4*a**2*ap**2*box*d0**2 + 480*H**4*a*ap**3*box**2 - 1610*H**3*a**2*ap*box**2*d0 + 1610*H**3*a*ap**2*box**2*d0 + 15*H**2*a**2*box**3 + 80*H**2*a**2*box**2*d0**2 + 340*H**2*a*ap*box**3 - 2000*H**2*a*ap*box**2*d0**2 + 15*H**2*ap**2*box**3 + 80*H**2*ap**2*box**2*d0**2 + 150*H*a*box**3*d0 - 150*H*ap*box**3*d0 + 46*box**4",
+    "checksum": {
+     "n_pieces": 3,
+     "n_distributed_terms": 21,
+     "n_expanded_monomials": 21
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "2": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "-10*(131*a*ap*H*(a-ap)*d0+5*(a**2+10*a*ap+ap**2)*d0**2+12*a*ap*H**2*(2*a**2-17*a*ap+2*ap**2))*H**2*box**2",
+      "denominator": "2**12*3*5*pi**4",
+      "numerator_sympy": "-10*(131*a*ap*H*(a-ap)*d0+5*(a**2+10*a*ap+ap**2)*d0**2+12*a*ap*H**2*(2*a**2-17*a*ap+2*ap**2))*H**2*box**2"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "+240*a*ap*(4*a*ap*H**2*(ap-a)*d0-H*(a-2*ap)*(2*a-ap)*d0**2+(ap-a)*d0**3+8*a**2*ap**2*H**3)*H**3*box",
+      "denominator": "2**12*3*5*pi**4",
+      "numerator_sympy": "+240*a*ap*(4*a*ap*H**2*(ap-a)*d0-H*(a-2*ap)*(2*a-ap)*d0**2+(ap-a)*d0**3+8*a**2*ap**2*H**3)*H**3*box"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "+5*H*[8*(a-ap)*d0+H*ap*(57*ap-86*a)+57*a**2*H]*box**3+480*a**2*H**4*ap**2*[2*H*ap*(2*d0+3*a*H)-(d0+4*a*H)*d0]*d0**2+61*box**4",
+      "denominator": "2**12*3*5*pi**4",
+      "numerator_sympy": "+5*H*(8*(a-ap)*d0+H*ap*(57*ap-86*a)+57*a**2*H)*box**3+480*a**2*H**4*ap**2*(2*H*ap*(2*d0+3*a*H)-(d0+4*a*H)*d0)*d0**2+61*box**4"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(-10*(131*a*ap*H*(a-ap)*d0+5*(a**2+10*a*ap+ap**2)*d0**2+12*a*ap*H**2*(2*a**2-17*a*ap+2*ap**2))*H**2*box**2)/(2**12*3*5*pi**4) + (1)*(+240*a*ap*(4*a*ap*H**2*(ap-a)*d0-H*(a-2*ap)*(2*a-ap)*d0**2+(ap-a)*d0**3+8*a**2*ap**2*H**3)*H**3*box)/(2**12*3*5*pi**4) + (1)*(+5*H*(8*(a-ap)*d0+H*ap*(57*ap-86*a)+57*a**2*H)*box**3+480*a**2*H**4*ap**2*(2*H*ap*(2*d0+3*a*H)-(d0+4*a*H)*d0)*d0**2+61*box**4)/(2**12*3*5*pi**4)",
+    "common_denominator": "61440*pi**4",
+    "numerator_over_common_denominator": "1920*H**6*a**3*ap**3*box + 2880*H**6*a**3*ap**3*d0**2 - 960*H**5*a**3*ap**2*box*d0 - 1920*H**5*a**3*ap**2*d0**3 + 960*H**5*a**2*ap**3*box*d0 + 1920*H**5*a**2*ap**3*d0**3 - 240*H**4*a**3*ap*box**2 - 480*H**4*a**3*ap*box*d0**2 + 2040*H**4*a**2*ap**2*box**2 + 1200*H**4*a**2*ap**2*box*d0**2 - 480*H**4*a**2*ap**2*d0**4 - 240*H**4*a*ap**3*box**2 - 480*H**4*a*ap**3*box*d0**2 - 1310*H**3*a**2*ap*box**2*d0 - 240*H**3*a**2*ap*box*d0**3 + 1310*H**3*a*ap**2*box**2*d0 + 240*H**3*a*ap**2*box*d0**3 + 285*H**2*a**2*box**3 - 50*H**2*a**2*box**2*d0**2 - 430*H**2*a*ap*box**3 - 500*H**2*a*ap*box**2*d0**2 + 285*H**2*ap**2*box**3 - 50*H**2*ap**2*box**2*d0**2 + 40*H*a*box**3*d0 - 40*H*ap*box**3*d0 + 61*box**4",
+    "checksum": {
+     "n_pieces": 3,
+     "n_distributed_terms": 27,
+     "n_expanded_monomials": 26
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "3": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(-96*a*ap**2*H**2*((3*a-2*ap)*d0+4*a*H*(ap+a))*box*d0+6*a*ap*H*(8*(a-17*ap)*d0+ap*H*(4*ap-165*a)+16*a**2*H)*box**2)*H**2",
+      "denominator": "2**12*3*pi**4",
+      "numerator_sympy": "(-96*a*ap**2*H**2*((3*a-2*ap)*d0+4*a*H*(ap+a))*box*d0+6*a*ap*H*(8*(a-17*ap)*d0+ap*H*(4*ap-165*a)+16*a**2*H)*box**2)*H**2"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "H**2*(-192*a**2*ap**3*H**3*(2*d0+a*H)*d0**2+(11*a**2-52*a*ap-179*ap**2)*box**3)",
+      "denominator": "2**12*3*pi**4",
+      "numerator_sympy": "H**2*(-192*a**2*ap**3*H**3*(2*d0+a*H)*d0**2+(11*a**2-52*a*ap-179*ap**2)*box**3)"
+     }
+    ],
+    "notes": [
+     "piece 1: no operator printed in front of this stacked fraction; read as '+' (sum)"
+    ],
+    "expr_sympy": "(1)*((-96*a*ap**2*H**2*((3*a-2*ap)*d0+4*a*H*(ap+a))*box*d0+6*a*ap*H*(8*(a-17*ap)*d0+ap*H*(4*ap-165*a)+16*a**2*H)*box**2)*H**2)/(2**12*3*pi**4) + (1)*(H**2*(-192*a**2*ap**3*H**3*(2*d0+a*H)*d0**2+(11*a**2-52*a*ap-179*ap**2)*box**3))/(2**12*3*pi**4)",
+    "common_denominator": "12288*pi**4",
+    "numerator_over_common_denominator": "-192*H**6*a**3*ap**3*d0**2 - 384*H**5*a**3*ap**2*box*d0 - 384*H**5*a**2*ap**3*box*d0 - 384*H**5*a**2*ap**3*d0**3 + 96*H**4*a**3*ap*box**2 - 990*H**4*a**2*ap**2*box**2 - 288*H**4*a**2*ap**2*box*d0**2 + 24*H**4*a*ap**3*box**2 + 192*H**4*a*ap**3*box*d0**2 + 48*H**3*a**2*ap*box**2*d0 - 816*H**3*a*ap**2*box**2*d0 + 11*H**2*a**2*box**3 - 52*H**2*a*ap*box**3 - 179*H**2*ap**2*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 14,
+     "n_expanded_monomials": 14
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "5": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(+96*a**2*H**4*ap**2*(ap-a)*d0**2+2*(26*ap+3*a)*box**3)*H",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "(+96*a**2*H**4*ap**2*(ap-a)*d0**2+2*(26*ap+3*a)*box**3)*H"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "(96*a**2*ap**2*H**3*(d0-a*H)+H*(4*d0*(-2*a**2+29*a*ap+19*ap**2)+a*H*ap*(125*a-3*ap))*box)*H*box",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "(96*a**2*ap**2*H**3*(d0-a*H)+H*(4*d0*(-2*a**2+29*a*ap+19*ap**2)+a*H*ap*(125*a-3*ap))*box)*H*box"
+     }
+    ],
+    "notes": [
+     "piece 1: no operator printed in front of this stacked fraction; read as '+' (sum)"
+    ],
+    "expr_sympy": "(1)*((+96*a**2*H**4*ap**2*(ap-a)*d0**2+2*(26*ap+3*a)*box**3)*H)/(2**11*3*pi**4) + (1)*((96*a**2*ap**2*H**3*(d0-a*H)+H*(4*d0*(-2*a**2+29*a*ap+19*ap**2)+a*H*ap*(125*a-3*ap))*box)*H*box)/(2**11*3*pi**4)",
+    "common_denominator": "6144*pi**4",
+    "numerator_over_common_denominator": "-96*H**5*a**3*ap**2*box - 96*H**5*a**3*ap**2*d0**2 + 96*H**5*a**2*ap**3*d0**2 + 96*H**4*a**2*ap**2*box*d0 + 125*H**3*a**2*ap*box**2 - 3*H**3*a*ap**2*box**2 - 8*H**2*a**2*box**2*d0 + 116*H**2*a*ap*box**2*d0 + 76*H**2*ap**2*box**2*d0 + 6*H*a*box**3 + 52*H*ap*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 11,
+     "n_expanded_monomials": 11
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "7": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "5*H*(-2*d0*(19*ap+10*a)+H*ap*(61*ap-52*a)+7*a**2*H)*box**2+480*a**2*ap**2*H**5*(ap-2*a)*d0",
+      "denominator": "2**12*3*5*pi**4",
+      "numerator_sympy": "5*H*(-2*d0*(19*ap+10*a)+H*ap*(61*ap-52*a)+7*a**2*H)*box**2+480*a**2*ap**2*H**5*(ap-2*a)*d0"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "+960*a**2*ap**2*H**4*box-23*box**3",
+      "denominator": "2**12*3*5*pi**4",
+      "numerator_sympy": "+960*a**2*ap**2*H**4*box-23*box**3"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(5*H*(-2*d0*(19*ap+10*a)+H*ap*(61*ap-52*a)+7*a**2*H)*box**2+480*a**2*ap**2*H**5*(ap-2*a)*d0)/(2**12*3*5*pi**4) + (1)*(+960*a**2*ap**2*H**4*box-23*box**3)/(2**12*3*5*pi**4)",
+    "common_denominator": "61440*pi**4",
+    "numerator_over_common_denominator": "-960*H**5*a**3*ap**2*d0 + 480*H**5*a**2*ap**3*d0 + 960*H**4*a**2*ap**2*box + 35*H**2*a**2*box**2 - 260*H**2*a*ap*box**2 + 305*H**2*ap**2*box**2 - 100*H*a*box**2*d0 - 190*H*ap*box**2*d0 - 23*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 9,
+     "n_expanded_monomials": 9
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "9": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "(-2*a*ap*H*(70*(ap-a)*d0+24*ap**2*H-265*a*ap*H+24*a**2*H)*box+(31*a**2-224*a*ap+31*ap**2)*box**2)*H**2*box",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "(-2*a*ap*H*(70*(ap-a)*d0+24*ap**2*H-265*a*ap*H+24*a**2*H)*box+(31*a**2-224*a*ap+31*ap**2)*box**2)*H**2*box"
+     },
+     {
+      "outer_sign": "+",
+      "numerator_printed": "48*a**2*ap**2*H**4*(8*a*ap*H**2-3*d0**2)*box+576*a**3*H**6*ap**3*d0**2",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "48*a**2*ap**2*H**4*(8*a*ap*H**2-3*d0**2)*box+576*a**3*H**6*ap**3*d0**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*((-2*a*ap*H*(70*(ap-a)*d0+24*ap**2*H-265*a*ap*H+24*a**2*H)*box+(31*a**2-224*a*ap+31*ap**2)*box**2)*H**2*box)/(2**11*3*pi**4) + (1)*(48*a**2*ap**2*H**4*(8*a*ap*H**2-3*d0**2)*box+576*a**3*H**6*ap**3*d0**2)/(2**11*3*pi**4)",
+    "common_denominator": "6144*pi**4",
+    "numerator_over_common_denominator": "384*H**6*a**3*ap**3*box + 576*H**6*a**3*ap**3*d0**2 - 48*H**4*a**3*ap*box**2 + 530*H**4*a**2*ap**2*box**2 - 144*H**4*a**2*ap**2*box*d0**2 - 48*H**4*a*ap**3*box**2 + 140*H**3*a**2*ap*box**2*d0 - 140*H**3*a*ap**2*box**2*d0 + 31*H**2*a**2*box**3 - 224*H**2*a*ap*box**3 + 31*H**2*ap**2*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 11,
+     "n_expanded_monomials": 11
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "11": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "H*(48*a*ap*H**2*(ap*(4*a**2*H**2-2*(d0+2*a*H)*d0)+a*(d0+2*a*H)*d0)*box+96*a**2*ap**2*H**3*(-H*ap+d0+4*a*H)*d0**2)",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "H*(48*a*ap*H**2*(ap*(4*a**2*H**2-2*(d0+2*a*H)*d0)+a*(d0+2*a*H)*d0)*box+96*a**2*ap**2*H**3*(-H*ap+d0+4*a*H)*d0**2)"
+     },
+     {
+      "outer_sign": "+",
+      "numerator_printed": "(+2*H*((5*a**2+64*a*ap-23*ap**2)*d0+a*ap*H*(93*a-7*ap))+(5*a-13*ap)*box)*H*box**2",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "(+2*H*((5*a**2+64*a*ap-23*ap**2)*d0+a*ap*H*(93*a-7*ap))+(5*a-13*ap)*box)*H*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(H*(48*a*ap*H**2*(ap*(4*a**2*H**2-2*(d0+2*a*H)*d0)+a*(d0+2*a*H)*d0)*box+96*a**2*ap**2*H**3*(-H*ap+d0+4*a*H)*d0**2))/(2**11*3*pi**4) + (1)*((+2*H*((5*a**2+64*a*ap-23*ap**2)*d0+a*ap*H*(93*a-7*ap))+(5*a-13*ap)*box)*H*box**2)/(2**11*3*pi**4)",
+    "common_denominator": "6144*pi**4",
+    "numerator_over_common_denominator": "192*H**5*a**3*ap**2*box + 384*H**5*a**3*ap**2*d0**2 - 96*H**5*a**2*ap**3*d0**2 + 96*H**4*a**3*ap*box*d0 - 192*H**4*a**2*ap**2*box*d0 + 96*H**4*a**2*ap**2*d0**3 + 186*H**3*a**2*ap*box**2 + 48*H**3*a**2*ap*box*d0**2 - 14*H**3*a*ap**2*box**2 - 96*H**3*a*ap**2*box*d0**2 + 10*H**2*a**2*box**2*d0 + 128*H**2*a*ap*box**2*d0 - 46*H**2*ap**2*box**2*d0 + 5*H*a*box**3 - 13*H*ap*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 15,
+     "n_expanded_monomials": 15
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "12": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "240*a*ap*H**2*(ap*H*(d0+5*a*H)-(d0+a*H)*d0)*box+240*a**2*ap**2*H**4*(2*H*ap+d0-2*a*H)*d0+61*box**3",
+      "denominator": "2**11*3*5*pi**4",
+      "numerator_sympy": "240*a*ap*H**2*(ap*H*(d0+5*a*H)-(d0+a*H)*d0)*box+240*a**2*ap**2*H**4*(2*H*ap+d0-2*a*H)*d0+61*box**3"
+     },
+     {
+      "outer_sign": "-",
+      "numerator_printed": "+70*box**2*H*(-ap*(d0+5*a*H)+4*H*ap**2+a*(d0+4*a*H))",
+      "denominator": "2**11*3*5*pi**4",
+      "numerator_sympy": "+70*box**2*H*(-ap*(d0+5*a*H)+4*H*ap**2+a*(d0+4*a*H))"
+     }
+    ],
+    "notes": [
+     "piece 1: printed as '-' outside the bar and '+' as first character of the numerator; read as '-(+...)'"
+    ],
+    "expr_sympy": "(-1)*(240*a*ap*H**2*(ap*H*(d0+5*a*H)-(d0+a*H)*d0)*box+240*a**2*ap**2*H**4*(2*H*ap+d0-2*a*H)*d0+61*box**3)/(2**11*3*5*pi**4) + (-1)*(+70*box**2*H*(-ap*(d0+5*a*H)+4*H*ap**2+a*(d0+4*a*H)))/(2**11*3*5*pi**4)",
+    "common_denominator": "30720*pi**4",
+    "numerator_over_common_denominator": "480*H**5*a**3*ap**2*d0 - 480*H**5*a**2*ap**3*d0 - 1200*H**4*a**2*ap**2*box - 240*H**4*a**2*ap**2*d0**2 + 240*H**3*a**2*ap*box*d0 - 240*H**3*a*ap**2*box*d0 - 280*H**2*a**2*box**2 + 350*H**2*a*ap*box**2 + 240*H**2*a*ap*box*d0**2 - 280*H**2*ap**2*box**2 - 70*H*a*box**2*d0 + 70*H*ap*box**2*d0 - 61*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 13,
+     "n_expanded_monomials": 13
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "13": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "a*ap*H**4*(12*a*ap*H*(3*(a-ap)*d0+2*a*ap*H)*box+48*a**2*ap**2*H**2*d0**2-(a**2-39*a*ap+ap**2)*box**2)",
+      "denominator": "2**8*pi**4",
+      "numerator_sympy": "a*ap*H**4*(12*a*ap*H*(3*(a-ap)*d0+2*a*ap*H)*box+48*a**2*ap**2*H**2*d0**2-(a**2-39*a*ap+ap**2)*box**2)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(a*ap*H**4*(12*a*ap*H*(3*(a-ap)*d0+2*a*ap*H)*box+48*a**2*ap**2*H**2*d0**2-(a**2-39*a*ap+ap**2)*box**2))/(2**8*pi**4)",
+    "common_denominator": "256*pi**4",
+    "numerator_over_common_denominator": "24*H**6*a**3*ap**3*box + 48*H**6*a**3*ap**3*d0**2 + 36*H**5*a**3*ap**2*box*d0 - 36*H**5*a**2*ap**3*box*d0 - H**4*a**3*ap*box**2 + 39*H**4*a**2*ap**2*box**2 - H**4*a*ap**3*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 7,
+     "n_expanded_monomials": 7
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "14": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "a*ap*H**3*(-6*a*H*(-9*ap*d0+4*ap**2*H+4*a*d0)*box-48*a**2*ap*H**2*d0**2-(41*ap+70*a)*box**2)",
+      "denominator": "2**8*3*pi**4",
+      "numerator_sympy": "a*ap*H**3*(-6*a*H*(-9*ap*d0+4*ap**2*H+4*a*d0)*box-48*a**2*ap*H**2*d0**2-(41*ap+70*a)*box**2)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(a*ap*H**3*(-6*a*H*(-9*ap*d0+4*ap**2*H+4*a*d0)*box-48*a**2*ap*H**2*d0**2-(41*ap+70*a)*box**2))/(2**8*3*pi**4)",
+    "common_denominator": "768*pi**4",
+    "numerator_over_common_denominator": "-48*H**5*a**3*ap**2*d0**2 - 24*H**5*a**2*ap**3*box - 24*H**4*a**3*ap*box*d0 + 54*H**4*a**2*ap**2*box*d0 - 70*H**3*a**2*ap*box**2 - 41*H**3*a*ap**2*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 6,
+     "n_expanded_monomials": 6
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "16": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "-24*a*ap*(-ap*(d0+7*a*H)+2*H*ap**2+a*(3*d0+4*a*H))*H**3*box",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "-24*a*ap*(-ap*(d0+7*a*H)+2*H*ap**2+a*(3*d0+4*a*H))*H**3*box"
+     },
+     {
+      "outer_sign": "+",
+      "numerator_printed": "(-48*a**2*H**2*ap**2*(-4*H*ap+d0+4*a*H)*d0+(75*a**2+52*a*ap-5*ap**2)*box**2)*H**2",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "(-48*a**2*H**2*ap**2*(-4*H*ap+d0+4*a*H)*d0+(75*a**2+52*a*ap-5*ap**2)*box**2)*H**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(-24*a*ap*(-ap*(d0+7*a*H)+2*H*ap**2+a*(3*d0+4*a*H))*H**3*box)/(2**11*3*pi**4) + (1)*((-48*a**2*H**2*ap**2*(-4*H*ap+d0+4*a*H)*d0+(75*a**2+52*a*ap-5*ap**2)*box**2)*H**2)/(2**11*3*pi**4)",
+    "common_denominator": "6144*pi**4",
+    "numerator_over_common_denominator": "-192*H**5*a**3*ap**2*d0 + 192*H**5*a**2*ap**3*d0 - 96*H**4*a**3*ap*box + 168*H**4*a**2*ap**2*box - 48*H**4*a**2*ap**2*d0**2 - 48*H**4*a*ap**3*box - 72*H**3*a**2*ap*box*d0 + 24*H**3*a*ap**2*box*d0 + 75*H**2*a**2*box**2 + 52*H**2*a*ap*box**2 - 5*H**2*ap**2*box**2",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 11,
+     "n_expanded_monomials": 11
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "18": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "[(16*a**2+3*a*ap+16*ap**2)*H**2*box**2+24*a*ap*(a-ap)*H**3*d0*box]",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "((16*a**2+3*a*ap+16*ap**2)*H**2*box**2+24*a*ap*(a-ap)*H**3*d0*box)"
+     },
+     {
+      "outer_sign": "-",
+      "numerator_printed": "(a*ap)**2*H**4*[28*box+52*d0**2-48*(a-ap)*H*d0]",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "(a*ap)**2*H**4*(28*box+52*d0**2-48*(a-ap)*H*d0)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(-1)*(((16*a**2+3*a*ap+16*ap**2)*H**2*box**2+24*a*ap*(a-ap)*H**3*d0*box))/(2**9*3*pi**4) + (-1)*((a*ap)**2*H**4*(28*box+52*d0**2-48*(a-ap)*H*d0))/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "48*H**5*a**3*ap**2*d0 - 48*H**5*a**2*ap**3*d0 - 28*H**4*a**2*ap**2*box - 52*H**4*a**2*ap**2*d0**2 - 24*H**3*a**2*ap*box*d0 + 24*H**3*a*ap**2*box*d0 - 16*H**2*a**2*box**2 - 3*H**2*a*ap*box**2 - 16*H**2*ap**2*box**2",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 9,
+     "n_expanded_monomials": 9
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "19": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "[(19*a+6*ap)*H*box**2-24*a*ap*H**2*(d0-ap*H)*box+24*(a*ap)**2*H**4*d0]",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "((19*a+6*ap)*H*box**2-24*a*ap*H**2*(d0-ap*H)*box+24*(a*ap)**2*H**4*d0)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(((19*a+6*ap)*H*box**2-24*a*ap*H**2*(d0-ap*H)*box+24*(a*ap)**2*H**4*d0))/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "24*H**4*a**2*ap**2*d0 + 24*H**3*a*ap**2*box - 24*H**2*a*ap*box*d0 + 19*H*a*box**2 + 6*H*ap*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 5,
+     "n_expanded_monomials": 5
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 5,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "21": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "7*box**2",
+      "denominator": "2**10*pi**4",
+      "numerator_sympy": "7*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(7*box**2)/(2**10*pi**4)",
+    "common_denominator": "1024*pi**4",
+    "numerator_over_common_denominator": "7*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 1,
+     "n_expanded_monomials": 1
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 4,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   }
+  }
+ },
+ "table7": {
+  "ln": {
+   "1": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "10*H**2*(257*a*ap*H*(a-ap)*d0-2*(4*a**2-181*a*ap+4*ap**2)*d0**2+2*a*ap*(54*a**2-125*a*ap+54*ap**2)*H**2)*box**2",
+      "denominator": "2**12*3*5*pi**4",
+      "numerator_sympy": "10*H**2*(257*a*ap*H*(a-ap)*d0-2*(4*a**2-181*a*ap+4*ap**2)*d0**2+2*a*ap*(54*a**2-125*a*ap+54*ap**2)*H**2)*box**2"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "+20*a*ap*H**3*(144*a*ap*H**2*(a-ap)*d0+H*(108*a**2+7*a*ap+108*ap**2)*d0**2+61*(a-ap)*d0**3+144*a**2*ap**2*H**3)*box",
+      "denominator": "2**12*3*5*pi**4",
+      "numerator_sympy": "+20*a*ap*H**3*(144*a*ap*H**2*(a-ap)*d0+H*(108*a**2+7*a*ap+108*ap**2)*d0**2+61*(a-ap)*d0**3+144*a**2*ap**2*H**3)*box"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "-5*H*(30*(a-ap)*d0+ap*H*(3*ap-142*a)+3*a**2*H)*box**3+40*a**2*ap**2*H**4*(48*H*ap*(a*H-d0)+d0*(29*d0+48*a*H))*d0**2-46*box**4",
+      "denominator": "2**12*3*5*pi**4",
+      "numerator_sympy": "-5*H*(30*(a-ap)*d0+ap*H*(3*ap-142*a)+3*a**2*H)*box**3+40*a**2*ap**2*H**4*(48*H*ap*(a*H-d0)+d0*(29*d0+48*a*H))*d0**2-46*box**4"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(10*H**2*(257*a*ap*H*(a-ap)*d0-2*(4*a**2-181*a*ap+4*ap**2)*d0**2+2*a*ap*(54*a**2-125*a*ap+54*ap**2)*H**2)*box**2)/(2**12*3*5*pi**4) + (1)*(+20*a*ap*H**3*(144*a*ap*H**2*(a-ap)*d0+H*(108*a**2+7*a*ap+108*ap**2)*d0**2+61*(a-ap)*d0**3+144*a**2*ap**2*H**3)*box)/(2**12*3*5*pi**4) + (1)*(-5*H*(30*(a-ap)*d0+ap*H*(3*ap-142*a)+3*a**2*H)*box**3+40*a**2*ap**2*H**4*(48*H*ap*(a*H-d0)+d0*(29*d0+48*a*H))*d0**2-46*box**4)/(2**12*3*5*pi**4)",
+    "common_denominator": "61440*pi**4",
+    "numerator_over_common_denominator": "2880*H**6*a**3*ap**3*box + 1920*H**6*a**3*ap**3*d0**2 + 2880*H**5*a**3*ap**2*box*d0 + 1920*H**5*a**3*ap**2*d0**3 - 2880*H**5*a**2*ap**3*box*d0 - 1920*H**5*a**2*ap**3*d0**3 + 1080*H**4*a**3*ap*box**2 + 2160*H**4*a**3*ap*box*d0**2 - 2500*H**4*a**2*ap**2*box**2 + 140*H**4*a**2*ap**2*box*d0**2 + 1160*H**4*a**2*ap**2*d0**4 + 1080*H**4*a*ap**3*box**2 + 2160*H**4*a*ap**3*box*d0**2 + 2570*H**3*a**2*ap*box**2*d0 + 1220*H**3*a**2*ap*box*d0**3 - 2570*H**3*a*ap**2*box**2*d0 - 1220*H**3*a*ap**2*box*d0**3 - 15*H**2*a**2*box**3 - 80*H**2*a**2*box**2*d0**2 + 710*H**2*a*ap*box**3 + 3620*H**2*a*ap*box**2*d0**2 - 15*H**2*ap**2*box**3 - 80*H**2*ap**2*box**2*d0**2 - 150*H*a*box**3*d0 + 150*H*ap*box**3*d0 - 46*box**4",
+    "checksum": {
+     "n_pieces": 3,
+     "n_distributed_terms": 26,
+     "n_expanded_monomials": 26
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "2": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "10*H**2*(122*a*ap*H*(ap-a)*d0+(-5*a**2+72*a*ap-5*ap**2)*d0**2+a*ap*H**2*(36*a**2+41*a*ap+36*ap**2))*box**2",
+      "denominator": "2**11*3*5*pi**4",
+      "numerator_sympy": "10*H**2*(122*a*ap*H*(ap-a)*d0+(-5*a**2+72*a*ap-5*ap**2)*d0**2+a*ap*H**2*(36*a**2+41*a*ap+36*ap**2))*box**2"
+     },
+     {
+      "outer_sign": "-",
+      "numerator_printed": "+20*a*ap*H**3*(144*a*H**2*ap*(a-ap)*d0-3*H*(4*a**2-11*a*ap+4*ap**2)*d0**2+4*(a-ap)*d0**3+168*a**2*ap**2*H**3)*box",
+      "denominator": "2**11*3*5*pi**4",
+      "numerator_sympy": "+20*a*ap*H**3*(144*a*H**2*ap*(a-ap)*d0-3*H*(4*a**2-11*a*ap+4*ap**2)*d0**2+4*(a-ap)*d0**3+168*a**2*ap**2*H**3)*box"
+     },
+     {
+      "outer_sign": "-",
+      "numerator_printed": "+5*H*(8*(a-ap)*d0+ap*H*(57*ap+50*a)+57*a**2*H)*box**3+40*a**2*ap**2*H**4*(24*H*(a-ap)*d0+72*a*ap*H**2+11*d0**2)*d0**2+61*box**4",
+      "denominator": "2**11*3*5*pi**4",
+      "numerator_sympy": "+5*H*(8*(a-ap)*d0+ap*H*(57*ap+50*a)+57*a**2*H)*box**3+40*a**2*ap**2*H**4*(24*H*(a-ap)*d0+72*a*ap*H**2+11*d0**2)*d0**2+61*box**4"
+     }
+    ],
+    "notes": [
+     "piece 1: printed as '-' outside the bar and '+' as first character of the numerator; read as '-(+...)'",
+     "piece 2: printed as '-' outside the bar and '+' as first character of the numerator; read as '-(+...)'"
+    ],
+    "expr_sympy": "(-1)*(10*H**2*(122*a*ap*H*(ap-a)*d0+(-5*a**2+72*a*ap-5*ap**2)*d0**2+a*ap*H**2*(36*a**2+41*a*ap+36*ap**2))*box**2)/(2**11*3*5*pi**4) + (-1)*(+20*a*ap*H**3*(144*a*H**2*ap*(a-ap)*d0-3*H*(4*a**2-11*a*ap+4*ap**2)*d0**2+4*(a-ap)*d0**3+168*a**2*ap**2*H**3)*box)/(2**11*3*5*pi**4) + (-1)*(+5*H*(8*(a-ap)*d0+ap*H*(57*ap+50*a)+57*a**2*H)*box**3+40*a**2*ap**2*H**4*(24*H*(a-ap)*d0+72*a*ap*H**2+11*d0**2)*d0**2+61*box**4)/(2**11*3*5*pi**4)",
+    "common_denominator": "30720*pi**4",
+    "numerator_over_common_denominator": "-3360*H**6*a**3*ap**3*box - 2880*H**6*a**3*ap**3*d0**2 - 2880*H**5*a**3*ap**2*box*d0 - 960*H**5*a**3*ap**2*d0**3 + 2880*H**5*a**2*ap**3*box*d0 + 960*H**5*a**2*ap**3*d0**3 - 360*H**4*a**3*ap*box**2 + 240*H**4*a**3*ap*box*d0**2 - 410*H**4*a**2*ap**2*box**2 - 660*H**4*a**2*ap**2*box*d0**2 - 440*H**4*a**2*ap**2*d0**4 - 360*H**4*a*ap**3*box**2 + 240*H**4*a*ap**3*box*d0**2 + 1220*H**3*a**2*ap*box**2*d0 - 80*H**3*a**2*ap*box*d0**3 - 1220*H**3*a*ap**2*box**2*d0 + 80*H**3*a*ap**2*box*d0**3 - 285*H**2*a**2*box**3 + 50*H**2*a**2*box**2*d0**2 - 250*H**2*a*ap*box**3 - 720*H**2*a*ap*box**2*d0**2 - 285*H**2*ap**2*box**3 + 50*H**2*ap**2*box**2*d0**2 - 40*H*a*box**3*d0 + 40*H*ap*box**3*d0 - 61*box**4",
+    "checksum": {
+     "n_pieces": 3,
+     "n_distributed_terms": 26,
+     "n_expanded_monomials": 26
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "3": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "H**2*(8*a*ap**2*H**2*(12*ap*(a**2*H**2-4*d0**2)+a*(79*d0+156*a*H)*d0)*box+2*a*ap*(21*H*d0*(18*ap+a)+4*H**2*ap*(24*ap+101*a)+18*d0**2)*box**2)",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "H**2*(8*a*ap**2*H**2*(12*ap*(a**2*H**2-4*d0**2)+a*(79*d0+156*a*H)*d0)*box+2*a*ap*(21*H*d0*(18*ap+a)+4*H**2*ap*(24*ap+101*a)+18*d0**2)*box**2)"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "H**2*(+192*a**2*ap**3*H**3*(d0+a*H)*d0**2+(-11*a**2+199*a*ap+179*ap**2)*box**3)",
+      "denominator": "2**11*3*pi**4",
+      "numerator_sympy": "H**2*(+192*a**2*ap**3*H**3*(d0+a*H)*d0**2+(-11*a**2+199*a*ap+179*ap**2)*box**3)"
+     }
+    ],
+    "notes": [
+     "piece 1: no operator printed in front of this stacked fraction; read as '+' (sum)"
+    ],
+    "expr_sympy": "(1)*(H**2*(8*a*ap**2*H**2*(12*ap*(a**2*H**2-4*d0**2)+a*(79*d0+156*a*H)*d0)*box+2*a*ap*(21*H*d0*(18*ap+a)+4*H**2*ap*(24*ap+101*a)+18*d0**2)*box**2))/(2**11*3*pi**4) + (1)*(H**2*(+192*a**2*ap**3*H**3*(d0+a*H)*d0**2+(-11*a**2+199*a*ap+179*ap**2)*box**3))/(2**11*3*pi**4)",
+    "common_denominator": "6144*pi**4",
+    "numerator_over_common_denominator": "96*H**6*a**3*ap**3*box + 192*H**6*a**3*ap**3*d0**2 + 1248*H**5*a**3*ap**2*box*d0 + 192*H**5*a**2*ap**3*d0**3 + 808*H**4*a**2*ap**2*box**2 + 632*H**4*a**2*ap**2*box*d0**2 + 192*H**4*a*ap**3*box**2 - 384*H**4*a*ap**3*box*d0**2 + 42*H**3*a**2*ap*box**2*d0 + 756*H**3*a*ap**2*box**2*d0 - 11*H**2*a**2*box**3 + 199*H**2*a*ap*box**3 + 36*H**2*a*ap*box**2*d0**2 + 179*H**2*ap**2*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 14,
+     "n_expanded_monomials": 14
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "5": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "2*a*ap*H**3*(H*(-60*a**2+139*a*ap-108*ap**2)*d0+(7*ap-31*a)*d0**2+48*a**2*ap*H**2)*box-4*a**2*ap**2*H**4*(48*H*(a-2*ap)+11*d0)*d0**2",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "2*a*ap*H**3*(H*(-60*a**2+139*a*ap-108*ap**2)*d0+(7*ap-31*a)*d0**2+48*a**2*ap*H**2)*box-4*a**2*ap**2*H**4*(48*H*(a-2*ap)+11*d0)*d0**2"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "(-H**2*(4*(-2*a**2+62*a*ap+19*ap**2)*d0+15*a*ap*H*(4*ap+9*a))-2*H*(26*ap+3*a)*box)*box**2",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "(-H**2*(4*(-2*a**2+62*a*ap+19*ap**2)*d0+15*a*ap*H*(4*ap+9*a))-2*H*(26*ap+3*a)*box)*box**2"
+     }
+    ],
+    "notes": [
+     "piece 1: no operator printed in front of this stacked fraction; read as '+' (sum)"
+    ],
+    "expr_sympy": "(1)*(2*a*ap*H**3*(H*(-60*a**2+139*a*ap-108*ap**2)*d0+(7*ap-31*a)*d0**2+48*a**2*ap*H**2)*box-4*a**2*ap**2*H**4*(48*H*(a-2*ap)+11*d0)*d0**2)/(2**10*3*pi**4) + (1)*((-H**2*(4*(-2*a**2+62*a*ap+19*ap**2)*d0+15*a*ap*H*(4*ap+9*a))-2*H*(26*ap+3*a)*box)*box**2)/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "96*H**5*a**3*ap**2*box - 192*H**5*a**3*ap**2*d0**2 + 384*H**5*a**2*ap**3*d0**2 - 120*H**4*a**3*ap*box*d0 + 278*H**4*a**2*ap**2*box*d0 - 44*H**4*a**2*ap**2*d0**3 - 216*H**4*a*ap**3*box*d0 - 135*H**3*a**2*ap*box**2 - 62*H**3*a**2*ap*box*d0**2 - 60*H**3*a*ap**2*box**2 + 14*H**3*a*ap**2*box*d0**2 + 8*H**2*a**2*box**2*d0 - 248*H**2*a*ap*box**2*d0 - 76*H**2*ap**2*box**2*d0 - 6*H*a*box**3 - 52*H*ap*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 16,
+     "n_expanded_monomials": 16
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "7": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "10*a*ap*H**2*(8*H*(3*a-2*ap)*d0+H**2*(72*a**2-91*a*ap+108*ap**2)-2*d0**2)*box+5*H*(-2*(19*ap+10*a)*d0+ap*H*(61*ap+41*a)+7*a**2*H)*box**2",
+      "denominator": "2**11*3*5*pi**4",
+      "numerator_sympy": "10*a*ap*H**2*(8*H*(3*a-2*ap)*d0+H**2*(72*a**2-91*a*ap+108*ap**2)-2*d0**2)*box+5*H*(-2*(19*ap+10*a)*d0+ap*H*(61*ap+41*a)+7*a**2*H)*box**2"
+     },
+     {
+      "outer_sign": "-",
+      "numerator_printed": "+20*a**2*ap**2*H**4*(48*H*(a-2*ap)+29*d0)*d0-23*box**3",
+      "denominator": "2**11*3*5*pi**4",
+      "numerator_sympy": "+20*a**2*ap**2*H**4*(48*H*(a-2*ap)+29*d0)*d0-23*box**3"
+     }
+    ],
+    "notes": [
+     "piece 1: printed as '-' outside the bar and '+' as first character of the numerator; read as '-(+...)'"
+    ],
+    "expr_sympy": "(-1)*(10*a*ap*H**2*(8*H*(3*a-2*ap)*d0+H**2*(72*a**2-91*a*ap+108*ap**2)-2*d0**2)*box+5*H*(-2*(19*ap+10*a)*d0+ap*H*(61*ap+41*a)+7*a**2*H)*box**2)/(2**11*3*5*pi**4) + (-1)*(+20*a**2*ap**2*H**4*(48*H*(a-2*ap)+29*d0)*d0-23*box**3)/(2**11*3*5*pi**4)",
+    "common_denominator": "30720*pi**4",
+    "numerator_over_common_denominator": "-960*H**5*a**3*ap**2*d0 + 1920*H**5*a**2*ap**3*d0 - 720*H**4*a**3*ap*box + 910*H**4*a**2*ap**2*box - 580*H**4*a**2*ap**2*d0**2 - 1080*H**4*a*ap**3*box - 240*H**3*a**2*ap*box*d0 + 160*H**3*a*ap**2*box*d0 - 35*H**2*a**2*box**2 - 205*H**2*a*ap*box**2 + 20*H**2*a*ap*box*d0**2 - 305*H**2*ap**2*box**2 + 100*H*a*box**2*d0 + 190*H*ap*box**2*d0 + 23*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 15,
+     "n_expanded_monomials": 15
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "9": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "H**2*(2*a*ap*(117*H*(ap-a)*d0+H**2*(36*a**2-103*a*ap+36*ap**2)-72*d0**2)*box**2+4*a**2*ap**2*H**2*(204*H*(ap-a)*d0-168*a*ap*H**2+91*d0**2)*box)",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "H**2*(2*a*ap*(117*H*(ap-a)*d0+H**2*(36*a**2-103*a*ap+36*ap**2)-72*d0**2)*box**2+4*a**2*ap**2*H**2*(204*H*(ap-a)*d0-168*a*ap*H**2+91*d0**2)*box)"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "H**2*(-576*a**3*ap**3*H**4*d0**2+(-31*a**2+12*a*ap-31*ap**2)*box**3)",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "H**2*(-576*a**3*ap**3*H**4*d0**2+(-31*a**2+12*a*ap-31*ap**2)*box**3)"
+     }
+    ],
+    "notes": [
+     "piece 1: no operator printed in front of this stacked fraction; read as '+' (sum)"
+    ],
+    "expr_sympy": "(1)*(H**2*(2*a*ap*(117*H*(ap-a)*d0+H**2*(36*a**2-103*a*ap+36*ap**2)-72*d0**2)*box**2+4*a**2*ap**2*H**2*(204*H*(ap-a)*d0-168*a*ap*H**2+91*d0**2)*box))/(2**10*3*pi**4) + (1)*(H**2*(-576*a**3*ap**3*H**4*d0**2+(-31*a**2+12*a*ap-31*ap**2)*box**3))/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "-672*H**6*a**3*ap**3*box - 576*H**6*a**3*ap**3*d0**2 - 816*H**5*a**3*ap**2*box*d0 + 816*H**5*a**2*ap**3*box*d0 + 72*H**4*a**3*ap*box**2 - 206*H**4*a**2*ap**2*box**2 + 364*H**4*a**2*ap**2*box*d0**2 + 72*H**4*a*ap**3*box**2 - 234*H**3*a**2*ap*box**2*d0 + 234*H**3*a*ap**2*box**2*d0 - 31*H**2*a**2*box**3 + 12*H**2*a*ap*box**3 - 144*H**2*a*ap*box**2*d0**2 - 31*H**2*ap**2*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 14,
+     "n_expanded_monomials": 14
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "11": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "H*(-8*a*ap*H**2*(3*H*(2*a**2+3*a*ap-7*ap**2)*d0-(11*ap+2*a)*d0**2+30*a**2*ap*H**2)*box+2*H*(2*a*ap*(8*d0-51*a*H)+ap**2*(23*d0+64*a*H)-5*a**2*d0)*box**2)",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "H*(-8*a*ap*H**2*(3*H*(2*a**2+3*a*ap-7*ap**2)*d0-(11*ap+2*a)*d0**2+30*a**2*ap*H**2)*box+2*H*(2*a*ap*(8*d0-51*a*H)+ap**2*(23*d0+64*a*H)-5*a**2*d0)*box**2)"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "H*(+8*a**2*H**3*ap**2*d0**2*(-36*H*ap+11*d0+24*a*H)+box**3*(13*ap-5*a))",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "H*(+8*a**2*H**3*ap**2*d0**2*(-36*H*ap+11*d0+24*a*H)+box**3*(13*ap-5*a))"
+     }
+    ],
+    "notes": [
+     "piece 1: no operator printed in front of this stacked fraction; read as '+' (sum)"
+    ],
+    "expr_sympy": "(1)*(H*(-8*a*ap*H**2*(3*H*(2*a**2+3*a*ap-7*ap**2)*d0-(11*ap+2*a)*d0**2+30*a**2*ap*H**2)*box+2*H*(2*a*ap*(8*d0-51*a*H)+ap**2*(23*d0+64*a*H)-5*a**2*d0)*box**2))/(2**10*3*pi**4) + (1)*(H*(+8*a**2*H**3*ap**2*d0**2*(-36*H*ap+11*d0+24*a*H)+box**3*(13*ap-5*a)))/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "-240*H**5*a**3*ap**2*box + 192*H**5*a**3*ap**2*d0**2 - 288*H**5*a**2*ap**3*d0**2 - 48*H**4*a**3*ap*box*d0 - 72*H**4*a**2*ap**2*box*d0 + 88*H**4*a**2*ap**2*d0**3 + 168*H**4*a*ap**3*box*d0 - 204*H**3*a**2*ap*box**2 + 16*H**3*a**2*ap*box*d0**2 + 128*H**3*a*ap**2*box**2 + 88*H**3*a*ap**2*box*d0**2 - 10*H**2*a**2*box**2*d0 + 32*H**2*a*ap*box**2*d0 + 46*H**2*ap**2*box**2*d0 - 5*H*a*box**3 + 13*H*ap*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 16,
+     "n_expanded_monomials": 16
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "12": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "20*a*ap*H**2*(11*H*(ap-a)*d0+42*H**2*(a**2-a*ap+ap**2)-5*d0**2)*box+10*H*(7*(a-ap)*d0+4*H*(7*a**2+4*a*ap+7*ap**2))*box**2",
+      "denominator": "2**10*3*5*pi**4",
+      "numerator_sympy": "20*a*ap*H**2*(11*H*(ap-a)*d0+42*H**2*(a**2-a*ap+ap**2)-5*d0**2)*box+10*H*(7*(a-ap)*d0+4*H*(7*a**2+4*a*ap+7*ap**2))*box**2"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "+240*a**2*ap**2*H**4*(-6*H*ap+d0+6*a*H)*d0+61*box**3",
+      "denominator": "2**10*3*5*pi**4",
+      "numerator_sympy": "+240*a**2*ap**2*H**4*(-6*H*ap+d0+6*a*H)*d0+61*box**3"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(20*a*ap*H**2*(11*H*(ap-a)*d0+42*H**2*(a**2-a*ap+ap**2)-5*d0**2)*box+10*H*(7*(a-ap)*d0+4*H*(7*a**2+4*a*ap+7*ap**2))*box**2)/(2**10*3*5*pi**4) + (1)*(+240*a**2*ap**2*H**4*(-6*H*ap+d0+6*a*H)*d0+61*box**3)/(2**10*3*5*pi**4)",
+    "common_denominator": "15360*pi**4",
+    "numerator_over_common_denominator": "1440*H**5*a**3*ap**2*d0 - 1440*H**5*a**2*ap**3*d0 + 840*H**4*a**3*ap*box - 840*H**4*a**2*ap**2*box + 240*H**4*a**2*ap**2*d0**2 + 840*H**4*a*ap**3*box - 220*H**3*a**2*ap*box*d0 + 220*H**3*a*ap**2*box*d0 + 280*H**2*a**2*box**2 + 160*H**2*a*ap*box**2 - 100*H**2*a*ap*box*d0**2 + 280*H**2*ap**2*box**2 + 70*H*a*box**2*d0 - 70*H*ap*box**2*d0 + 61*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 15,
+     "n_expanded_monomials": 15
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "13": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "a*ap*H**2*(-168*a*ap*H**3*(3*(a-ap)*d0+2*a*ap*H)*box+H*(9*(ap-a)*d0+2*ap*H*(42*ap-155*a)+84*a**2*H)*box**2)",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "a*ap*H**2*(-168*a*ap*H**3*(3*(a-ap)*d0+2*a*ap*H)*box+H*(9*(ap-a)*d0+2*ap*H*(42*ap-155*a)+84*a**2*H)*box**2)"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "a*ap*H**2*(-96*a**2*ap**2*H**4*d0**2-18*box**3)",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "a*ap*H**2*(-96*a**2*ap**2*H**4*d0**2-18*box**3)"
+     }
+    ],
+    "notes": [
+     "piece 1: no operator printed in front of this stacked fraction; read as '+' (sum)"
+    ],
+    "expr_sympy": "(1)*(a*ap*H**2*(-168*a*ap*H**3*(3*(a-ap)*d0+2*a*ap*H)*box+H*(9*(ap-a)*d0+2*ap*H*(42*ap-155*a)+84*a**2*H)*box**2))/(2**9*3*pi**4) + (1)*(a*ap*H**2*(-96*a**2*ap**2*H**4*d0**2-18*box**3))/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "-336*H**6*a**3*ap**3*box - 96*H**6*a**3*ap**3*d0**2 - 504*H**5*a**3*ap**2*box*d0 + 504*H**5*a**2*ap**3*box*d0 + 84*H**4*a**3*ap*box**2 - 310*H**4*a**2*ap**2*box**2 + 84*H**4*a*ap**3*box**2 - 9*H**3*a**2*ap*box**2*d0 + 9*H**3*a*ap**2*box**2*d0 - 18*H**2*a*ap*box**3",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 10,
+     "n_expanded_monomials": 10
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 8,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "14": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "a*ap*H**2*(6*a*H**2*(3*(4*a-7*ap)*d0+4*ap*H*(5*ap-3*a))*box+(146*H*ap+237*a*H+36*d0)*box**2-96*a**2*ap*H**3*d0**2)",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "a*ap*H**2*(6*a*H**2*(3*(4*a-7*ap)*d0+4*ap*H*(5*ap-3*a))*box+(146*H*ap+237*a*H+36*d0)*box**2-96*a**2*ap*H**3*d0**2)"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(1)*(a*ap*H**2*(6*a*H**2*(3*(4*a-7*ap)*d0+4*ap*H*(5*ap-3*a))*box+(146*H*ap+237*a*H+36*d0)*box**2-96*a**2*ap*H**3*d0**2))/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "-72*H**5*a**3*ap**2*box - 96*H**5*a**3*ap**2*d0**2 + 120*H**5*a**2*ap**3*box + 72*H**4*a**3*ap*box*d0 - 126*H**4*a**2*ap**2*box*d0 + 237*H**3*a**2*ap*box**2 + 146*H**3*a*ap**2*box**2 + 36*H**2*a*ap*box**2*d0",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 8,
+     "n_expanded_monomials": 8
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 7,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "16": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "2*a*ap*H**3*(4*ap*d0+26*a*d0-59*a*ap*H+12*ap**2*H+24*a**2*H)*box",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "2*a*ap*H**3*(4*ap*d0+26*a*d0-59*a*ap*H+12*ap**2*H+24*a**2*H)*box"
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "H**2*(-4*a**2*H**2*ap**2*(24*H*(a-ap)+11*d0)*d0+(-75*a**2-112*a*ap+5*ap**2)*box**2)",
+      "denominator": "2**10*3*pi**4",
+      "numerator_sympy": "H**2*(-4*a**2*H**2*ap**2*(24*H*(a-ap)+11*d0)*d0+(-75*a**2-112*a*ap+5*ap**2)*box**2)"
+     }
+    ],
+    "notes": [
+     "piece 1: no operator printed in front of this stacked fraction; read as '+' (sum)"
+    ],
+    "expr_sympy": "(1)*(2*a*ap*H**3*(4*ap*d0+26*a*d0-59*a*ap*H+12*ap**2*H+24*a**2*H)*box)/(2**10*3*pi**4) + (1)*(H**2*(-4*a**2*H**2*ap**2*(24*H*(a-ap)+11*d0)*d0+(-75*a**2-112*a*ap+5*ap**2)*box**2))/(2**10*3*pi**4)",
+    "common_denominator": "3072*pi**4",
+    "numerator_over_common_denominator": "-96*H**5*a**3*ap**2*d0 + 96*H**5*a**2*ap**3*d0 + 48*H**4*a**3*ap*box - 118*H**4*a**2*ap**2*box - 44*H**4*a**2*ap**2*d0**2 + 24*H**4*a*ap**3*box + 52*H**3*a**2*ap*box*d0 + 8*H**3*a*ap**2*box*d0 - 75*H**2*a**2*box**2 - 112*H**2*a*ap*box**2 + 5*H**2*ap**2*box**2",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 11,
+     "n_expanded_monomials": 11
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "18": {
+    "pieces": [
+     {
+      "outer_sign": "",
+      "numerator_printed": "16*(2*a**2-a*ap+2*ap**2)*H**2*box**2+31*a*ap*(a-ap)*H**3*d0*box]",
+      "denominator": "2**8*3*pi**4",
+      "numerator_sympy": "16*(2*a**2-a*ap+2*ap**2)*H**2*box**2+31*a*ap*(a-ap)*H**3*d0*box",
+      "override": {
+       "kind": "ambiguity_unbalanced_bracket",
+       "note": "Printed numerator closes ']' that is never opened (PDF text layer identical). Literal reading = unmatched ']' dropped (equivalently '[' before 16). Alternative: missing '[' right after 16, i.e. 16[(...)H^2 d^4 + 31aa'(a-a')H^3 d_0 d^2]. Both are dimensionally consistent; not resolved here.",
+       "alternatives": {
+        "bracket_after_16": "16*((2*a**2-a*ap+2*ap**2)*H**2*box**2+31*a*ap*(a-ap)*H**3*d0*box)"
+       }
+      }
+     },
+     {
+      "outer_sign": "",
+      "numerator_printed": "-a*ap*H**4*[(42*a**2-73*a*ap+42*ap**2)*box+52*a*ap*d0**2-48*a*ap*(a-ap)*H*d0]",
+      "denominator": "2**8*3*pi**4",
+      "numerator_sympy": "-a*ap*H**4*((42*a**2-73*a*ap+42*ap**2)*box+52*a*ap*d0**2-48*a*ap*(a-ap)*H*d0)"
+     }
+    ],
+    "notes": [
+     "piece 0: ambiguity_unbalanced_bracket: Printed numerator closes ']' that is never opened (PDF text layer identical). Literal reading = unmatched ']' dropped (equivalently '[' before 16). Alternative: missing '[' right after 16, i.e. 16[(...)H^2 d^4 + 31aa'(a-a')H^3 d_0 d^2]. Both are dimensionally consistent; not resolved here."
+    ],
+    "expr_sympy": "(1)*(16*(2*a**2-a*ap+2*ap**2)*H**2*box**2+31*a*ap*(a-ap)*H**3*d0*box)/(2**8*3*pi**4) + (1)*(-a*ap*H**4*((42*a**2-73*a*ap+42*ap**2)*box+52*a*ap*d0**2-48*a*ap*(a-ap)*H*d0))/(2**8*3*pi**4)",
+    "common_denominator": "768*pi**4",
+    "numerator_over_common_denominator": "48*H**5*a**3*ap**2*d0 - 48*H**5*a**2*ap**3*d0 - 42*H**4*a**3*ap*box + 73*H**4*a**2*ap**2*box - 52*H**4*a**2*ap**2*d0**2 - 42*H**4*a*ap**3*box + 31*H**3*a**2*ap*box*d0 - 31*H**3*a*ap**2*box*d0 + 32*H**2*a**2*box**2 - 16*H**2*a*ap*box**2 + 32*H**2*ap**2*box**2",
+    "checksum": {
+     "n_pieces": 2,
+     "n_distributed_terms": 11,
+     "n_expanded_monomials": 11
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 6,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    },
+    "alternative_readings": {
+     "bracket_after_16": {
+      "piece": 0,
+      "numerator_sympy": "16*((2*a**2-a*ap+2*ap**2)*H**2*box**2+31*a*ap*(a-ap)*H**3*d0*box)",
+      "numerator_over_common_denominator": "48*H**5*a**3*ap**2*d0 - 48*H**5*a**2*ap**3*d0 - 42*H**4*a**3*ap*box + 73*H**4*a**2*ap**2*box - 52*H**4*a**2*ap**2*d0**2 - 42*H**4*a*ap**3*box + 496*H**3*a**2*ap*box*d0 - 496*H**3*a*ap**2*box*d0 + 32*H**2*a**2*box**2 - 16*H**2*a*ap*box**2 + 32*H**2*ap**2*box**2",
+      "n_expanded_monomials": 11,
+      "mass_dimension_violations": [],
+      "aH_pairing_violations": []
+     }
+    }
+   },
+   "19": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "[19*a+6*ap)*H*box**2+6*a*ap*H**2*(d0+a*H)*box+24*(a*ap)**2*H**4*d0]",
+      "denominator": "2**9*3*pi**4",
+      "numerator_sympy": "((19*a+6*ap)*H*box**2+6*a*ap*H**2*(d0+a*H)*box+24*(a*ap)**2*H**4*d0)",
+      "override": {
+       "kind": "typographic_missing_paren",
+       "note": "Printed '[19a+6a')H d^4 + ...]': a '(' is missing after '['. The only dimensionally consistent parse is (19a+6a')H d^4 (the parse 19a + 6a'H d^4 mixes dimensions 0 and 5).",
+       "alternatives": {}
+      }
+     }
+    ],
+    "notes": [
+     "piece 0: typographic_missing_paren: Printed '[19a+6a')H d^4 + ...]': a '(' is missing after '['. The only dimensionally consistent parse is (19a+6a')H d^4 (the parse 19a + 6a'H d^4 mixes dimensions 0 and 5)."
+    ],
+    "expr_sympy": "(-1)*(((19*a+6*ap)*H*box**2+6*a*ap*H**2*(d0+a*H)*box+24*(a*ap)**2*H**4*d0))/(2**9*3*pi**4)",
+    "common_denominator": "1536*pi**4",
+    "numerator_over_common_denominator": "-24*H**4*a**2*ap**2*d0 - 6*H**3*a**2*ap*box - 6*H**2*a*ap*box*d0 - 19*H*a*box**2 - 6*H*ap*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 5,
+     "n_expanded_monomials": 5
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 5,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   },
+   "21": {
+    "pieces": [
+     {
+      "outer_sign": "-",
+      "numerator_printed": "7*box**2",
+      "denominator": "2**9*pi**4",
+      "numerator_sympy": "7*box**2"
+     }
+    ],
+    "notes": [],
+    "expr_sympy": "(-1)*(7*box**2)/(2**9*pi**4)",
+    "common_denominator": "512*pi**4",
+    "numerator_over_common_denominator": "-7*box**2",
+    "checksum": {
+     "n_pieces": 1,
+     "n_distributed_terms": 1,
+     "n_expanded_monomials": 1
+    },
+    "checks": {
+     "parse": "ok",
+     "mass_dimension_required": 4,
+     "mass_dimension_violations_per_piece": [],
+     "aH_pairing_violations_per_piece": []
+    }
+   }
+  }
+ },
+ "textlayer_comparison": {
+  "table5": {
+   "n_numerators": 35,
+   "numerators_not_found": [],
+   "n_denominators": 35,
+   "denominators_not_found": [],
+   "leftover_after_removal": "iCoeﬃcientofκ2[µνDρσi]ln2(14H2∆x2)Coeﬃcientofκ2[µνDρσi]ln(14H2∆x2)1-░▒░▒+░▒+░▒2-░▒░▒+░▒+░▒3░▒░▒5░▒░▒+░▒7░▒░▒+░▒9-░▒░▒11░▒░▒12░▒░▒░▒13-░▒░▒14░▒░▒16░▒░▒18-░▒░▒19░▒░▒21-░▒░▒Table5:Primitivenonlocalghostloopcontributionsto-i[µνΣρσ](x;x′).17"
+  },
+  "table6": {
+   "n_numerators": 26,
+   "numerators_not_found": [],
+   "n_denominators": 26,
+   "denominators_not_found": [],
+   "leftover_after_removal": "iCoeﬃcientofκ2[µνDρσi]ln2(14H2∆x2)░▒1░▒░▒░▒2░▒░▒3░▒░▒5░▒░▒7░▒░▒9░▒+░▒11░▒+░▒12-░▒-░▒13░▒14░▒16░▒+░▒18-░▒-░▒19░▒21░▒Table6:Primitivedoublelogcontributionsto-i[µνΣρσ](x;x′).19"
+  },
+  "table7": {
+   "n_numerators": 27,
+   "numerators_not_found": [],
+   "n_denominators": 27,
+   "denominators_not_found": [],
+   "leftover_after_removal": "iCoeﬃcientofκ2[µνDρσi]ln(14H2∆x2)░▒1░▒░▒-░▒2-░▒-░▒3░▒░▒5░▒░▒7-░▒-░▒9░▒░▒11░▒░▒12░▒░▒13░▒░▒14░▒16░▒░▒18░▒░▒19-░▒21-░▒Table7:Primitivesinglelogcontributionsto-i[µνΣρσ](x;x′).20"
+  }
+ }
+}

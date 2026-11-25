@@ -1,0 +1,22 @@
+=== a_alpha_0_pm_shared_u3  (u=1.0e-03, ep in [1.0e-09,1.0e-06], n=64, eps_dev=1.0e-50) ===
+  model (6, 2, 3, 4, 3) (38 unk, cond~7.7e+23) Re-res 7.4e-70 Im-res 2.3e-18 | norm Re dP0 [+0.5995, -0.01605, +2.416e-05, +2.089e-08] | norm Im dP0 [-1.072e+57, -1.679e+56, -9.014e+54, -1.663e+53] | LUH2 bnd 0.0126
+    -> vs fit.wl (6, 2, 3, 4, 3): max|Re diff|=1.82e-11, max|Im diff|=1.21e+47
+  [ep^-7 check in (7,2,3,4,3)] Re(c_7)=[9.782252337244596e-54, 6.993328259908414e-55, 1.2573783743091417e-56], Im(c_7)=[1009.0993892361495, 8.083263233649025e-55, 1.4528227448272036e-56]
+  model (7, 2, 3, 4, 3) (41 unk, cond~3.6e+25) Re-res 5.1e-71 Im-res 2.0e-80 | norm Re dP0 [+0.6003, -0.01593, +3.037e-05, +1.368e-07] | norm Im dP0 [-0.8478, +0.0001865, +1.038e-05, +1.921e-07] | LUH2 bnd 0.0126
+    -> vs fit.wl (7, 2, 3, 4, 3): max|Re diff|=5.18e-12, max|Im diff|=3.24e-11
+  model (8, 2, 3, 4, 3) (44 unk, cond~4.2e+27) Re-res 2.9e-72 Im-res 7.2e-82 | norm Re dP0 [+0.6036, -0.0154, +6.006e-05, +7.036e-07] | norm Im dP0 [-0.845, +0.0006372, +3.534e-05, +6.683e-07] | LUH2 bnd 0.0126
+  model (6, 2, 3, 5, 3) (42 unk, cond~4.0e+27) Re-res 1.8e-74 Im-res 4.6e-20 | norm Re dP0 [+0.5994, -0.01607, +2.301e-05, +5.569e-12] | norm Im dP0 [-3.146e+58, -4.731e+57, -2.434e+56, -4.295e+54] | LUH2 bnd 0.0126
+  model (7, 2, 3, 5, 3) (45 unk, cond~1.5e+29) Re-res 1.6e-74 Im-res 1.3e-83 | norm Re dP0 [+0.5994, -0.01606, +2.332e-05, +5.593e-09] | norm Im dP0 [-0.8491, -1.832e-05, -6.275e-07, -1.126e-08] | LUH2 bnd 0.0126
+  model (6, 3, 3, 4, 3) (44 unk, cond~7.1e+29) Re-res 3.8e-73 Im-res 9.7e-25 | norm Re dP0 [+0.672, -0.003508, +0.0007766, +1.576e-05] | norm Im dP0 [-3.554e+56, -6.266e+55, -3.834e+54, -8.19e+52] | LUH2 bnd 0.0141
+  model (6, 2, 3, 3, 3) (34 unk, cond~7.0e+20) Re-res 6.5e-64 Im-res 9.2e-17 | norm Re dP0 [+0.7132, +0.002314, +0.001043, +1.945e-05] | norm Im dP0 [-2.25e+55, -3.716e+54, -2.108e+53, -4.122e+51] | LUH2 bnd 0.0149
+  model (7, 3, 3, 3, 3) (44 unk, cond~9.6e+29) [DIAG-ILL] Re-res 5.1e-70 Im-res 1.1e-78 | norm Re dP0 [+33.2, +6.09, +0.3988, +0.009154] | norm Im dP0 [-63.14, -11.79, -0.7783, -0.01808] | LUH2 bnd 0.6959
+  drop 8 largest ep (56 pts)   (7, 2, 3, 4, 3) cond~6.3e+27 Re-res 1.5e-74 Im-res 1.4e-83 | norm Re dP0 [+0.5994, -0.01607, +2.322e-05, +3.895e-09]
+  drop 8 smallest ep (56 pts)  (7, 2, 3, 4, 3) cond~5.5e+27 Re-res 9.2e-71 Im-res 4.6e-80 | norm Re dP0 [+0.6055, -0.01509, +7.727e-05, +1.033e-06]
+  3/4 grid i%4!=0 (48 pts)     (7, 2, 3, 4, 3) cond~1.1e+27 Re-res 4.6e-73 Im-res 2.2e-82 | norm Re dP0 [+0.5999, -0.01598, +2.772e-05, +8.74e-08]
+  3/4 grid i%4!=2 (48 pts)     (7, 2, 3, 4, 3) cond~1.6e+27 Re-res 9.5e-73 Im-res 3.9e-82 | norm Re dP0 [+0.6002, -0.01594, +3.023e-05, +1.346e-07]
+  even pts (32 pts) on 28-unk  (6, 2, 3, 2, 2) cond~7.8e+17 Re-res 9.4e-58 Im-res 2.4e-17 | norm Re dP0 [+23.37, +4.357, +0.2896, +0.00664]
+  odd pts  (32 pts) on 28-unk  (6, 2, 3, 2, 2) cond~8.0e+17 Re-res 3.7e-58 Im-res 2.4e-17 | norm Re dP0 [+18.08, +3.32, +0.2195, +0.004995]
+  -> engine norm Re P0[0]=2736.667; (7,2,3,4,3) norm Re dP0[0]=+0.6003 (bnd 0.0126); spread over well-spec models+subsets=0.114; worst bnd=0.0149
+
+=== COMBINED BOUNDS SUMMARY (u3, primary model (7,2,3,4,3)) ===
+  alpha (1 cases): |dLUH2| prim=0.0126, worst=0.0149, signed=-0.0126 | |d(LUH*LE)|=0.0023 (signed -0.0023) | |d(LE^2)|=0.0000 (signed -0.0000)
