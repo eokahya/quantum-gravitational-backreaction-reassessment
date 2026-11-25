@@ -1,0 +1,7 @@
+ours k=1: (12*u1*u2)/(uE*W2*Z2)
+ours k=0: (-3*(8*u1^2*u2^2*uE^2 - 8*u1^2*u2*uE^3 - 8*u1*u2^2*uE^3 + 8*u1*u2*uE^4 - 2*u1*u2^2*uE*W2 + 4*u1*u2*uE^2*W2 - 2*u1*u2*uE^2*Y2 - 2*u1^2*u2*uE*Z2 + 4*u1*u2*uE^2*Z2 + u1*u2*W2*Z2))/(uE^2*W2^2*Z2^2)
+PASS  k = 1 (inside d_u): u^-2 Ohat_{gamma,1,13} == (1/2)[(3.22) + reflection]
+PASS  k = 0: u^-2 Ohat_{gamma,0,13} == (1/2)[(3.22) + reflection]
+   (diagnostic) k=1 ours - printed: (-8*u1*u2*(-(u2*W2) + uE*W2 + u1*Z2 - uE*Z2))/(W2^2*Z2^2);  k=0 ours - printed: (16*(-(u1*u2^2*W2) + u1*u2*uE*W2 + u1^2*u2*Z2 - u1*u2*uE*Z2))/(uE*W2^2*Z2^2)
+PASS  with the PRINTED 4th term of (79) the k = 0 part does NOT match (3.22)
+   printed-(79) k=0 minus symmetrized (3.22): (-12*(-(u1*u2^2*uE*W2) + u1*u2*uE^2*W2 - u1^2*u2*uE*Z2 + u1*u2*uE^2*Z2 + u1*u2*W2*Z2))/(uE^2*W2^2*Z2^2)

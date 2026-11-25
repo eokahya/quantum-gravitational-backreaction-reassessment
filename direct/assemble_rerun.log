@@ -1,0 +1,278 @@
+
+== 1. Scheme A: A5 caches (T333*.mx, Tdelta.mx), as analyze_333.wl ==
+   (2a) alpha  scheme A no delta {-5197/12, -644, 12925/12}       A5 delta {-104, 0, 104}           A + delta {-6445/12, -644, 14173/12}   cubic {0, 0, 0, 0}
+   (2a) gamma  scheme A no delta {3469/24, 1937/6, -3739/8}       A5 delta {81/2, 0, -81/2}         A + delta {4441/24, 1937/6, -4063/8}   cubic {0, 0, 0, 0}
+   (2b) alpha  scheme A no delta {2387/6, -460, 373/6}            A5 delta {-12, 0, 12}             A + delta {2315/6, -460, 445/6}   cubic {0, 0, 0, 0}
+   (2b) gamma  scheme A no delta {-4843/24, 668/3, -167/8}        A5 delta {-24, 0, 24}             A + delta {-5419/24, 668/3, 25/8}   cubic {0, 0, 0, 0}
+   (2c) alpha  scheme A no delta {401/2, -12, -377/2}             A5 delta {26, 0, -26}             A + delta {453/2, -12, -429/2}   cubic {0, 0, 0, 0}
+   (2c) gamma  scheme A no delta {-60, -2, 62}                    A5 delta {-2, 0, 2}               A + delta {-62, -2, 64}   cubic {0, 0, 0, 0}
+PASS  scheme A LUH^2 (delta incl.) = A5 / A7 (LEDGER)
+PASS  scheme A: no cubic logs
+
+== 2. Scheme B, brute-force engine runs of (2b), (2c) (engine2c/out) ==
+PASS  engine2c scheme-B files present for (2b), (2c), all 16 key-variations
+   (2b) alpha  scheme B no delta {246, -460, 214}                 B + A5 delta {234, -460, 226}   B - A {-911/6, 0, 911/6}   cubic {0, 0, 0, 0}
+   (2b) gamma  scheme B no delta {-328/3, 668/3, -340/3}          B + A5 delta {-400/3, 668/3, -268/3}   B - A {2219/24, 0, -2219/24}   cubic {0, 0, 0, 0}
+   (2c) alpha  scheme B no delta {190, -204, 14}                  B + A5 delta {216, -204, -12}   B - A {-21/2, -192, 405/2}   cubic {0, 0, 0, 0}
+   (2c) gamma  scheme B no delta {-54, 70, -16}                   B + A5 delta {-56, 70, -14}   B - A {6, 72, -78}   cubic {0, 0, 0, 0}
+PASS  recombined scheme B + A5 delta = engine2c report ((2b), (2c), alpha, gamma)
+PASS  recombined scheme B = engine2c out/res333B.mx (all coefficients up to 1e-12 relative)
+
+== 3. (2a) scheme B: collapse2a direct-route prediction, and per key-variation brute-force tests (all diagrams) ==
+   (2a) alpha  predicted B - A: inner {-2141/12, 2628, -29395/12}    outer {279/2, 0, -279/2}     sum {-467/12, 2628, -31069/12};  cubic {0, 0, 0, 0}
+   (2a) gamma  predicted B - A: inner {2185/24, -2349/2, 26003/24}   outer {-207/4, 0, 207/4}     sum {943/24, -2349/2, 27245/24};  cubic {0, 0, 0, 0}
+   (2b) alpha  predicted B - A: inner {-1019/6, 0, 1019/6}           outer {18, 0, -18}           sum {-911/6, 0, 911/6};  cubic {0, 0, 0, 0}
+   (2b) gamma  predicted B - A: inner {1571/24, 0, -1571/24}         outer {27, 0, -27}           sum {2219/24, 0, -2219/24};  cubic {0, 0, 0, 0}
+   (2c) alpha  predicted B - A: inner {0, -192, 192}                 outer {-21/2, 0, 21/2}       sum {-21/2, -192, 405/2};  cubic {0, 0, 0, 0}
+   (2c) gamma  predicted B - A: inner {0, 72, -72}                   outer {6, 0, -6}             sum {6, 72, -78};  cubic {0, 0, 0, 0}
+   (2a) alpha  scheme B (predicted) no delta {-472, 1984, -1512}            + A5 delta {-576, 1984, -1408}
+   (2a) gamma  scheme B (predicted) no delta {1103/6, -2555/3, 4007/6}      + A5 delta {673/3, -2555/3, 1882/3}
+PASS  (2a)_B prediction + A5 delta = collapse2a report {-576, 1984, -1408}, {673/3, -2555/3, 1882/3}
+PASS  diagram level: collapse prediction = brute-force engine B - A for (2b) and (2c) (LUH^2, LUH LE, LE^2)
+   (2a) alpha k=0 ++ [brute2a]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-97928.606186183783568368`8., 504968.7279202686346337067`8., -407040.1217340848510653386`8.};  |collapse prediction - brute force| / max = 0
+   (2a) alpha k=0 +- [brute2a]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-133255.6365345153341394504`8., 0, 133255.6365345153341394504`8.};  |collapse prediction - brute force| / max = 0
+   (2a) alpha k=1 ++ [brute2a]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {80265.0910120180082828268`8., -2.5622487305584001090673265`8.*^6, 2.4819836395463821007844997`8.*^6};  |collapse prediction - brute force| / max = 0
+   (2a) alpha k=1 +- [brute2a]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {28053.8182177927019240948`8., 0, -28053.8182177927019240948`8.};  |collapse prediction - brute force| / max = 0
+   (2a) gamma k=0 ++ [brute2a]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {164556.4244534414506380932`8., -70134.545544481754810237`8., -94421.8789089596958278562`8.};  |collapse prediction - brute force| / max = 0
+   (2a) gamma k=0 +- [brute2a]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {66627.8182672576670697252`8., 0, -66627.8182672576670697252`8.};  |collapse prediction - brute force| / max = 0
+   (2a) gamma k=1 ++ [collapse2a]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-12858.0000164883217152101`8., 1.1969629106258219487613788`8.*^6, -1.1841049106093336270461687`8.*^6};  |collapse prediction - brute force| / max = 0
+   (2a) gamma k=1 +- [collapse2a]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-4675.6363696321169873491`8., 0, 4675.6363696321169873491`8.};  |collapse prediction - brute force| / max = 0
+   (2b) alpha k=0 ++ [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-244172.1215252327760060104`8., 0, 244172.1215252327760060104`8.};  |collapse prediction - brute force| / max = 0
+   (2b) alpha k=0 +- [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {56107.6364355854038481897`8., 0, -56107.6364355854038481897`8.};  |collapse prediction - brute force| / max = 0
+   (2b) alpha k=1 ++ [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {85720.0001099221447680675`8., 0, -85720.0001099221447680675`8.};  |collapse prediction - brute force| / max = 0
+   (2b) alpha k=1 +- [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {28053.8182177927019240948`8., 0, -28053.8182177927019240948`8.};  |collapse prediction - brute force| / max = 0
+   (2b) gamma k=0 ++ [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {244172.1215252327760060104`8., 0, -244172.1215252327760060104`8.};  |collapse prediction - brute force| / max = 0
+   (2b) gamma k=0 +- [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-56107.6364355854038481897`8., 0, 56107.6364355854038481897`8.};  |collapse prediction - brute force| / max = 0
+   (2b) gamma k=1 ++ [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-649.3939402266829149096`8., 0, 649.3939402266829149096`8.};  |collapse prediction - brute force| / max = 0
+   (2b) gamma k=1 +- [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-4675.6363696321169873491`8., 0, 4675.6363696321169873491`8.};  |collapse prediction - brute force| / max = 0
+   (2c) alpha k=0 ++ [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {19871.4545709364971962338`8., 149620.3638282277435951723`8., -169491.8183991642407914062`8.};  |collapse prediction - brute force| / max = 0
+   (2c) alpha k=0 +- [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-19871.4545709364971962338`8., 0, 19871.4545709364971962338`8.};  |collapse prediction - brute force| / max = 0
+   (2c) alpha k=1 ++ [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {9351.2727392642339746983`8., 149620.3638282277435951723`8., -158971.6365674919775698706`8.};  |collapse prediction - brute force| / max = 0
+   (2c) alpha k=1 +- [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-9351.2727392642339746983`8., 0, 9351.2727392642339746983`8.};  |collapse prediction - brute force| / max = 0
+   (2c) gamma k=0 ++ [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-9351.2727392642339746983`8., 0, 9351.2727392642339746983`8.};  |collapse prediction - brute force| / max = 0
+   (2c) gamma k=0 +- [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {9351.2727392642339746983`8., 0, -9351.2727392642339746983`8.};  |collapse prediction - brute force| / max = 0
+   (2c) gamma k=1 ++ [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {-4675.6363696321169873491`8., -37405.0909570569358987931`8., 42080.7273266890528861422`8.};  |collapse prediction - brute force| / max = 0
+   (2c) gamma k=1 +- [out]: brute force T_B - T_A {LUH^2, LUH LE, LE^2} = {4675.6363696321169873491`8., 0, -4675.6363696321169873491`8.};  |collapse prediction - brute force| / max = 0
+   key-variations tested: (2a) 8/8, (2b) 8/8, (2c) 8/8;  missing: {}
+PASS  per key-variation: collapse prediction = brute-force scheme B to 1e-12 (relative) at LUH^2, LUH LE, LE^2, every tested key-variation   [24]
+   (2a) alpha brute force scheme B no delta {-472, 1984, -1512}  + A5 delta {-576, 1984, -1408}
+   (2a) gamma brute force scheme B no delta {1103/6, -2555/3, 4007/6}  + A5 delta {673/3, -2555/3, 1882/3}
+PASS  (2a)_B from 8 brute-force key-variations = collapse prediction
+
+== 4. Outer-line delta terms: A5 Tdelta vs scheme-B [BR]-level and blind-level (key delta) ==
+   (2a) alpha  A5 {-104, 0, 104}       B [BR]-level {-104, 0, 104}       blind {-104, 0, 104}
+   (2a) gamma  A5 {81/2, 0, -81/2}     B [BR]-level {81/2, 0, -81/2}     blind {81/2, 0, -81/2}
+   (2b) alpha  A5 {-12, 0, 12}         B [BR]-level {-12, 0, 12}         blind {-12, 0, 12}
+   (2b) gamma  A5 {-24, 0, 24}         B [BR]-level {-24, 0, 24}         blind {-24, 0, 24}
+   (2c) alpha  A5 {26, 0, -26}         B [BR]-level {26, 0, -26}         blind {26, 0, -26}
+   (2c) gamma  A5 {-2, 0, 2}           B [BR]-level {-2, 0, 2}           blind {-2, 0, 2}
+PASS  delta terms: LUH^2, LUH LE, LE^2 identical for A5 Tdelta, scheme-B [BR] level and blind level (all diagrams)
+
+== 5. (2d) from A6 cache/T43.mx (assemble43, as A7) ==
+   scheme A: a43 {-13/3, 0, 13/3}, c43 {2, 0, -2} (2^6 units);  2^7 alpha {-30, 0, 30}, gamma {4, 0, -4}
+   scheme B: a43 {-13/3, 0, 13/3}, c43 {2, 0, -2} (2^6 units);  2^7 alpha {-30, 0, 30}, gamma {4, 0, -4}
+PASS  (2d): a43 = {-13/3, 0, 13/3}, c43 = {2, 0, -2} in schemes A and B (A6, (4.22))
+
+== 6. Blind additions and engine -> mode-sum correction (singlelog/assemble.mx, corr) ==
+PASS  singlelog corr has the four families
+   (2a) graviton loop of the graviton SE    (I) blind addition {b, d}: {{-2208, 985}, {2208, -985}}   (II) engine -> ms: {{0, 0}, {0, 0}}
+   (2b) ghost loop of the graviton SE       (I) blind addition {b, d}: {{0, 0}, {0, 0}}               (II) engine -> ms: {{0, 0}, {0, 0}}
+   (2c) ghost SE (ghost outer loop)         (I) blind addition {b, d}: {{0, 0}, {0, 0}}               (II) engine -> ms: {{0, 0}, {0, 0}}
+   (2e) seagull (graviton outer loop)       (I) blind addition {b, d}: {{912, -432}, {-912, 432}}     (II) engine -> ms: {{0, 0}, {0, 0}}
+
+== 7. Assembly: per diagram {a, b, d-slot} = {LUH^2, LUH LE, LE^2} (2^7 units), P(L,L) = a + b + d-slot ==
+PASS  B TW recipe identical with A5, scheme-B [BR]-level and blind-level delta terms (degree 2)
+
+  A (A5 + A5 delta; (2d) A6 A):
+   (2a)     alpha {-6445/12, -644, 14173/12}   gamma {4441/24, 1937/6, -4063/8}     P {0, 0}      
+            {h, lambda}:  a {1970/27, -2437/36}    b {7753/54, -1942/9}     d-slot {-11693/54, 10205/36}  P {0, 0}
+   (2b)     alpha {2315/6, -460, 445/6}        gamma {-5419/24, 668/3, 25/8}        P {0, 0}      
+            {h, lambda}:  a {-22465/216, 1552/9}   b {2650/27, -1292/9}     d-slot {1265/216, -260/9}     P {0, 0}
+   (2c)     alpha {453/2, -12, -429/2}         gamma {-62, -2, 64}                  P {0, 0}      
+            {h, lambda}:  a {-787/36, 43/6}        b {-16/9, 20/3}          d-slot {851/36, -83/6}        P {0, 0}
+   (2d)     alpha {-30, 0, 30}                 gamma {4, 0, -4}                     P {0, 0}      
+            {h, lambda}:  a {5/9, 14/3}            b {0, 0}                 d-slot {-5/9, -14/3}          P {0, 0}
+   total    alpha {181/4, -1116, 4283/4}       gamma {-395/4, 1087/2, -1779/4}      P {0, 0}      
+            {h, lambda}:  a {-3769/72, 1399/12}    b {4319/18, -1058/3}     d-slot {-13507/72, 2833/12}   P {0, 0}
+
+  B TW recipe (engine + A5 delta):
+   (2a)     alpha {-576, 1984, -1408}          gamma {673/3, -2555/3, 1882/3}       P {0, 0}      
+            {h, lambda}:  a {2501/27, -964/9}      b {-9799/27, 4268/9}     d-slot {7298/27, -3304/9}     P {0, 0}
+   (2b)     alpha {234, -460, 226}             gamma {-400/3, 668/3, -268/3}        P {0, 0}      
+            {h, lambda}:  a {-1649/27, 898/9}      b {2650/27, -1292/9}     d-slot {-1001/27, 394/9}      P {0, 0}
+   (2c)     alpha {216, -204, -12}             gamma {-56, 70, -14}                 P {0, 0}      
+            {h, lambda}:  a {-172/9, 8/3}          b {248/9, -76/3}         d-slot {-76/9, 68/3}          P {0, 0}
+   (2d)     alpha {-30, 0, 30}                 gamma {4, 0, -4}                     P {0, 0}      
+            {h, lambda}:  a {5/9, 14/3}            b {0, 0}                 d-slot {-5/9, -14/3}          P {0, 0}
+   total    alpha {-156, 1320, -1164}          gamma {39, -559, 520}                P {0, 0}      
+            {h, lambda}:  a {13, 0}                b {-2135/9, 916/3}       d-slot {2018/9, -916/3}       P {0, 0}
+
+  B TW recipe (engine + scheme-B [BR]-level delta):
+   (2a)     alpha {-576, 1984, -1408}          gamma {673/3, -2555/3, 1882/3}       P {0, 0}      
+            {h, lambda}:  a {2501/27, -964/9}      b {-9799/27, 4268/9}     d-slot {7298/27, -3304/9}     P {0, 0}
+   (2b)     alpha {234, -460, 226}             gamma {-400/3, 668/3, -268/3}        P {0, 0}      
+            {h, lambda}:  a {-1649/27, 898/9}      b {2650/27, -1292/9}     d-slot {-1001/27, 394/9}      P {0, 0}
+   (2c)     alpha {216, -204, -12}             gamma {-56, 70, -14}                 P {0, 0}      
+            {h, lambda}:  a {-172/9, 8/3}          b {248/9, -76/3}         d-slot {-76/9, 68/3}          P {0, 0}
+   (2d)     alpha {-30, 0, 30}                 gamma {4, 0, -4}                     P {0, 0}      
+            {h, lambda}:  a {5/9, 14/3}            b {0, 0}                 d-slot {-5/9, -14/3}          P {0, 0}
+   total    alpha {-156, 1320, -1164}          gamma {39, -559, 520}                P {0, 0}      
+            {h, lambda}:  a {13, 0}                b {-2135/9, 916/3}       d-slot {2018/9, -916/3}       P {0, 0}
+
+  B TW recipe (engine + blind-level delta):
+   (2a)     alpha {-576, 1984, -1408}          gamma {673/3, -2555/3, 1882/3}       P {0, 0}      
+            {h, lambda}:  a {2501/27, -964/9}      b {-9799/27, 4268/9}     d-slot {7298/27, -3304/9}     P {0, 0}
+   (2b)     alpha {234, -460, 226}             gamma {-400/3, 668/3, -268/3}        P {0, 0}      
+            {h, lambda}:  a {-1649/27, 898/9}      b {2650/27, -1292/9}     d-slot {-1001/27, 394/9}      P {0, 0}
+   (2c)     alpha {216, -204, -12}             gamma {-56, 70, -14}                 P {0, 0}      
+            {h, lambda}:  a {-172/9, 8/3}          b {248/9, -76/3}         d-slot {-76/9, 68/3}          P {0, 0}
+   (2d)     alpha {-30, 0, 30}                 gamma {4, 0, -4}                     P {0, 0}      
+            {h, lambda}:  a {5/9, 14/3}            b {0, 0}                 d-slot {-5/9, -14/3}          P {0, 0}
+   total    alpha {-156, 1320, -1164}          gamma {39, -559, 520}                P {0, 0}      
+            {h, lambda}:  a {13, 0}                b {-2135/9, 916/3}       d-slot {2018/9, -916/3}       P {0, 0}
+
+  blind (B + inner contacts + seagull (2e) + ms correction):
+   (2a)     alpha {-576, -224, 800}            gamma {673/3, 400/3, -1073/3}        P {0, 0}      
+            {h, lambda}:  a {2501/27, -964/9}      b {1664/27, -928/9}      d-slot {-4165/27, 1892/9}     P {0, 0}
+   (2b)     alpha {234, -460, 226}             gamma {-400/3, 668/3, -268/3}        P {0, 0}      
+            {h, lambda}:  a {-1649/27, 898/9}      b {2650/27, -1292/9}     d-slot {-1001/27, 394/9}      P {0, 0}
+   (2c)     alpha {216, -204, -12}             gamma {-56, 70, -14}                 P {0, 0}      
+            {h, lambda}:  a {-172/9, 8/3}          b {248/9, -76/3}         d-slot {-76/9, 68/3}          P {0, 0}
+   (2d)     alpha {-30, 0, 30}                 gamma {4, 0, -4}                     P {0, 0}      
+            {h, lambda}:  a {5/9, 14/3}            b {0, 0}                 d-slot {-5/9, -14/3}          P {0, 0}
+   (2e)     alpha {0, 912, -912}               gamma {0, -432, 432}                 P {0, 0}      
+            {h, lambda}:  a {0, 0}                 b {-568/3, 272}          d-slot {568/3, -272}          P {0, 0}
+   total    alpha {-156, 24, 132}              gamma {39, -6, -33}                  P {0, 0}      
+            {h, lambda}:  a {13, 0}                b {-2, 0}                d-slot {-11, 0}               P {0, 0}
+
+== 8. A7 chain (lib/ExternalLeg.wl): a-hat, c-hat, A ln^3, C ln^2, h, h1, h0; lambda, mu ==
+   chain on generic (a-hat, c-hat) = (xa, xc) LUH^2 + (ya, yc) LUH LE + (za, zc) LE^2:
+      A ln^3 = (-4*xa)/9;  C ln^2 = (-3*xa)/2 - xc/2;  h = xa/12 + xc/4
+      h1 (coefficient of Ht in the bracket) = (-11*xa)/36 - xc/4 + LE*(-1/12*ya - yc/4);  h0 = (49*xa)/216 + xc/8 + LE*((11*ya)/72 + yc/8) + LE^2*(za/12 + zc/4)
+PASS  chain: A ln^3 = -4/9 a-hat, C ln^2 = -(3 a-hat + c-hat)/2, h = a-hat/12 + c-hat/4 (A7 linear relations)
+PASS  chain h of a 3-3-3-normalized diagram = (alpha + 10 gamma)/18 and lambda = -(alpha + 4 gamma)/3
+
+  A (A5 + A5 delta; (2d) A6 A):   a-hat, c-hat, A ln^3, C ln^2, h | h1[LE], h0[LE^2] | lambda, mu
+   (2a)    {-8449/36, 4441/12, 8449/81, 167, 1970/27}  |  {-7753/54, -11693/54}  |  {-2437/36, -3940/9}
+   (2b)    {3841/36, -5419/12, -3841/81, 263/4, -22465/216}  |  {-2650/27, 1265/216}  |  {1552/9, 22465/36}
+   (2c)    {329/3, -124, -1316/27, -205/2, -787/36}  |  {16/9, 851/36}  |  {43/6, 787/6}
+   (2d)    {-52/3, 8, 208/27, 22, 5/9}  |  {0, -5/9}  |  {14/3, -10/3}
+   total   {-107/3, -395/2, 428/27, 609/4, -3769/72}  |  {-4319/18, -13507/72}  |  {1399/12, 3769/12}
+
+  B TW recipe (engine + A5 delta):   a-hat, c-hat, A ln^3, C ln^2, h | h1[LE], h0[LE^2] | lambda, mu
+   (2a)    {-2110/9, 1346/3, 8440/81, 382/3, 2501/27}  |  {9799/27, 7298/27}  |  {-964/9, -5002/9}
+   (2b)    {604/9, -800/3, -2416/81, 98/3, -1649/27}  |  {-2650/27, -1001/27}  |  {898/9, 3298/9}
+   (2c)    {320/3, -112, -1280/27, -104, -172/9}  |  {-248/9, -76/9}  |  {8/3, 344/3}
+   (2d)    {-52/3, 8, 208/27, 22, 5/9}  |  {0, -5/9}  |  {14/3, -10/3}
+   total   {-78, 78, 104/3, 78, 13}  |  {2135/9, 2018/9}  |  {0, -78}
+
+  B TW recipe (engine + scheme-B [BR]-level delta):   a-hat, c-hat, A ln^3, C ln^2, h | h1[LE], h0[LE^2] | lambda, mu
+   (2a)    {-2110/9, 1346/3, 8440/81, 382/3, 2501/27}  |  {9799/27, 7298/27}  |  {-964/9, -5002/9}
+   (2b)    {604/9, -800/3, -2416/81, 98/3, -1649/27}  |  {-2650/27, -1001/27}  |  {898/9, 3298/9}
+   (2c)    {320/3, -112, -1280/27, -104, -172/9}  |  {-248/9, -76/9}  |  {8/3, 344/3}
+   (2d)    {-52/3, 8, 208/27, 22, 5/9}  |  {0, -5/9}  |  {14/3, -10/3}
+   total   {-78, 78, 104/3, 78, 13}  |  {2135/9, 2018/9}  |  {0, -78}
+
+  B TW recipe (engine + blind-level delta):   a-hat, c-hat, A ln^3, C ln^2, h | h1[LE], h0[LE^2] | lambda, mu
+   (2a)    {-2110/9, 1346/3, 8440/81, 382/3, 2501/27}  |  {9799/27, 7298/27}  |  {-964/9, -5002/9}
+   (2b)    {604/9, -800/3, -2416/81, 98/3, -1649/27}  |  {-2650/27, -1001/27}  |  {898/9, 3298/9}
+   (2c)    {320/3, -112, -1280/27, -104, -172/9}  |  {-248/9, -76/9}  |  {8/3, 344/3}
+   (2d)    {-52/3, 8, 208/27, 22, 5/9}  |  {0, -5/9}  |  {14/3, -10/3}
+   total   {-78, 78, 104/3, 78, 13}  |  {2135/9, 2018/9}  |  {0, -78}
+
+  blind (B + inner contacts + seagull (2e) + ms correction):   a-hat, c-hat, A ln^3, C ln^2, h | h1[LE], h0[LE^2] | lambda, mu
+   (2a)    {-2110/9, 1346/3, 8440/81, 382/3, 2501/27}  |  {-1664/27, -4165/27}  |  {-964/9, -5002/9}
+   (2b)    {604/9, -800/3, -2416/81, 98/3, -1649/27}  |  {-2650/27, -1001/27}  |  {898/9, 3298/9}
+   (2c)    {320/3, -112, -1280/27, -104, -172/9}  |  {-248/9, -76/9}  |  {8/3, 344/3}
+   (2d)    {-52/3, 8, 208/27, 22, 5/9}  |  {0, -5/9}  |  {14/3, -10/3}
+   (2e)    {0, 0, 0, 0, 0}  |  {568/3, 568/3}  |  {0, 0}
+   total   {-78, 78, 104/3, 78, 13}  |  {2, -11}  |  {0, -78}
+PASS  scheme A through the chain reproduces A7: total h = -3769/72, lambda = 1399/12, per diagram h (2a) 1970/27, (2b) -22465/216, (2c) -787/36, (2d) 5/9
+PASS  (2d): h = 5/9, lambda = 14/3 (A6/A7) in both schemes
+
+   naive conversion LE -> LE_ph + LUH (derived reading; premise P3 of devam16 theory/recipe.md section 4): totals
+   A (A5 + A5 delta; (2d) A6 A)                               LUH^2 (= P) {0, 0}         LUH LE_ph (= b + 2 d) {2051/2, -346}   LE_ph^2 {4283/4, -1779/4} h_phys 0, lambda_phys 0, h1[LE_ph] 541/4
+   B TW recipe (engine + A5 delta)                            LUH^2 (= P) {0, 0}         LUH LE_ph (= b + 2 d) {-1008, 481}     LE_ph^2 {-1164, 520}   h_phys 0, lambda_phys 0, h1[LE_ph] -1901/9
+   B TW recipe (engine + scheme-B [BR]-level delta)           LUH^2 (= P) {0, 0}         LUH LE_ph (= b + 2 d) {-1008, 481}     LE_ph^2 {-1164, 520}   h_phys 0, lambda_phys 0, h1[LE_ph] -1901/9
+   B TW recipe (engine + blind-level delta)                   LUH^2 (= P) {0, 0}         LUH LE_ph (= b + 2 d) {-1008, 481}     LE_ph^2 {-1164, 520}   h_phys 0, lambda_phys 0, h1[LE_ph] -1901/9
+   blind (B + inner contacts + seagull (2e) + ms correction)  LUH^2 (= P) {0, 0}         LUH LE_ph (= b + 2 d) {288, -72}       LE_ph^2 {132, -33}     h_phys 0, lambda_phys 0, h1[LE_ph] 24
+
+== 9. Comparison with [BR] (3.50), (5.1)-(5.3) (comparison only) and with A7 scheme A ==
+
+  A (A5 + A5 delta; (2d) A6 A):
+   (2a) LUH^2 (alpha, gamma) {-6445/12, 4441/24} [BR] (3.50) {-492, 1157/6}   diff {-541/12, -187/24}
+   (2b) LUH^2 (alpha, gamma) {2315/6, -5419/24} [BR] (3.50) {234, -400/3}    diff {911/6, -2219/24}
+   (2c) LUH^2 (alpha, gamma) {453/2, -62}       [BR] (3.50) {216, -56}       diff {21/2, -6}
+   (2a) ours {-8449/36, 4441/12, 8449/81, 167, 1970/27}           [BR] {-1795/9, 1157/3, 7180/81, 319/3, 4309/54}     diff {-141/4, -187/12, 47/3, 182/3, -41/6}
+   (2b) ours {3841/36, -5419/12, -3841/81, 263/4, -22465/216}     [BR] {604/9, -800/3, -2416/81, 98/3, -1649/27}      diff {475/12, -2219/12, -475/27, 397/12, -3091/72}
+   (2c) ours {329/3, -124, -1316/27, -205/2, -787/36}             [BR] {320/3, -112, -1280/27, -104, -172/9}          diff {3, -12, -4/3, 3/2, -11/4}
+   (2d) ours {-52/3, 8, 208/27, 22, 5/9}                          [BR] {-52/3, 8, 208/27, 22, 5/9}                    diff {0, 0, 0, 0, 0}
+   total ours: h = -3769/72 (-52.3472222222222222222`6.), lambda = 1399/12, mu = 3769/12, A ln^3 = 428/27, C ln^2 = 609/4;  [BR] (5.3b) h = 1/6, lambda = 14, mu = -1, A ln^3 = 172/9, 2 x C ln^2 = 57;  A7 scheme A h = -3769/72
+
+  B TW recipe (engine + A5 delta):
+   (2a) LUH^2 (alpha, gamma) {-576, 673/3}      [BR] (3.50) {-492, 1157/6}   diff {-84, 63/2}
+   (2b) LUH^2 (alpha, gamma) {234, -400/3}      [BR] (3.50) {234, -400/3}    diff {0, 0}
+   (2c) LUH^2 (alpha, gamma) {216, -56}         [BR] (3.50) {216, -56}       diff {0, 0}
+   (2a) ours {-2110/9, 1346/3, 8440/81, 382/3, 2501/27}           [BR] {-1795/9, 1157/3, 7180/81, 319/3, 4309/54}     diff {-35, 63, 140/9, 21, 77/6}
+   (2b) ours {604/9, -800/3, -2416/81, 98/3, -1649/27}            [BR] {604/9, -800/3, -2416/81, 98/3, -1649/27}      diff {0, 0, 0, 0, 0}
+   (2c) ours {320/3, -112, -1280/27, -104, -172/9}                [BR] {320/3, -112, -1280/27, -104, -172/9}          diff {0, 0, 0, 0, 0}
+   (2d) ours {-52/3, 8, 208/27, 22, 5/9}                          [BR] {-52/3, 8, 208/27, 22, 5/9}                    diff {0, 0, 0, 0, 0}
+   total ours: h = 13 (13.`6.), lambda = 0, mu = -78, A ln^3 = 104/3, C ln^2 = 78;  [BR] (5.3b) h = 1/6, lambda = 14, mu = -1, A ln^3 = 172/9, 2 x C ln^2 = 57;  A7 scheme A h = -3769/72
+
+  B TW recipe (engine + scheme-B [BR]-level delta):
+   (2a) LUH^2 (alpha, gamma) {-576, 673/3}      [BR] (3.50) {-492, 1157/6}   diff {-84, 63/2}
+   (2b) LUH^2 (alpha, gamma) {234, -400/3}      [BR] (3.50) {234, -400/3}    diff {0, 0}
+   (2c) LUH^2 (alpha, gamma) {216, -56}         [BR] (3.50) {216, -56}       diff {0, 0}
+   (2a) ours {-2110/9, 1346/3, 8440/81, 382/3, 2501/27}           [BR] {-1795/9, 1157/3, 7180/81, 319/3, 4309/54}     diff {-35, 63, 140/9, 21, 77/6}
+   (2b) ours {604/9, -800/3, -2416/81, 98/3, -1649/27}            [BR] {604/9, -800/3, -2416/81, 98/3, -1649/27}      diff {0, 0, 0, 0, 0}
+   (2c) ours {320/3, -112, -1280/27, -104, -172/9}                [BR] {320/3, -112, -1280/27, -104, -172/9}          diff {0, 0, 0, 0, 0}
+   (2d) ours {-52/3, 8, 208/27, 22, 5/9}                          [BR] {-52/3, 8, 208/27, 22, 5/9}                    diff {0, 0, 0, 0, 0}
+   total ours: h = 13 (13.`6.), lambda = 0, mu = -78, A ln^3 = 104/3, C ln^2 = 78;  [BR] (5.3b) h = 1/6, lambda = 14, mu = -1, A ln^3 = 172/9, 2 x C ln^2 = 57;  A7 scheme A h = -3769/72
+
+  B TW recipe (engine + blind-level delta):
+   (2a) LUH^2 (alpha, gamma) {-576, 673/3}      [BR] (3.50) {-492, 1157/6}   diff {-84, 63/2}
+   (2b) LUH^2 (alpha, gamma) {234, -400/3}      [BR] (3.50) {234, -400/3}    diff {0, 0}
+   (2c) LUH^2 (alpha, gamma) {216, -56}         [BR] (3.50) {216, -56}       diff {0, 0}
+   (2a) ours {-2110/9, 1346/3, 8440/81, 382/3, 2501/27}           [BR] {-1795/9, 1157/3, 7180/81, 319/3, 4309/54}     diff {-35, 63, 140/9, 21, 77/6}
+   (2b) ours {604/9, -800/3, -2416/81, 98/3, -1649/27}            [BR] {604/9, -800/3, -2416/81, 98/3, -1649/27}      diff {0, 0, 0, 0, 0}
+   (2c) ours {320/3, -112, -1280/27, -104, -172/9}                [BR] {320/3, -112, -1280/27, -104, -172/9}          diff {0, 0, 0, 0, 0}
+   (2d) ours {-52/3, 8, 208/27, 22, 5/9}                          [BR] {-52/3, 8, 208/27, 22, 5/9}                    diff {0, 0, 0, 0, 0}
+   total ours: h = 13 (13.`6.), lambda = 0, mu = -78, A ln^3 = 104/3, C ln^2 = 78;  [BR] (5.3b) h = 1/6, lambda = 14, mu = -1, A ln^3 = 172/9, 2 x C ln^2 = 57;  A7 scheme A h = -3769/72
+
+  blind (B + inner contacts + seagull (2e) + ms correction):
+   (2a) LUH^2 (alpha, gamma) {-576, 673/3}      [BR] (3.50) {-492, 1157/6}   diff {-84, 63/2}
+   (2b) LUH^2 (alpha, gamma) {234, -400/3}      [BR] (3.50) {234, -400/3}    diff {0, 0}
+   (2c) LUH^2 (alpha, gamma) {216, -56}         [BR] (3.50) {216, -56}       diff {0, 0}
+   (2a) ours {-2110/9, 1346/3, 8440/81, 382/3, 2501/27}           [BR] {-1795/9, 1157/3, 7180/81, 319/3, 4309/54}     diff {-35, 63, 140/9, 21, 77/6}
+   (2b) ours {604/9, -800/3, -2416/81, 98/3, -1649/27}            [BR] {604/9, -800/3, -2416/81, 98/3, -1649/27}      diff {0, 0, 0, 0, 0}
+   (2c) ours {320/3, -112, -1280/27, -104, -172/9}                [BR] {320/3, -112, -1280/27, -104, -172/9}          diff {0, 0, 0, 0, 0}
+   (2d) ours {-52/3, 8, 208/27, 22, 5/9}                          [BR] {-52/3, 8, 208/27, 22, 5/9}                    diff {0, 0, 0, 0, 0}
+   (2e) (not in [BR]'s sum): {a-hat, c-hat, A ln^3, C ln^2, h} = {0, 0, 0, 0, 0}
+   total ours: h = 13 (13.`6.), lambda = 0, mu = -78, A ln^3 = 104/3, C ln^2 = 78;  [BR] (5.3b) h = 1/6, lambda = 14, mu = -1, A ln^3 = 172/9, 2 x C ln^2 = 57;  A7 scheme A h = -3769/72
+
+== 10. Cross-check of b with modesumB (eps identity b = c1[bubble LE kernel]; transcribed from modesumB/final_bd.txt, c~ = 2^7 units) ==
+   (2a) TW recipe   assembled {1984, -2555/3}    modesumB {1984, -2555/3}   equal
+   (2a) blind       assembled {-224, 400/3}      modesumB {-224, 400/3}     equal
+   (2b)             assembled {-460, 668/3}      modesumB {-460, 668/3}     equal
+   (2c)             assembled {-204, 70}         modesumB {-204, 70}        equal
+   (2e)             assembled {912, -432}        modesumB {912, -432}       equal
+   all TW recipe    assembled {1320, -559}       modesumB {1320, -559}      equal
+   all blind        assembled {24, -6}           modesumB {24, -6}          equal
+PASS  b (LUH LE) per family and in total = modesumB eps identity
+   (2a) blind   d-slot (assembled, blind) {800, -1073/3}     c2/2 (modesumB) {272, -356/3}    implied G = 2 d - c2: {1056, -478}     {h, lambda}(G) {-1862/9, 856/3}
+   (2b)         d-slot (assembled, blind) {226, -268/3}      c2/2 (modesumB) {226, -268/3}    implied G = 2 d - c2: {0, 0}           {h, lambda}(G) {0, 0}
+   (2c)         d-slot (assembled, blind) {-12, -14}         c2/2 (modesumB) {102, -35}       implied G = 2 d - c2: {-228, 42}       {h, lambda}(G) {32/3, 20}
+   (2e)         d-slot (assembled, blind) {-912, 432}        c2/2 (modesumB) {-456, 216}      implied G = 2 d - c2: {-912, 432}      {h, lambda}(G) {568/3, -272}
+   (2d)         d-slot (assembled, blind) {30, -4}           c2/2 (modesumB) {0, 0}           implied G = 2 d - c2: {60, -8}         {h, lambda}(G) {-10/9, -28/3}
+   total: d-slot (blind, (2a)-(2e); (2f) = 0 derived) {132, -33} {h, lambda} {-11, 0};  implied G_total {-24, -12} {h, lambda} {-8, 24}
+   modesumB under the FR-completion assumption (G = T_gr = (18, -9) sti = (72, -36) c~): d = (180, -45) c~, {h, lambda} {-15, 0};  difference assembled - assumed: d {-48, 12} {h, lambda} {4, 0}, G {-96, 24}
+
+== Structural checks ==
+PASS  ln Lam drops out (relative) in every combination used   [4.622818557238941321`3.*^-20]
+PASS  spurious (Lam/u)^q terms cancel within each monomial (relative)   [0``30.]
+PASS  polynomials are real (relative)   [0``30.15051499783199]
+PASS  every coefficient rationalized (residual < 1e-20 relative) and numeric   [{0``30., 0}]
+PASS  P(L,L) = 0 per diagram and projection in every set
+PASS  B - A per diagram is P-neutral
+
+SUMMARY: 24 PASS, 0 FAIL;  run time 0 s

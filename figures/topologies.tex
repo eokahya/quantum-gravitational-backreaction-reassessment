@@ -1,0 +1,40 @@
+% Original schematic of the 3-3-3 topologies in Tsamis and Woodard,
+% hep-ph/9602316v3, Fig. 2(a,b), p. 20.
+% Requires TikZ with decorations.pathmorphing and arrows.meta.
+\begin{tikzpicture}[
+    x=1mm, y=1mm, line cap=round, line join=round,
+    graviton/.style={
+      draw=black, line width=.55pt, decorate,
+      decoration={snake, amplitude=.52mm, segment length=3.15mm,
+                  pre length=.2mm, post length=.35mm}},
+    ghost/.style={draw=black, line width=.55pt, dash pattern=on 1.15mm off .65mm},
+    flow/.style={draw=black, line width=.55pt, -{Stealth[length=1.7mm,width=1.45mm]}},
+    every node/.style={inner sep=0pt, text=black, font=\footnotesize}]
+  \path[use as bounding box] (-19,-21) rectangle (61,17);
+  \foreach \panel/\offset/\paneltitle in
+      {a/0/{(2a) Graviton loop},b/42/{(2b) Ghost loop}} {
+    \begin{scope}[xshift=\offset mm]
+      \coordinate (X) at (0,7);
+      \coordinate (Y) at (-11.3,-1.6);
+      \coordinate (Z) at (11.3,-1.6);
+      \draw[graviton] (0,16) -- (X);
+      \draw[graviton] (X) .. controls (-5.9,7.1) and (-10.9,3.9) .. (Y);
+      \draw[graviton] (X) .. controls (5.9,7.1) and (10.9,3.9) .. (Z);
+      \def\gravitonpanel{a}
+      \ifx\panel\gravitonpanel
+        \draw[graviton] (Y) -- (Z);
+        \draw[graviton] (Y) .. controls (-11.3,-15.2) and (11.3,-15.2) .. (Z);
+      \else
+        \draw[ghost] (Y) -- (Z);
+        \draw[ghost] (Z) .. controls (11.3,-15.2) and (-11.3,-15.2) .. (Y);
+        \draw[flow] (-.95,-1.6) -- (.95,-1.6);
+        \draw[flow] (.95,-11.8) -- (-.95,-11.8);
+      \fi
+      \foreach \vertex in {X,Y,Z} \fill (\vertex) circle[radius=.63mm];
+      \node[anchor=south west] at (2,7.7) {$x$};
+      \node[anchor=east] at (-13.1,-1.6) {$y$};
+      \node[anchor=west] at (13.1,-1.6) {$z$};
+      \node at (0,-17.5) {\paneltitle};
+    \end{scope}
+  }
+\end{tikzpicture}

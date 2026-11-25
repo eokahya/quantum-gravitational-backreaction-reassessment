@@ -1,0 +1,4 @@
+BR-SE total, two-sided: {brse, 0, 32}
+BR-SE total, one-sided (expected nonzero): 64
+T6+T7 literal, two-sided: {T67lit, 32, 32}
+T6+T7 r18 bracket, two-sided: {T67alt, 32, 32}

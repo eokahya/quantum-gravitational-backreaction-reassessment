@@ -1,0 +1,553 @@
+{
+ "description": "KOD = B, task twolog_num: independent numerical route for the TWO-LOG monomials only (Log[H^2 W2] Log[H^2 Y2] and Log[H^2 Y2] Log[H^2 Z2]) of the (2a) ordered integrand, kernel Kgrav_corrected (decisive/B/diag2b/cache/integrand_Kgrav_corrected_*.mx). No analytic two-log master (teammate) is used.",
+ "method": {
+  "spatial": "SK-summed spatial functions Psi(al, be) = Sum s' s'' SP at eps = 0 (psi.py): {w,y} by the w-mass discontinuity (integral of the allowed library master SP[{1,m,n},y] over the mass), {y,z} by a large-Mz representation with the library soft constants; tabulated in rho = be/al (tabulate.py, nGL = 30; small-rho fit nodes re-tabulated with nGL = 54, tabulate_hp.py).",
+  "spatial_checks": "checks/analog_check2.py (code check on no-y-log analogs vs library masters, worst 3e-21; analog_ref.wl had an index-sign error for z power -1, corrected in analog_ref2.wl); checks/direct_psi.py: fully independent direct cubature (light-cone localization of the w line, exact angular reduction, complex radial contour, no library master), 9 types x 2 rho incl. w power -1 and z power -1, all LH components: worst relative deviation 6e-15 (checks/direct_psi_n20.log).",
+  "time": "tint.py: own quadrature of the two time integrals at eps = 0 with local finite parts (fixed cutoffs at the corner x = x' = x'' and at the x' = x'' edge, power terms dropped, ln(cutoff) -> 0); H = Lam = 1, u = 1e-6 ... 1e-11 (11 points); the leading u^{-4+k} log polynomial by least squares; v2 = smooth large-rho tail end (needed because single {y,z} types with w power 2 have pairwise cancelling x' -> x edge tails).",
+  "time_checks": "validation proxies (Log W2 -> TW^2/W2, Log Z2 -> TZ^2/Z2: single-log, done exactly in the true eps scheme B by the allowed library): see proxy_validation; [L^3], [L^4] of the two-log part are used as accuracy diagnostics (they vanish to ~1e-5 for alpha k0, k1 and gamma k0).",
+  "combination": "S_k = Sum_{s',s''} s' s'' T = 2 Re[T(++) - T(+-)] formed at the integrand level; alpha_k (gamma_k) = (1/(2^5 pi^4)) [u^4 (d_u)^k S_k]_{ln^2(Hu)} as in diag2b/assemble.wl.",
+  "per_variation": "separate T(++), T(+-) are NOT produced by this route (only their SK combination); the eps expansion is replaced by the eps = 0 finite-part scheme, which differs from the eps scheme by local terms: n = 0, 1 log coefficients and LUH*LE, LE^2 are not results of this route."
+ },
+ "notes": [
+  "[observed] with the original nGL = 30 tables the quadrature error of psi at small rho (1e-24..1e-21) corrupted the subleading small-rho fit coefficients; gamma k1 was then wrong by O(100) (spurious ln^4, ln^5 of u) and alpha k0, k1 by 0.007 and 0.03; with the nGL = 54 fit nodes every key gives [L^3] = [L^4] = 0 to < 1e-8 and simple rationals for [L^2] (final2.py / results/ are superseded)",
+  "[observed] single {y,z} types with w power 2 have x' -> x edge tails at large rho that diverge individually and cancel pairwise ((Y2 - Z2) structure of the integrand); the smooth tail end of tint v2 keeps the cancellation smooth in u",
+  "[observed] gamma k0 = -alpha k0 exactly for the two-log monomials (the two-log parts of the two k = 0 integrands are opposite)"
+ ],
+ "assumptions": [
+  "[assumed] local terms at x' = x'' (scheme differences of the edge finite part) do not change the ln^2(Hu) coefficient (prompt / LEDGER Devam 10); supported by the proxies",
+  "[assumed] the al >= 1/2 region feeds only subleading powers of u (dimension count; checked implicitly by the u fits)",
+  "[assumed] inner T* contact terms dropped (task text)"
+ ],
+ "keys": {
+  "Kgrav_corrected_alpha_k0": {
+   "source": {
+    "wy": "results_hp",
+    "yz": "results_hp"
+   },
+   "per_kind": {
+    "wy": {
+     "[L^n]/(2^5 pi^4), n=2..5": [
+      "1.66666666683641",
+      "1.54774144461146e-12",
+      "1.7066306872684e-14",
+      "0.0"
+     ],
+     "fit_spread [L^2]": "5.49e-9",
+     "sys_proxy [L^2]": "1.72e-9",
+     "shift vs previous tables [L^2] (|hp - secondary|; documents the correction, NOT an error of the hp value)": "0.000901",
+     "base model": "(4, 1)",
+     "adequate models": [
+      "(4, 1)",
+      "(5, 1)",
+      "(6, 0)",
+      "(4, 2)",
+      "(5, 2)",
+      "(6, 1)"
+     ],
+     "residuals": {
+      "(4, 0)": "1.04e-8",
+      "(4, 1)": "1.54e-9",
+      "(5, 0)": "4.54e-9",
+      "(5, 1)": "5.66e-10",
+      "(6, 0)": "1.62e-9",
+      "(4, 2)": "1.97e-10",
+      "(5, 2)": "5.71e-11",
+      "(6, 1)": "1.6e-10"
+     },
+     "p (u^{-4+k} coefficients of L^0..L^5)": [
+      "-31064.2901205293608",
+      "188437.919748234198",
+      "5195.1515223425717",
+      "4.82445079280818282e-9",
+      "5.31972300728159964e-11",
+      "0.0"
+     ]
+    },
+    "yz": {
+     "[L^n]/(2^5 pi^4), n=2..5": [
+      "115.66666666302",
+      "-1.0424551737311e-10",
+      "-1.08125888125605e-12",
+      "0.0"
+     ],
+     "fit_spread [L^2]": "1.93e-6",
+     "sys_proxy [L^2]": "1.13e-7",
+     "shift vs previous tables [L^2] (|hp - secondary|; documents the correction, NOT an error of the hp value)": "0.00578",
+     "base model": "(4, 2)",
+     "adequate models": [
+      "(4, 2)",
+      "(5, 2)",
+      "(6, 1)"
+     ],
+     "residuals": {
+      "(4, 0)": "2.98e-5",
+      "(4, 1)": "1.16e-6",
+      "(5, 0)": "7.98e-6",
+      "(5, 1)": "2.73e-7",
+      "(6, 0)": "1.66e-6",
+      "(4, 2)": "1.58e-8",
+      "(5, 2)": "2.87e-9",
+      "(6, 1)": "4.81e-8"
+     },
+     "p (u^{-4+k} coefficients of L^0..L^5)": [
+      "-67697.2271646808239",
+      "115989.812683699164",
+      "360543.515602486411",
+      "-3.24942754933887692e-7",
+      "-3.37038223345901074e-9",
+      "0.0"
+     ]
+    }
+   },
+   "A1=1/4,NT2=24 variant |d[L^2]|": {},
+   "total": {
+    "[L^n]/(2^5 pi^4), n=2..5": [
+     "117.333333329775",
+     "-1.05055479473329e-10",
+     "-1.08979836767506e-12",
+     "0.0"
+    ],
+    "error [L^2] (per-kind fit + sys_proxy, + numerical: max(|[L^3]|, |[L^4]|, A1 variant))": "2.05e-6",
+    "fit_spread [L^2] of the total": "1.93e-6",
+    "base model": "(4, 2)",
+    "adequate models": [
+     "(4, 2)",
+     "(5, 2)",
+     "(6, 1)"
+    ],
+    "p (u^{-4+k} coefficients of L^0..L^5)": [
+     "-98761.517307718153",
+     "304427.732428032646",
+     "365738.667124575122",
+     "-3.27467480436423797e-7",
+     "-3.3970005889781456e-9",
+     "0.0"
+    ]
+   }
+  },
+  "Kgrav_corrected_alpha_k1": {
+   "source": {
+    "wy": "results_hp",
+    "yz": "results_hp"
+   },
+   "per_kind": {
+    "wy": {
+     "[L^n]/(2^5 pi^4), n=2..5": [
+      "-15.4999999828785",
+      "5.04157339045056e-10",
+      "5.64109070829979e-12",
+      "0.0"
+     ],
+     "fit_spread [L^2]": "1.72e-6",
+     "sys_proxy [L^2]": "1.6e-8",
+     "shift vs previous tables [L^2] (|hp - secondary|; documents the correction, NOT an error of the hp value)": "0.00356",
+     "base model": "(4, 1)",
+     "adequate models": [
+      "(4, 1)",
+      "(5, 1)",
+      "(6, 0)",
+      "(4, 2)",
+      "(5, 2)",
+      "(6, 1)"
+     ],
+     "residuals": {
+      "(4, 0)": "1.17e-6",
+      "(4, 1)": "1.69e-7",
+      "(5, 0)": "5.04e-7",
+      "(5, 1)": "6.13e-8",
+      "(6, 0)": "1.79e-7",
+      "(4, 2)": "2.1e-8",
+      "(5, 2)": "6.01e-9",
+      "(6, 1)": "1.72e-8"
+     },
+     "p (u^{-4+k} coefficients of L^0..L^5)": [
+      "-327699.547563004358",
+      "585282.103776766071",
+      "16104.9696993003481",
+      "-5.31649772362112825e-7",
+      "-5.86126419558228632e-9",
+      "0.0"
+     ]
+    },
+    "yz": {
+     "[L^n]/(2^5 pi^4), n=2..5": [
+      "-296.499999998736",
+      "2.12621630912729e-10",
+      "2.240418267678e-12",
+      "0.0"
+     ],
+     "fit_spread [L^2]": "3.16e-6",
+     "sys_proxy [L^2]": "2.9e-7",
+     "shift vs previous tables [L^2] (|hp - secondary|; documents the correction, NOT an error of the hp value)": "0.0277",
+     "base model": "(4, 2)",
+     "adequate models": [
+      "(4, 2)",
+      "(5, 2)",
+      "(6, 1)"
+     ],
+     "residuals": {
+      "(4, 0)": "0.0535",
+      "(4, 1)": "6.79e-7",
+      "(5, 0)": "0.0163",
+      "(5, 1)": "1.58e-7",
+      "(6, 0)": "0.00392",
+      "(4, 2)": "1.17e-8",
+      "(5, 2)": "2.37e-9",
+      "(6, 1)": "2.7e-8"
+     },
+     "p (u^{-4+k} coefficients of L^0..L^5)": [
+      "-244443.0606040767",
+      "535132.866738779617",
+      "308072.485242000757",
+      "-2.24024134514098343e-7",
+      "-2.32786247456521154e-9",
+      "0.0"
+     ]
+    }
+   },
+   "A1=1/4,NT2=24 variant |d[L^2]|": {
+    "yz": "3.54e-7"
+   },
+   "total": {
+    "[L^n]/(2^5 pi^4), n=2..5": [
+     "-312.000000007524",
+     "-4.44618886861849e-11",
+     "-5.07409411103901e-13",
+     "0.0"
+    ],
+    "error [L^2] (per-kind fit + sys_proxy, + numerical: max(|[L^3]|, |[L^4]|, A1 variant))": "5.54e-6",
+    "fit_spread [L^2] of the total": "4.26e-6",
+    "base model": "(4, 2)",
+    "adequate models": [
+     "(4, 2)",
+     "(5, 2)",
+     "(6, 1)"
+    ],
+    "p (u^{-4+k} coefficients of L^0..L^5)": [
+     "-572142.605709075975",
+     "1120414.97094152721",
+     "324177.454969024166",
+     "4.69002014072878861e-8",
+     "5.27213754855780837e-10",
+     "0.0"
+    ]
+   }
+  },
+  "Kgrav_corrected_gamma_k0": {
+   "source": {
+    "wy": "results_hp",
+    "yz": "results_hp"
+   },
+   "per_kind": {
+    "wy": {
+     "[L^n]/(2^5 pi^4), n=2..5": [
+      "-1.66666666683641",
+      "-1.54774144461146e-12",
+      "-1.7066306872684e-14",
+      "0.0"
+     ],
+     "fit_spread [L^2]": "5.49e-9",
+     "sys_proxy [L^2]": "1.72e-9",
+     "shift vs previous tables [L^2] (|hp - secondary|; documents the correction, NOT an error of the hp value)": "0.000901",
+     "base model": "(4, 1)",
+     "adequate models": [
+      "(4, 1)",
+      "(5, 1)",
+      "(6, 0)",
+      "(4, 2)",
+      "(5, 2)",
+      "(6, 1)"
+     ],
+     "residuals": {
+      "(4, 0)": "1.04e-8",
+      "(4, 1)": "1.54e-9",
+      "(5, 0)": "4.54e-9",
+      "(5, 1)": "5.66e-10",
+      "(6, 0)": "1.62e-9",
+      "(4, 2)": "1.97e-10",
+      "(5, 2)": "5.71e-11",
+      "(6, 1)": "1.6e-10"
+     },
+     "p (u^{-4+k} coefficients of L^0..L^5)": [
+      "31064.2901205293608",
+      "-188437.919748234198",
+      "-5195.1515223425717",
+      "-4.82445079280818282e-9",
+      "-5.31972300728159964e-11",
+      "0.0"
+     ]
+    },
+    "yz": {
+     "[L^n]/(2^5 pi^4), n=2..5": [
+      "-115.66666666302",
+      "1.0424551737311e-10",
+      "1.08125888125605e-12",
+      "0.0"
+     ],
+     "fit_spread [L^2]": "1.93e-6",
+     "sys_proxy [L^2]": "1.13e-7",
+     "shift vs previous tables [L^2] (|hp - secondary|; documents the correction, NOT an error of the hp value)": "0.00578",
+     "base model": "(4, 2)",
+     "adequate models": [
+      "(4, 2)",
+      "(5, 2)",
+      "(6, 1)"
+     ],
+     "residuals": {
+      "(4, 0)": "2.98e-5",
+      "(4, 1)": "1.16e-6",
+      "(5, 0)": "7.98e-6",
+      "(5, 1)": "2.73e-7",
+      "(6, 0)": "1.66e-6",
+      "(4, 2)": "1.58e-8",
+      "(5, 2)": "2.87e-9",
+      "(6, 1)": "4.81e-8"
+     },
+     "p (u^{-4+k} coefficients of L^0..L^5)": [
+      "67697.2271646808239",
+      "-115989.812683699164",
+      "-360543.515602486411",
+      "3.24942754933887692e-7",
+      "3.37038223345901074e-9",
+      "0.0"
+     ]
+    }
+   },
+   "A1=1/4,NT2=24 variant |d[L^2]|": {},
+   "total": {
+    "[L^n]/(2^5 pi^4), n=2..5": [
+     "-117.333333329775",
+     "1.05055479473329e-10",
+     "1.08979836767506e-12",
+     "0.0"
+    ],
+    "error [L^2] (per-kind fit + sys_proxy, + numerical: max(|[L^3]|, |[L^4]|, A1 variant))": "2.05e-6",
+    "fit_spread [L^2] of the total": "1.93e-6",
+    "base model": "(4, 2)",
+    "adequate models": [
+     "(4, 2)",
+     "(5, 2)",
+     "(6, 1)"
+    ],
+    "p (u^{-4+k} coefficients of L^0..L^5)": [
+     "98761.517307718153",
+     "-304427.732428032646",
+     "-365738.667124575122",
+     "3.27467480436423797e-7",
+     "3.3970005889781456e-9",
+     "0.0"
+    ]
+   }
+  },
+  "Kgrav_corrected_gamma_k1": {
+   "source": {
+    "wy": "results_hp",
+    "yz": "results_hp"
+   },
+   "per_kind": {
+    "wy": {
+     "[L^n]/(2^5 pi^4), n=2..5": [
+      "26.7499999941721",
+      "-1.6095582167627e-10",
+      "-1.80094057009129e-12",
+      "0.0"
+     ],
+     "fit_spread [L^2]": "5.5e-7",
+     "sys_proxy [L^2]": "2.76e-8",
+     "shift vs previous tables [L^2] (|hp - secondary|; documents the correction, NOT an error of the hp value)": "806.0",
+     "base model": "(4, 1)",
+     "adequate models": [
+      "(4, 1)",
+      "(5, 1)",
+      "(6, 0)",
+      "(4, 2)",
+      "(5, 2)",
+      "(6, 1)"
+     ],
+     "residuals": {
+      "(4, 0)": "3.73e-7",
+      "(4, 1)": "5.38e-8",
+      "(5, 0)": "1.61e-7",
+      "(5, 1)": "1.95e-8",
+      "(6, 0)": "5.7e-8",
+      "(4, 2)": "6.68e-9",
+      "(5, 2)": "1.91e-9",
+      "(6, 1)": "5.48e-9"
+     },
+     "p (u^{-4+k} coefficients of L^0..L^5)": [
+      "134453.022094124205",
+      "-336137.930790147122",
+      "-27794.0606354769371",
+      "1.69732952156816727e-7",
+      "1.87123182868107524e-9",
+      "0.0"
+     ]
+    },
+    "yz": {
+     "[L^n]/(2^5 pi^4), n=2..5": [
+      "33.2499999959525",
+      "-1.9423229884384e-8",
+      "1.03531332692057e-8",
+      "-8.9711045398275e-10"
+     ],
+     "fit_spread [L^2]": "2.8e-8",
+     "sys_proxy [L^2]": "3.25e-8",
+     "shift vs previous tables [L^2] (|hp - secondary|; documents the correction, NOT an error of the hp value)": "323.0",
+     "base model": "(5, 1)",
+     "adequate models": [
+      "(5, 1)",
+      "(5, 2)",
+      "(6, 1)"
+     ],
+     "residuals": {
+      "(4, 0)": "0.0175",
+      "(4, 1)": "0.000102",
+      "(5, 0)": "0.00542",
+      "(5, 1)": "1.81e-9",
+      "(6, 0)": "0.00131",
+      "(4, 2)": "2.54e-5",
+      "(5, 2)": "1.29e-10",
+      "(6, 1)": "4.61e-10"
+     },
+     "p (u^{-4+k} coefficients of L^0..L^5)": [
+      "158903.932813632754",
+      "-163577.426843906144",
+      "-34547.7576079442985",
+      "7.9097542828391322e-6",
+      "-9.20367763172922145e-6",
+      "9.32124948048649632e-7"
+     ]
+    }
+   },
+   "A1=1/4,NT2=24 variant |d[L^2]|": {
+    "wy": "8.55e-9"
+   },
+   "total": {
+    "[L^n]/(2^5 pi^4), n=2..5": [
+     "59.9999999469571",
+     "-2.16032350598019e-8",
+     "1.03041875780487e-8",
+     "-8.97549933296907e-10"
+    ],
+    "error [L^2] (per-kind fit + sys_proxy, + numerical: max(|[L^3]|, |[L^4]|, A1 variant))": "6.6e-7",
+    "fit_spread [L^2] of the total": "3.28e-7",
+    "base model": "(5, 1)",
+    "adequate models": [
+     "(5, 1)",
+     "(5, 2)",
+     "(6, 1)"
+    ],
+    "p (u^{-4+k} coefficients of L^0..L^5)": [
+     "293356.957122619186",
+     "-499715.357123753004",
+     "-62341.8181964047265",
+     "0.0000102436685374404134",
+     "-9.15206052147323137e-6",
+     "9.32581580374200114e-7"
+    ]
+   }
+  }
+ },
+ "proxy_validation": {
+  "Kgrav_corrected_alpha_k0_wy": {
+   "source": "results_v2 (tint v2)",
+   "numerical [L^2]": "-25066.6061186176",
+   "library [L^2]": "-25066.60609275",
+   "rel_dev": "1.03e-9",
+   "numerical [L^3],[L^4]": [
+    "5.61e-9",
+    "6.18e-11"
+   ],
+   "fit_spread": "1.99e-5"
+  },
+  "Kgrav_corrected_alpha_k0_yz": {
+   "source": "results_v2 (tint v2)",
+   "numerical [L^2]": "29742.2424914683",
+   "library [L^2]": "29742.2424623821",
+   "rel_dev": "9.78e-10",
+   "numerical [L^3],[L^4]": [
+    "2.07e-9",
+    "2.18e-11"
+   ],
+   "fit_spread": "0.000125"
+  },
+  "Kgrav_corrected_alpha_k1_wy": {
+   "source": "results_v2 (tint v2)",
+   "numerical [L^2]": "131502.272814539",
+   "library [L^2]": "131502.272895903",
+   "rel_dev": "6.19e-10",
+   "numerical [L^3],[L^4]": [
+    "-1.22e-6",
+    "-1.36e-8"
+   ],
+   "fit_spread": "0.00256"
+  },
+  "Kgrav_corrected_alpha_k1_yz": {
+   "source": "results_v2 (tint v2)",
+   "numerical [L^2]": "-115137.545544297",
+   "library [L^2]": "-115137.545602191",
+   "rel_dev": "5.03e-10",
+   "numerical [L^3],[L^4]": [
+    "4.31e-7",
+    "4.61e-9"
+   ],
+   "fit_spread": "0.00196"
+  }
+ },
+ "proxy_relative_deviation_used_as_sys": {
+  "wy": "1.03e-9",
+  "yz": "9.78e-10"
+ },
+ "two_log_contribution": {
+  "alpha": {
+   "LUH^2": "-194.666666677749",
+   "error_LUH^2": "7.59e-6",
+   "nearest simple rational (observed, q <= 24)": "-584/3",
+   "|value - rational|": "1.11e-8",
+   "[L^3], [L^4], [L^5] of the two-log part (diagnostic)": [
+    "-1.495e-10",
+    "-1.597e-12",
+    "0.0"
+   ],
+   "per key k": {
+    "Kgrav_corrected_alpha_k0": {
+     "LUH^2": "117.333333329775",
+     "error": "2.05e-6",
+     "nearest rational": "352/3",
+     "|value - rational|": "3.56e-9"
+    },
+    "Kgrav_corrected_alpha_k1": {
+     "LUH^2": "-312.000000007524",
+     "error": "5.54e-6",
+     "nearest rational": "-312",
+     "|value - rational|": "7.52e-9"
+    }
+   }
+  },
+  "gamma": {
+   "LUH^2": "-57.3333333828175",
+   "error_LUH^2": "2.71e-6",
+   "nearest simple rational (observed, q <= 24)": "-172/3",
+   "|value - rational|": "4.95e-8",
+   "[L^3], [L^4], [L^5] of the two-log part (diagnostic)": [
+    "-2.15e-8",
+    "1.031e-8",
+    "-8.975e-10"
+   ],
+   "per key k": {
+    "Kgrav_corrected_gamma_k0": {
+     "LUH^2": "-117.333333329775",
+     "error": "2.05e-6",
+     "nearest rational": "-352/3",
+     "|value - rational|": "3.56e-9"
+    },
+    "Kgrav_corrected_gamma_k1": {
+     "LUH^2": "59.9999999469571",
+     "error": "6.6e-7",
+     "nearest rational": "60",
+     "|value - rational|": "5.3e-8"
+    }
+   }
+  }
+ }
+}

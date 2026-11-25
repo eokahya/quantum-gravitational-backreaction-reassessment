@@ -1,0 +1,53 @@
+alpha_k1_c9_1_3_0_z      library LU2   -4642.71325916 LULE    2416.95536677 LE2    2225.75789239 | error bound LU2 6.5e-19  LULE 1.0e-18  LE2 4.0e-19
+      pp: L = 1e16,1e20,1e24,1e28 (dps 130,130,130,130), max_k |D_k|/max(|b_k|,1) = 1.1e-16
+      pm: L = 1e16,1e20,1e24,1e28 (dps 130,130,130,130), max_k |D_k|/max(|b_k|,1) = 6.7e-16
+alpha_k1_c12_1_5_0_z     library LU2    2873.77759651 LULE   -1612.22534301 LE2    -1261.5522535 | error bound LU2 8.1e-15  LULE 4.0e-15  LE2 2.0e-20
+      pp: L = 1e16,1e20 (dps 200,200), max_k |D_k|/max(|b_k|,1) = 5.3e-17
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 9.7e-15
+alpha_k1_c8_1_2_0_z      library LU2    1766.26143042 LULE   -1177.50762028 LE2   -588.753810138 | error bound LU2 1.6e-17  LULE 9.5e-19  LE2 1.0e-19
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 2.4e-15
+      pm: L = 1e16,1e20,1e24 (dps 130,130,130), max_k |D_k|/max(|b_k|,1) = 4.1e-15
+alpha_k1_c14_2_2_0_z     library LU2   -1633.28984325 LULE     1088.8598955 LE2     544.42994775 | error bound LU2 2.5e-20  LULE 4.0e-20  LE2 1.7e-20
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 1.4e-18
+      pm: L = 1e16,1e20,1e24 (dps 130,130,130), max_k |D_k|/max(|b_k|,1) = 3.3e-19
+alpha_k0_c27_2_4_0_n     library LU2   -1215.60809934 LULE    2431.21619867 LE2   -1215.60809934 | error bound LU2 1.9e-19  LULE 3.1e-19  LE2 1.3e-19
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 2.1e-18
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 1.2e-20
+alpha_k1_c2_0_3_1_w      library LU2   -1208.47768339 LULE    2416.95536677 LE2   -1208.47768339 | error bound LU2 1.6e-16  LULE 1.5e-16  LE2 3.8e-17
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 1.6e-17
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 3.1e-16
+alpha_k0_c27_2_4_0_y     library LU2   -554.391900663 LULE    -823.88286534 LE2      1378.274766 | error bound LU2 1.1e-12  LULE 1.8e-12  LE2 7.3e-13
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 4.8e-16
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 4.0e-18
+alpha_k1_c9_1_3_1_y      library LU2    553.963422671 LULE   -1331.92684534 LE2    777.963422671 | error bound LU2 4.4e-13  LULE 7.1e-13  LE2 2.8e-13
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 2.6e-16
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 2.5e-18
+alpha_k1_c8_1_2_1_n      library LU2   -1116.97158716 LULE    2233.94317433 LE2   -1116.97158716 | error bound LU2 5.4e-20  LULE 9.0e-20  LE2 3.8e-20
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 1.9e-18
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 8.9e-19
+alpha_k1_c9_1_3_1_n      library LU2   -1015.46342267 LULE    2030.92684534 LE2   -1015.46342267 | error bound LU2 8.7e-20  LULE 1.4e-19  LE2 6.0e-20
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 8.5e-18
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 9.9e-18
+alpha_k1_c11_1_4_1_n     library LU2    918.752776003 LULE   -1837.50555201 LE2    918.752776003 | error bound LU2 3.8e-14  LULE 6.1e-14  LE2 2.5e-14
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 1.0e-19
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 1.9e-5
+gamma_k1_c18_2_5_-1_z    library LU2   -3384.72493876 LULE    1854.16117699 LE2    1530.56376176 | error bound LU2 3.0e-11  LULE 4.8e-11  LE2 1.9e-11
+      pp: L = 1e16 (dps 200), max_k |D_k|/max(|b_k|,1) = 4.4e-15
+      pm: L = 1e16 (dps 200), max_k |D_k|/max(|b_k|,1) = 1.7e-16
+gamma_k1_c18_2_4_0_z     library LU2    1815.30658462 LULE    926.329352271 LE2   -2741.63593689 | error bound LU2 8.4e-13  LULE 1.3e-12  LE2 5.4e-13
+      pp: L = 1e16,1e20,1e24 (dps 130,130,130), max_k |D_k|/max(|b_k|,1) = 1.0
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 5.0e-18
+gamma_k1_c10_1_3_0_z     library LU2    1676.61626383 LULE   -865.650772887 LE2   -810.965490943 | error bound LU2 1.9e-17  LULE 1.8e-17  LE2 4.4e-18
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 9.8e-17
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 6.6e-16
+gamma_k1_c17_2_4_-1_z    library LU2    2171.77172201 LULE    -1533.3755795 LE2   -638.396142512 | error bound LU2 8.5e-13  LULE 1.3e-12  LE2 5.4e-13
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 5.2e-10
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 9.5e-18
+gamma_k1_c17_2_3_0_z     library LU2   -1461.66794988 LULE    794.678159412 LE2    666.989790471 | error bound LU2 4.6e-13  LULE 7.4e-13  LE2 3.0e-13
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 2.5e-16
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 5.8e-18
+gamma_k1_c19_2_5_0_z     library LU2    766.225996128 LULE   -1959.71848476 LE2    1193.49248863 | error bound LU2 3.0e-12  LULE 4.7e-12  LE2 1.9e-12
+      pp: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 2.0e-5
+      pm: L = 1e16,1e20 (dps 130,130), max_k |D_k|/max(|b_k|,1) = 2.6e-7
+alpha: 11 types checked; sum |library LU2| = 17499.67102; sum of LU2 error bounds = 1.62e-12; sum LULE bounds 2.58e-12; sum LE2 bounds 1.04e-12
+gamma: 6 types checked; sum |library LU2| = 11276.31346; sum of LU2 error bounds = 3.55e-11; sum LULE bounds 5.62e-11; sum LE2 bounds 2.25e-11

@@ -1,0 +1,35 @@
+mode = total   number of candidates = 1321
+target nonzero structures: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21}
+images computed (s): 2.59103
+max denominator check (should be 1): 0
+number of equations: 2522
+rank A = 936 ; rank [A|b] = 936
+nonzero equations kept: 2522 ; dropped rows with nonzero b: 0
+numeric L1 support size: 21  numeric L1: 0.00282181
+LP time (s): 1.09653
+exact residual zero: True
+number of changed candidates: 21   L1 =   2111
+--------
+       4
+7680 Pi
+  row 13 col ln2 : add (-7*a^2*ap^2*box^2*H^4)/(1536*Pi^4)
+  row 14 col ln2 : add (7*a^2*ap^2*box*d0*H^4)/(768*Pi^4)
+  row 14 col ln : add -1/256*(a^2*ap^3*box*H^5)/Pi^4
+  row 14 col ln : add (a^3*ap^2*box*H^5)/(64*Pi^4)
+  row 16 col ln2 : add (3*a*ap*box^2*H^2)/(1024*Pi^4)
+  row 16 col ln : add (-3*a^2*ap^3*d0*H^5)/(256*Pi^4)
+  row 18 col ln2 : add (-(a^3*ap^2*d0*H^5) + a^2*ap^3*d0*H^5)/(64*Pi^4)
+  row 18 col ln2 : add (-23*a^2*ap^2*box*H^4)/(768*Pi^4)
+  row 18 col ln2 : add (7*(-(a^2*ap*box*d0*H^3) + a*ap^2*box*d0*H^3))/(768*Pi^4)
+  row 18 col ln2 : add (7*(a^2*box^2*H^2 + ap^2*box^2*H^2))/(3072*Pi^4)
+  row 18 col ln2 : add (-43*a*ap*box^2*H^2)/(1536*Pi^4)
+  row 18 col ln : add (a^2*ap^2*d0^2*H^4)/(64*Pi^4)
+  row 18 col ln : add (21*(a^3*ap*box*H^4 + a*ap^3*box*H^4))/(256*Pi^4)
+  row 18 col ln : add (-61*a^2*ap^2*box*H^4)/(768*Pi^4)
+  row 19 col ln2 : add (3*ap*box^2*H)/(1024*Pi^4)
+  row 19 col ln2 : add (-3*a*box^2*H)/(1024*Pi^4)
+  row 19 col ln : add (3*a*ap^3*d0*H^4)/(256*Pi^4)
+  row 19 col ln : add (-3*a^2*ap^2*d0*H^4)/(256*Pi^4)
+  row 19 col ln : add (-3*ap^3*box*H^3)/(512*Pi^4)
+  row 19 col ln : add (-3*a^2*ap*box*H^3)/(512*Pi^4)
+  row 21 col ln2 : add (-7*box^2)/(1280*Pi^4)

@@ -1,0 +1,66 @@
+\section{A separated-point test of the one-loop self-energy}\label{sec:ward}
+
+Ye\c{s}ilyurt, Tsamis, and Woodard (YTW)~\cite{YTW} state that the graviton self-energy obeys the two-leg Ward identity in their Eq.~(86). Their Eq.~(30) expands the kernel in the 21 tensor operators of their Table~1. On a spacelike open set only the coefficients multiplying $f_2=\ell^2$ and $f_3=\ell$ contribute, where $\ell=\ln(H^2\Delta x^2/4)$ and $\Delta x^2$ has the Feynman prescription of their Eq.~(33). YTW identify Tables~6 and 7, immediately after Eq.~(83), as the combined nonlocal contributions of the graviton and ghost loops. The ghost terms displayed separately in Table~5 are already included. Section~4.4 retains these nonlocal tables in the renormalized kernel. We test this \emph{in-out} kernel. The causal combination in Sec.~5.1 has different support and vanishes at spacelike separation.
+
+Write $K^{\alpha\beta\gamma\delta}=-i[{}^{\alpha\beta}\Sigma^{\gamma\delta}]$. In signature $(-,+,+,+)$ the operator and the normalized residual are
+\begin{align}
+ {\cal W}^{\mu}{}_{\alpha\beta}
+   &=\delta^\mu_{(\alpha}\partial_{\beta)}
+       +aH\delta^\mu_0\eta_{\alpha\beta},\nonumber\\
+ {\cal R}^{\mu\rho}
+   &=\frac{\pi^4}{\kappa^2}\,
+     {\cal W}^{\mu}{}_{\alpha\beta}
+     {\cal W}'{}^{\rho}{}_{\gamma\delta}
+     K^{\alpha\beta\gamma\delta}.
+ \label{eq:W}
+\end{align}
+The trace in YTW Eq.~(84) is printed with indices $\mu\nu$. The contraction required by Eq.~(86) is $\eta_{\alpha\beta}$, with the plus sign stated explicitly in Eq.~(5) of Ref.~\cite{TTW}. We set $H=1$ and evaluate the $00$ component at
+\begin{align}
+ x&=(-1/2,1,0,0), & x'&=(-1,0,0,0),
+ \nonumber\\
+ (a,a')&=(2,1), & \Delta x^2&=3/4 .
+ \label{eq:point}
+\end{align}
+The interval is positive throughout a neighborhood of this pair. The contact terms in Tables~8 and 11 and on the second lines of Eqs.~(103) and (104), together with all their Ward derivatives, have support on the diagonal. No choice of their coefficients can change this test.
+
+We restore the seven omitted rows using Eqs.~(38) and (39), including the sign and the interchange of scale factors in the reflection of row~19 into row~20. Internal derivatives stand to the right of the scale factors as prescribed after Eq.~(36). The outer Ward derivatives act on the whole kernel. For a normally ordered polynomial $P(a,a',p)$ acting on a function of $x-x'$, let $p_\lambda$ represent its unprimed lower-index derivative. Then, in the chosen units,
+\begin{align}
+ \partial_\lambda P &\ \longrightarrow\
+          p_\lambda P+\delta_\lambda^0 a^2\,\partial_a P,\nonumber\\
+ \partial'_\lambda P &\ \longrightarrow\
+        -p_\lambda P+\delta_\lambda^0 {a'}^2\,\partial_{a'}P .
+ \label{eq:jets}
+\end{align}
+Here the left sides denote composition with the outer derivative. We apply these rules before substituting the point. The standalone verifier evaluates the remaining derivatives from the multivariate Taylor series of $\ell$ and $\ell^2$ through total degree ten. It retains separately the rational coefficients of $1$ and $\ell$ at Eq.~(\ref{eq:point}). Its direct eight-coordinate differentiation check uses a representative differential polynomial acting on $D_{18}f_3$.
+
+Table~7, row~18, contains a closing square bracket without its opening partner. With $\Box=\partial^2$, define $U=(2a^2-aa'+2{a'}^2)\Box^2$ and $V=aa'(a-a')\partial_0\Box$. The labels A and B in this test refer only to bracket placement. Reading~A takes the first numerator as $16U+31V$. Reading~B takes it as $16(U+31V)$. For $\ell=\ln(3/16)$ the sums of the 21 rows are
+\begin{align}
+ {\cal R}^{00}_{\rm A} &= \frac{10965700}{2187}
+                            -\frac{310672}{729}\ell,\nonumber\\
+ {\cal R}^{00}_{\rm B} &=-\frac{9401300}{2187}
+                            -\frac{310672}{729}\ell,\nonumber\\
+ {\cal R}^{00}_{\rm cand} &=0 .
+ \label{eq:R}
+\end{align}
+Since $-2<\ell<-1$, the first residual is strictly positive and the second strictly negative. Numerically they are $5727.422414$ and $-3585.334788$. The candidate cancels the constant and the logarithmic coefficients separately.
+
+\begin{table}[t]
+\caption{\label{tab:ward}Printed minus candidate contributions to $\mathcal{R}^{00}=c_0+c_1\ell$ at Eq.~(\ref{eq:point}). The two readings have the same $\Delta c_1$. In each kernel the actual subtotal of rows~1--17 is $879728/729+(69848/243)\ell$.}
+\begingroup
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{crrr}
+Rows & $\Delta c_{0,\rm A}$ & $\Delta c_{0,\rm B}$ & $\Delta c_1$\\
+\hline
+1--17 & 0 & 0 & 0\\
+18 & $2722420/2187$ & $-17644580/2187$ & $-310672/729$\\
+19 & $11632/81$ & $11632/81$ & 0\\
+20 & $-40832/81$ & $-40832/81$ & 0\\
+21 & $1003520/243$ & $1003520/243$ & 0\\
+\end{tabular}
+\end{ruledtabular}
+\endgroup
+\end{table}
+
+Table~\ref{tab:ward} localizes the difference to three independent rows and one reflected partner. A second exact $00$ evaluation at $x=(-1/3,2,1,3)$ and $x'=(-1/5,0,0,0)$ gives $33.502685$ and $27.951695$ for the two printed readings (rounded), and zero for the candidate. An independent in-memory calculation transcribed the published table polynomials, contracted both Ward legs with auxiliary vectors, and used radial differentiation to reproduce all 42 individual table-row contributions at the first pair and the totals at the second. A single nonzero component suffices to disprove the identity for the printed kernel. The candidate's agreement at the tested pairs imposes necessary conditions on its separated-point coefficients. It leaves their uniqueness and the extension to coincidence open.

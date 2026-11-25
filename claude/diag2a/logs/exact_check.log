@@ -1,0 +1,4 @@
+alpha LUH^2 = -576 ; rational: True ; numeric check: 0
+gamma LUH^2 = 673/3 ; rational: True ; numeric check: 0
+alpha LUH.LE = 672 ; rational: True ; numeric check: 0
+h = (alpha + 10 gamma)/18 = 2501/27 ; lambda = -(alpha + 4 gamma)/3 = -964/9

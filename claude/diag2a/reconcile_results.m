@@ -1,0 +1,188 @@
+<|{"A", "alpha", 0, "wy"} -> <|"analyticLUH2" -> 5/3, 
+   "numericLUH2" -> 1.66666666683641, "spread" -> 5.49*^-9, 
+   "sys" -> 1.72*^-9, "diff" -> -1.6974333050256973*^-10, 
+   "analyticRow" -> {5/3, 46/3, -17}|>, {"A", "alpha", 0, "yz"} -> 
+  <|"analyticLUH2" -> 347/3, "numericLUH2" -> 115.66666666302, 
+   "spread" -> 1.93*^-6, "sys" -> 1.13*^-7, "diff" -> 3.6466758501774166*^-9, 
+   "analyticRow" -> {347/3, 46/3, -3}|>, {"A", "alpha", 0, "total"} -> 
+  <|"analyticLUH2" -> 352/3, "numericLUH2" -> 117.333333329775, 
+   "err" -> 2.05*^-6, "diff" -> 3.5583269664130057*^-9, 
+   "analyticRow" -> {352/3, 92/3, -20}|>, {"A", "alpha", 1, "wy"} -> 
+  <|"analyticLUH2" -> -31/2, "numericLUH2" -> -15.4999999828785, 
+   "spread" -> 1.72*^-6, "sys" -> 1.6*^-8, "diff" -> -1.7121500661687605*^-8, 
+   "analyticRow" -> {-31/2, -273, 577/2}|>, {"A", "alpha", 1, "yz"} -> 
+  <|"analyticLUH2" -> -593/2, "numericLUH2" -> -296.499999998736, 
+   "spread" -> 3.16*^-6, "sys" -> 2.9*^-7, "diff" -> -1.2640271052077878*^-9, 
+   "analyticRow" -> {-593/2, -273, -205/2}|>, {"A", "alpha", 1, "total"} -> 
+  <|"analyticLUH2" -> -312, "numericLUH2" -> -312.000000007524, 
+   "err" -> 5.54*^-6, "diff" -> 7.524022294091992*^-9, 
+   "analyticRow" -> {-312, -546, 186}|>, {"A", "gamma", 0, "wy"} -> 
+  <|"analyticLUH2" -> -5/3, "numericLUH2" -> -1.66666666683641, 
+   "spread" -> 5.49*^-9, "sys" -> 1.72*^-9, 
+   "diff" -> 1.6974333050256973*^-10, "analyticRow" -> {-5/3, -46/3, 17}|>, 
+ {"A", "gamma", 0, "yz"} -> <|"analyticLUH2" -> -347/3, 
+   "numericLUH2" -> -115.66666666302, "spread" -> 1.93*^-6, 
+   "sys" -> 1.13*^-7, "diff" -> -3.6466758501774166*^-9, 
+   "analyticRow" -> {-347/3, -46/3, 3}|>, {"A", "gamma", 0, "total"} -> 
+  <|"analyticLUH2" -> -352/3, "numericLUH2" -> -117.333333329775, 
+   "err" -> 2.05*^-6, "diff" -> -3.5583269664130057*^-9, 
+   "analyticRow" -> {-352/3, -92/3, 20}|>, {"A", "gamma", 1, "wy"} -> 
+  <|"analyticLUH2" -> 107/4, "numericLUH2" -> 26.7499999941721, 
+   "spread" -> 5.5*^-7, "sys" -> 2.76*^-8, "diff" -> 5.827899940413772*^-9, 
+   "analyticRow" -> {107/4, 249/2, -605/4}|>, 
+ {"A", "gamma", 1, "yz"} -> <|"analyticLUH2" -> 133/4, 
+   "numericLUH2" -> 33.2499999959525, "spread" -> 2.8*^-8, "sys" -> 3.25*^-8, 
+   "diff" -> 4.047500112847047*^-9, "analyticRow" -> {133/4, 249/2, -55/4}|>, 
+ {"A", "gamma", 1, "total"} -> <|"analyticLUH2" -> 60, 
+   "numericLUH2" -> 59.9999999469571, "err" -> 6.6*^-7, 
+   "diff" -> 5.304290340291118*^-8, "analyticRow" -> {60, 249, -165}|>, 
+ "A-alpha" -> {-584/3, -194.666666677749, 7.59*^-6}, 
+ "A-gamma" -> {-172/3, -57.3333333828175, 2.71*^-6}, 
+ {"B", "Kgrav_corrected", "alpha", 0} -> <|"row" -> {-78, 384, -178}, 
+   "checks" -> {"cubic=0" -> True, "quartic=0" -> True, "lnLamDrops" -> True, 
+     "uPowers" -> {-4}, "ImS=0" -> True, "LamFree" -> True}, 
+   "SK" -> Missing[]|>, {"B", "Kgrav_corrected", "alpha", 1} -> 
+  <|"row" -> {-498, 288, -462}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, 
+   "SK" -> {"Im(Tpp - Tpm - Tmp + Tmm) = 0" -> True, 
+     "Tmm = conj Tpp" -> True, "Tmp = conj Tpm" -> True, 
+     "Tmm != Tpp (nontrivial)" -> True}|>, 
+ {"B", "Kgrav_corrected", "gamma", 0} -> <|"row" -> {443/6, -653/3, 95/6}, 
+   "checks" -> {"cubic=0" -> True, "quartic=0" -> True, "lnLamDrops" -> True, 
+     "uPowers" -> {-4}, "ImS=0" -> True, "LamFree" -> True}, 
+   "SK" -> Missing[]|>, {"B", "Kgrav_corrected", "gamma", 1} -> 
+  <|"row" -> {301/2, -247, 481/2}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B", "Kgrav_corrected", "alpha", "total"} -> {-576, 672, -640}, 
+ {"B", "Kgrav_corrected", "gamma", "total"} -> {673/3, -1394/3, 769/3}, 
+ {"B", "Kgrav_corrected", "h"} -> 2501/27, 
+ {"B", "Kgrav_corrected", "lambda"} -> -964/9, 
+ {"B", "Kgrav_correctedX", "alpha", 0} -> <|"row" -> {-78, 384, -178}, 
+   "checks" -> {"cubic=0" -> True, "quartic=0" -> True, "lnLamDrops" -> True, 
+     "uPowers" -> {-4}, "ImS=0" -> True, "LamFree" -> True}, 
+   "SK" -> Missing[]|>, {"B", "Kgrav_correctedX", "alpha", 1} -> 
+  <|"row" -> {-498, 288, -462}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B", "Kgrav_correctedX", "gamma", 0} -> <|"row" -> {443/6, -653/3, 95/6}, 
+   "checks" -> {"cubic=0" -> True, "quartic=0" -> True, "lnLamDrops" -> True, 
+     "uPowers" -> {-4}, "ImS=0" -> True, "LamFree" -> True}, 
+   "SK" -> Missing[]|>, {"B", "Kgrav_correctedX", "gamma", 1} -> 
+  <|"row" -> {301/2, -247, 481/2}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B", "Kgrav_correctedX", "alpha", "total"} -> {-576, 672, -640}, 
+ {"B", "Kgrav_correctedX", "gamma", "total"} -> {673/3, -1394/3, 769/3}, 
+ {"B", "Kgrav_correctedX", "h"} -> 2501/27, 
+ {"B", "Kgrav_correctedX", "lambda"} -> -964/9, 
+ {"B-single", "Kgrav_corrected", "alpha", 0} -> 
+  <|"row" -> {-586/3, 1060/3, -158}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-single", "Kgrav_corrected", "alpha", 1} -> 
+  <|"row" -> {-186, 834, -648}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, 
+   "SK" -> {"Im(Tpp - Tpm - Tmp + Tmm) = 0" -> True, 
+     "Tmm = conj Tpp" -> True, "Tmp = conj Tpm" -> True, 
+     "Tmm != Tpp (nontrivial)" -> True}|>, 
+ {"B-single", "Kgrav_corrected", "gamma", 0} -> 
+  <|"row" -> {1147/6, -187, -25/6}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-single", "Kgrav_corrected", "gamma", 1} -> 
+  <|"row" -> {181/2, -496, 811/2}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-single", "Kgrav_corrected", "alpha", "total"} -> 
+  {-1144/3, 3562/3, -806}, {"B-single", "Kgrav_corrected", "gamma", 
+   "total"} -> {845/3, -683, 1204/3}, {"B-single", "Kgrav_corrected", "h"} -> 
+  3653/27, {"B-single", "Kgrav_corrected", "lambda"} -> -2236/9, 
+ {"B-single", "Kgrav_correctedX", "alpha", 0} -> 
+  <|"row" -> {-586/3, 1060/3, -158}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-single", "Kgrav_correctedX", "alpha", 1} -> 
+  <|"row" -> {-186, 834, -648}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-single", "Kgrav_correctedX", "gamma", 0} -> 
+  <|"row" -> {1147/6, -187, -25/6}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-single", "Kgrav_correctedX", "gamma", 1} -> 
+  <|"row" -> {181/2, -496, 811/2}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-single", "Kgrav_correctedX", "alpha", "total"} -> 
+  {-1144/3, 3562/3, -806}, {"B-single", "Kgrav_correctedX", "gamma", 
+   "total"} -> {845/3, -683, 1204/3}, 
+ {"B-single", "Kgrav_correctedX", "h"} -> 3653/27, 
+ {"B-single", "Kgrav_correctedX", "lambda"} -> -2236/9, 
+ {"B-twolog", "Kgrav_corrected", "alpha", 0} -> 
+  <|"row" -> {352/3, 92/3, -20}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-twolog", "Kgrav_corrected", "alpha", 1} -> 
+  <|"row" -> {-312, -546, 186}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, 
+   "SK" -> {"Im(Tpp - Tpm - Tmp + Tmm) = 0" -> True, 
+     "Tmm = conj Tpp" -> True, "Tmp = conj Tpm" -> True, 
+     "Tmm != Tpp (nontrivial)" -> True}|>, 
+ {"B-twolog", "Kgrav_corrected", "gamma", 0} -> 
+  <|"row" -> {-352/3, -92/3, 20}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-twolog", "Kgrav_corrected", "gamma", 1} -> 
+  <|"row" -> {60, 249, -165}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-twolog", "Kgrav_corrected", "alpha", "total"} -> {-584/3, -1546/3, 166}, 
+ {"B-twolog", "Kgrav_corrected", "gamma", "total"} -> {-172/3, 655/3, -145}, 
+ {"B-twolog", "Kgrav_corrected", "h"} -> -128/3, 
+ {"B-twolog", "Kgrav_corrected", "lambda"} -> 424/3, 
+ {"B-twolog", "Kgrav_correctedX", "alpha", 0} -> 
+  <|"row" -> {352/3, 92/3, -20}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-twolog", "Kgrav_correctedX", "alpha", 1} -> 
+  <|"row" -> {-312, -546, 186}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-twolog", "Kgrav_correctedX", "gamma", 0} -> 
+  <|"row" -> {-352/3, -92/3, 20}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-twolog", "Kgrav_correctedX", "gamma", 1} -> 
+  <|"row" -> {60, 249, -165}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"B-twolog", "Kgrav_correctedX", "alpha", "total"} -> 
+  {-584/3, -1546/3, 166}, {"B-twolog", "Kgrav_correctedX", "gamma", 
+   "total"} -> {-172/3, 655/3, -145}, 
+ {"B-twolog", "Kgrav_correctedX", "h"} -> -128/3, 
+ {"B-twolog", "Kgrav_correctedX", "lambda"} -> 424/3, 
+ {"C-fast", "Kghost_corrected", "alpha", 0} -> <|"row" -> {96, -112, 16}, 
+   "checks" -> {"cubic=0" -> True, "quartic=0" -> True, "lnLamDrops" -> True, 
+     "uPowers" -> {-4}, "ImS=0" -> True, "LamFree" -> True}, 
+   "SK" -> Missing[]|>, {"C-fast", "Kghost_corrected", "alpha", 1} -> 
+  <|"row" -> {138, -348, 210}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"C-fast", "Kghost_corrected", "gamma", 0} -> 
+  <|"row" -> {-383/6, 143/3, 97/6}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"C-fast", "Kghost_corrected", "gamma", 1} -> 
+  <|"row" -> {-139/2, 175, -211/2}, "checks" -> {"cubic=0" -> True, 
+     "quartic=0" -> True, "lnLamDrops" -> True, "uPowers" -> {-4}, 
+     "ImS=0" -> True, "LamFree" -> True}, "SK" -> Missing[]|>, 
+ {"C-fast", "Kghost_corrected", "alpha", "total"} -> {234, -460, 226}, 
+ {"C-fast", "Kghost_corrected", "gamma", "total"} -> {-400/3, 668/3, -268/3}, 
+ {"C-fast", "Kghost_corrected", "h"} -> -1649/27, 
+ {"C-fast", "Kghost_corrected", "lambda"} -> 898/9, 
+ "C-full" -> {{234, -460, 226}, {-400/3, 668/3, -268/3}}, 
+ {"D", "alpha"} -> {11, 0, 0}, {"D", "gamma"} -> {12, 0, 0}|>

@@ -1,0 +1,277 @@
+\documentclass[aps,prd,reprint,floatfix,nofootinbib,amsmath,amssymb]{revtex4-2}
+\usepackage{graphicx,booktabs,mathtools,tikz}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Quantum Gravitational Backreaction at One and Two Loops: A Reassessment},pdfauthor={}}
+\newcommand{\Heff}{H_{\rm eff}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\N}{\mathcal N}
+\begin{document}
+\title{Quantum Gravitational Backreaction at One and Two Loops: A Reassessment}
+\author{[Author information pending]}
+\noaffiliation
+\date{Pre-submission draft, 25 November 2026}
+\begin{abstract}
+We reexamine the leading secular term of the two-loop metric one-point function of gravity on a locally de Sitter background, in the gauge, initial state and comoving cutoff prescription used in the 1996 calculation of Tsamis and Woodard. A direct four-dimensional rederivation gives $(-576,673/3)$ for the trace and time-time projections of the cubic graviton diagram (2a), compared with the published $(-492,1157/6)$. The ghost-loop calibration (2b) gives $(234,-400/3)$ in both calculations. With the remaining diagrams included, the coefficient of the fractional decrease in the effective expansion rate changes from $1/6$ to $13$. We also test the one-loop renormalized in-out self-energy printed in arXiv:2611.02120v1. At a regular spacelike pair its two-leg Ward residual is exactly nonzero for either reading of an unmatched bracket in Table 7. Terms supported at coincidence cannot change this result. Two reconstructions of the separated-point kernel pass the same test and, upon four-dimensional outer integration, reproduce the direct leading logarithms. Their common one-loop input and shared integral routines delimit the independence of the comparison. A dimensionally regulated two-loop calculation and the expansion of a gauge-independent observable remain open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+A small change in one diagram can have a large effect on the expansion rate inferred from the expectation value of the metric. In the calculation by Tsamis and Woodard (TW) \cite{TWBR}, the leading contribution of a single cubic graviton diagram to the effective Hubble parameter has coefficient $4309/54$. The other diagrams contribute $-2150/27$. Their sum is $1/6$. It is therefore informative to compare the two tensor projections of each amputated diagram before attaching the external line. A calculation can reproduce the sign of the total while missing the dominant cancellation.
+
+Three calculations enter this comparison. The first is TW's four-dimensional in-in calculation of the one-point function on $T^3\times\mathbb R$. The second reconstructs that calculation directly, retaining the regulated derivatives of the propagators. The third integrates a one-loop self-energy insertion. TW's companion paper \cite{TWSE} supplies a four-dimensional result at separated points. Ye\c{s}ilyurt, Tsamis and Woodard (YTW) \cite{YTW} give a dimensionally regulated one-loop self-energy, including its local part. Their v1 conclusions state that the finite nonlocal terms agree with the older calculation and that the complete renormalized self-energy obeys their Eq.~(86). These are separately testable statements.
+
+Sections~\ref{sec:normal} and \ref{sec:direct} track the fixed-prescription two-loop comparison. Section~\ref{sec:ward} tests the printed in-out kernel. A nonzero value at a smooth point disproves a distributional identity on an open neighborhood. To infer a two-loop coefficient one must also choose a kernel, specify its use in an outer integral and carry out the contour sum. Sections~\ref{sec:rep} and \ref{sec:outer} describe those steps. Equation numbers preceded by TW or YTW refer to the respective arXiv versions in the references.
+
+\section{Fields, time and normalization}
+\label{sec:normal}
+We use $\eta_{\mu\nu}=\mathrm{diag}(-1,1,1,1)$, $\kappa^2=16\pi G$, $H^2=\Lambda/3$ and the background time $u=-\eta=H^{-1}e^{-Ht}$. The initial surface has $u=H^{-1}$. The scale factor is $\Omega=1/(Hu)$. In TW's convention $g_{\mu\nu}=\Omega^2(\eta_{\mu\nu}+\kappa\psi_{\mu\nu})$. Their gauge fixing is given in TW (2.5). Write $L=\ln(Hu)$ and $E=\ln(H\epsilon)$, with $\epsilon$ a fixed positive comoving length. For each diagram we quote $(\alpha_i,\gamma_i)$, the coefficients of $L^2$ for the flat-trace and time-time projections, in the unit
+\begin{equation}
+  \N u^{-4},\qquad \N=\frac{\kappa^4H^2}{2^7\pi^4},\qquad
+  K=\left(\frac{\kappa H}{4\pi}\right)^4 .
+  \label{eq:unit}
+\end{equation}
+TW (3.26)--(3.27) give $a=(\alpha+\gamma)/3$ and $c=\gamma$ for the amputated one-point coefficients of TW (2.19) in this unit. In TW (5.1), the common coefficient is $K H^{-2}u^{-4}=\N u^{-4}/2$. Its dimensionless coefficients are thus
+\begin{equation}
+  \hat a_i=\tfrac23(\alpha_i+\gamma_i),\qquad \hat c_i=2\gamma_i .
+  \label{eq:hats}
+\end{equation}
+The source $a(u)$ here is distinct from the scale factors $a,a'$ used below in YTW's two-point notation.
+
+\subsection{Propagation of the amputated source}
+The retarded scalar inverses $G_A,G_C$ in TW (2.21) give $A=-4G_A[a]+G_C[3a+c]$ and $C=G_C[3a+c]$. The retarded solutions and their first derivatives vanish at the initial surface. Acting twice with $\partial_\zeta$ on the inverses of $u^{-4}(Hu)^\zeta$ in TW (2.22) generates the $L^2$ source. At late times,
+\begin{align}
+ G_A[u^{-4}L^2]/H^2 &= L^3/9+O(L^2), \nonumber\\
+ G_C[u^{-4}L^2]/H^2 &= -L^2/2+O(L).
+ \label{eq:ret}
+\end{align}
+Consequently $A=K A_3L^3+\cdots$, $C=K C_2L^2+\cdots$, with $A_3=-4\hat a/9$ and $C_2=-(3\hat a+\hat c)/2$. TW (2.24) gives $\Heff/H=(1-C)^{-1/2}[1-u A'/(2(1+A))]$, where the prime denotes $\partial_u$. The leading secular part after fixing the background is
+\begin{align}
+  \frac{\Heff}{H}&=1-K\big[h(Ht)^2+O(Ht)\big]+O((\kappa H)^6),\label{eq:hdef}\\
+  h_i&=(3A_{3,i}-C_{2,i})/2=(\alpha_i+10\gamma_i)/18 .\label{eq:h}
+\end{align}
+The proper-time correction to $L=-Ht$ enters at higher order in this expression.
+
+\subsection{One-loop background}
+The graviton and ghost tadpoles of TW Fig.~1 are one-point functions. The one-loop self-energy discussed in Sec.~\ref{sec:ward} has two external legs. An explicit equal-point mode-integral evaluation of both tadpoles finds powers $u^0$ and $u^{-2}$ and no $L$ in either amputated source at the cutoff orders retained. For example, the ghost diagram gives
+\begin{equation}
+ a_{\rm gh}=c_{\rm gh}=\frac{\kappa^2}{\pi^2u^2}
+          \left(-\frac{3}{8\epsilon^2}+\frac{3H^2}{16}\right).
+ \label{eq:tad}
+\end{equation}
+Terms suppressed by the cutoff are omitted. These sources fall below the $u^{-4}$ threshold in Eq.~\eqref{eq:ret}. They generate no leading one-loop secular slowdown in this gauge. Ultraviolet-dependent tadpoles and the normalization of the background still require a prescription. The calculation records the graviton and ghost projections separately \cite{archive}.
+
+\section{Direct four-dimensional rederivation}
+\label{sec:direct}
+The diagrams relevant to the discrepancy have three cubic vertices. The external graviton ends at $x$, with two more graviton lines running to $y$ and $z$. The pair joining $y$ and $z$ is a graviton loop in TW (2a) and a ghost loop in TW (2b), including the closed-ghost sign. In (2c) ghosts run through the outer vertex. The quartic--cubic diagram (2d) has a single integrated vertex. Figure~\ref{fig:top} shows the two graphs for which a change of inner kernel suffices.
+\begin{figure}[!htbp]
+\centering
+\input{figures/topologies}
+\caption{The two cubic topologies of TW Figs.~2(a,b) and 4(a,b), redrawn here. Wavy lines are gravitons. The dashed directed pair is a ghost loop. The external line identifies the fixed vertex $x$. The source coefficients in Table~\ref{tab:graphs} are amputated.}
+\label{fig:top}
+\end{figure}
+In the direct calculation the three vertices are contracted before the ordered time integrations. TW (2.14)--(2.16) split each graviton propagator into normal and logarithmic terms. With $s_{xy}$ the branch-regulated squared separation, the line in the continuum approximation is
+\begin{equation}
+ G_4(x,y)=\frac{H^2}{8\pi^2}\left[\frac{2u u_y}{s_{xy}}P_N
+                  -\ln(H^2s_{xy})P_L\right].
+  \label{eq:prop}
+\end{equation}
+Here $P_N=2\eta_{\mu(\rho}\eta_{\sigma)\nu}-\eta_{\mu\nu}\eta_{\rho\sigma}$ and $P_L=2\bar\eta_{\mu(\rho}\bar\eta_{\sigma)\nu}-2\bar\eta_{\mu\nu}\bar\eta_{\rho\sigma}$, with $\bar\eta$ the spatial projector. The regulator enters the interval before differentiation. For example, $s_{++}=r^2-(|\eta-\eta'|-i\epsilon)^2$. Away from equal time, its derivative carries the same imaginary displacement as the denominator. Replacing that numerator by an unshifted time difference changes the integrand by terms vanishing at fixed separation as $\epsilon\to0$. Their integral near coincident vertices can remain finite. The direct project's \emph{scheme B} uses the exact derivative of the regulated line. This label is independent of the letter B assigned to the Claude implementation.
+
+\begin{table}[!htbp]
+\caption{Pure $L^2$ coefficients in the unit of Eq.~\eqref{eq:unit}. TW (3.50) and (4.22) supply the published entries, with (2d) converted to the common projector basis.}
+\label{tab:graphs}
+\centering\small
+\begin{ruledtabular}
+\begin{tabular}{lrrr}
+Graph & $(\alpha,\gamma)_{\rm TW}$ & $(\alpha,\gamma)_{\rm direct}$ & $h_{\rm direct}$\\
+\hline
+(2a) & $(-492,1157/6)$ & $(-576,673/3)$ & $2501/27$\\
+(2b) & $(234,-400/3)$ & $(234,-400/3)$ & $-1649/27$\\
+(2c) & $(216,-56)$ & $(216,-56)$ & $-172/9$\\
+(2d) & $(-30,4)$ & $(-30,4)$ & $5/9$\\
+(2e,f) & $(0,0)$ & $(0,0)$ & $0$\\
+\hline
+Sum & $(-72,15/2)$ & $(-156,39)$ & $13$
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+For example, let $p=u_y-u$ and $q=u_z-u_y$ on the ordered triangle, and orient the three separation vectors cyclically. The two independent branch choices use the following time components in differentiated numerators:
+\begin{align}
+ ++:\;&(p-i\epsilon,\ q-i\epsilon,\ -p-q+i\epsilon),\nonumber\\
+ +-:\;&(p-i\epsilon,\ q+i\epsilon,\ -p-q-i\epsilon).
+ \label{eq:branchshifts}
+\end{align}
+The spatial vectors still sum to zero, but the regulated time components in each triple do not. In a mixed scalar product, eliminating the third spatial vector therefore leaves a term involving the shifted time components. Replacing them by the real time differences before the spatial integrals drops this term. The two-loop audit checks the corresponding numerator algebra against the unshifted result when $\epsilon=0$.
+
+The calculation reduces spatial tensor contractions to scalar integrals, performs the branch sum and integrates both internal times over the past of $x$. The coefficient of $u^{-4}L^2$ is extracted at fixed $E$. External-line delta functions from time ordering, as in TW (3.52)--(3.53), remain in the direct calculation. The recorded splits into volume and external-line contact terms are
+\begin{align}
+ (2a):\;&(-472,1103/6)+(-104,81/2)\nonumber\\
+           &\hspace{23mm}=(-576,673/3),\label{eq:vol}\\
+ (2b):\;&(246,-328/3)+(-12,-24)=(234,-400/3).\nonumber
+\end{align}
+For (2a) the collapse-region and direct regulated calculations agree for eight combinations of projection, derivative order and contour variation in all three quadratic-log slots, with common algebraic inputs.
+
+
+TW (3.50) lists (2a,b,c) in diagram order. In TW (4.22) the $(a,c)$ coefficients of (2d) are $(-13/3,2)$ with denominator $2^6\pi^4$. Multiplication by two and inversion of the projectors give $(\alpha,\gamma)=(-30,4)$. TW Sec.~2.9 discusses cancellation of the coincident lower loop of (2e) with its counterterm. The single-log bound quoted after TW (5.1) also suffices here. With all vertices coincident, (2f) carries no infrared logarithm. The direct calculation finds zero pure $L^2$ from the extra local insertions it treats, while retaining contributions in cutoff-dependent slots.
+
+Only (2a) changes in Table~\ref{tab:graphs}. For that graph $\Delta\alpha=-84$, $\Delta\gamma=63/2$, and $\Delta h=77/6$. The unchanged remainder gives
+\begin{align}
+ h_{\rm TW}&=4309/54-2150/27=1/6,\nonumber\\
+ h_{\rm direct}&=2501/27-2150/27=13 .\label{eq:sums}
+\end{align}
+The conservation diagnostic $\lambda=-(\alpha+4\gamma)/3$ follows from the coefficient of $u c'+c-3a$ at this order. Its total changes from $14$ to zero. A variation parallel to $(4,-1)$ leaves $\lambda$ unchanged while shifting $h$, so source conservation alone cannot determine Eq.~\eqref{eq:sums}.
+
+\subsection{The separate inconsistency in TW (5.2)}
+Keeping TW's own source fixed gives $(\hat a,\hat c)=(-43,15)$ and $(A_3,C_2)=(172/9,57)$. In diagram order the four contributions are
+\begin{align}
+\text{propagated:}\quad& (319/3,\ 98/3,\ -104,\ 22),\nonumber\\
+\text{TW (5.2b):}\quad& (319/6,\ 49/3,\ -52,\ 11).
+\label{eq:half}
+\end{align}
+Each printed entry is half the value obtained by propagating TW (5.1) with Eq.~\eqref{eq:ret}. The value $C_2=57$ gives the $h=1/6$ reported in TW (5.3). Using the printed $C_2=57/2$ would give $173/12$. In addition, the common prefactor printed in TW (5.2a,b) carries a residual $u^{-4}$, whereas dimensionless $A$ and $C$ require $K$. The source discrepancy in Eq.~\eqref{eq:vol} precedes propagation and persists when the latter is performed consistently. The published expressions do not identify the intermediate operation responsible for the difference in (2a).
+
+
+\input{ward}
+\section{Reconstructing a separated-point kernel}
+\label{sec:rep}
+\subsection{A coefficient fixed by the flat limit}
+Row 21 illustrates both the strength and the limitation of a separated-point comparison. Its tensor is $D_{21}=\partial^\alpha\partial^\beta\partial^\gamma\partial^\delta$. Writing $s=\Delta x^2$, a smooth scalar $F(s)$ away from the light cone satisfies $\Box F=8F'+4sF''$ in four dimensions. Thus
+\begin{equation}
+  \Box^2\ell=0,\qquad \Box^2\ell^2=-32/s^2 .
+ \label{eq:radial}
+\end{equation}
+Row 21 of Table~6 multiplies $\Box^2\ell^2$ by $7/(2^{10}\pi^4)$. Stripping $\kappa^2 D_{21}/\pi^4$ leaves $-7/(32s^2)$. In the same $-i\Sigma$ convention the companion TW flat-space expression (3.6) gives $-42/(60\cdot 2^4s^2)=-7/(160s^2)$ \cite{TWSE}. Only this row supplies a term with four free separation vectors. Agreement with that coefficient therefore requires division of the Table~6 entry by five with the rest of the basis fixed. By contrast, row 21 of Table~7 multiplies $\Box^2\ell$. YTW (36) gives $\Box^2\ell=16\pi^2 i\,\delta^4(x-x')$ distributionally. The double-log coefficient is fixed by this comparison, while the corresponding single-log coefficient is invisible at separated points.
+
+\subsection{Two representatives and their common input}
+Implementation A (Antigravity) used the older total self-energy, TW self-energy Tables~4a,b \cite{TWSE}, and a direct ghost loop derived from the YTW ghost action. It changed independent total-kernel rows 18, 19 and 21 with reflected partners where required. For the ghost it used changes in Table~5 rows 1, 7, 11 and 12 and interpreted the missing operator in row 9. Implementation B (Claude) reconstructed the total to match the older four-dimensional result and the ghost to match its own direct ghost-loop calculation. Its graviton loop is their difference. B's fit admits a null space: its total fit records 2522 coefficient equations, 1321 candidate changes and rank 936.
+
+For a reproducible specification of A's total, write $\delta C_{n,i}$ for candidate minus printed reading A in Table $n$, row $i$, stripping the common $\pi^{-4}$ as in the verifier. Set $H=1$, $g=aa'$, $d=a-a'$, $b=\Box$ and $t_0=\partial_0$. The changes besides row 21 are
+\begin{align}
+ 3\cdot2^9\delta C_{6,18}
+  &=-54gb^2+g^2(-32b+28t_0^2-24dt_0),\nonumber\\
+ 3\cdot2^8\delta C_{7,18}
+  &=g(84a^2-110g+84{a'}^2)b-14gdt_0 b \nonumber\\
+  &\quad+g^2(26t_0^2+24dt_0),\nonumber\\
+ 3\cdot2^9\delta C_{7,19}
+  &=18g(t_0-a')b .
+ \label{eq:changes}
+\end{align}
+Row 20 follows by reflection. These normally ordered polynomials multiply $\ell^2$ for Table 6 and $\ell$ for Table 7. They specify one total-kernel representative for Eq.~\eqref{eq:R}; the separate ghost reconstruction is needed only to split the loops in the outer integral.
+
+Some replacements are common to A and B. Both divide Table~6 row 21 by five. Only A makes that replacement in Table~7. They also differ in their changes to Table~5 rows 11--12 and to total-kernel rows 18--19. B additionally changes representatives in rows 13, 14 and 16. To compare them, we brought both sets to the same normalization, expanded reflected partners, applied the tensor derivatives to both logarithms, and imposed $\eta-\eta'=(a-a')/(Haa')$. For the ghost and total separately, all 21 structures in the algebraic tensor basis agree identically in the constant and single-log sectors. This symbolic check is stronger than point sampling for equality of the representatives. It leaves their possible distributional differences at coincidence open.
+
+At three generic spacelike pairs with $(a,a')=(3,5),(2,7),(11,4)$ in Hubble units, A compared all 256 component slots with the older total and the direct ghost. Reflection passes for the seven self-reflected rows of each printed table. The printed total nevertheless differs from the older result in 256 constant and 49 logarithmic slots, while the printed ghost has 232 constant discrepancies. The printed Ward contraction has nonzero constant and logarithmic contributions in all 16 component slots at each pair. The candidate gives zero differences in these checks. Symmetries relate many of the slots. These tests constrain combinations of coefficients and allow different table entries to represent the same separated-point tensor.
+
+\section{The four-dimensional outer integral}
+\label{sec:outer}
+YTW computed the inner loop in general $D$. They separate local poles and evaluate the finite nonlocal coefficients at $D=4$ below (36). For the two-loop comparison we use a candidate for this separated part and choose its regulated continuation in the TW outer integral. With $\T_n$ denoting the operators of Table $n$ acting on their corresponding logarithms, the two insertions are
+\begin{equation}
+ B_{\rm gh}=\T_5,\qquad B_{\rm gr}=\T_6+\T_7-\T_5 .
+ \label{eq:split}
+\end{equation}
+Subtracting the ghost selects the inner graviton loop of (2a). Section~\ref{sec:ward} used the total instead.
+
+\subsection{Contour and normalization checks}
+The external vertex lies on the positive branch. Suppressing contracted indices and common phases, the outer integral has the form
+\begin{align}
+ \mathcal I_{i,P}\ \propto\ &
+ \sum_{k=0}^1\partial_u^k\sum_{\sigma,\tau=\pm}\sigma\tau
+ \int\dd^4y\,\dd^4z\,\mathcal P\,V_{3,k}(x) \nonumber\\[-1mm]
+ &\quad\times G^{+\sigma}_4(x,y)B_i^{\sigma\tau}(y,z)
+                   G^{\tau+}_4(z,x) .\label{eq:outer}
+\end{align}
+Here $\mathcal P$ projects onto $\alpha$ or $\gamma$ and $k$ counts external time derivatives. Interchanging the internal vertices permits $u\leq u_y\leq u_z\leq H^{-1}$. With branch-independent factors stripped, the four variations reduce to $2\operatorname{Re}(T_{++}-T_{+-})$. The outer derivative also acts on moving integration limits. Before spatial integration, the four propagators and three vertices of TW (3.28), including external $\kappa$, carry $\kappa(\kappa/H^2)^3[H^2/(8\pi^2)]^4=\kappa^4H^2/(2^{12}\pi^8)$. Calibration against both ghost projections tests the signs, symmetry weights and conversion to Eq.~\eqref{eq:unit}.
+
+A expanded the cubic action TW (2.4) and compared the vertex with TW (3.6). B used YTW (79) and compared with the symmetrized TW (3.22) at both derivative orders. For the fourth term B used $\tilde g^{\alpha(\mu}\delta^{\nu)}_0\tilde g^{\gamma\delta}h_{\gamma\delta,\alpha}$, the contraction from varying the action, in place of the printed $\tilde g^{\alpha\gamma}\tilde g^{\delta(\mu}\delta^{\nu)}_0h_{\gamma\delta,\alpha}$. This vertex check is independent of the Ward counterexample.
+
+\begin{table*}[t]
+\caption{Comparison in the units of Eq.~\eqref{eq:unit}. The printed-v1 entries are project evaluations with the printed table coefficients and row-18 reading A (the factor 16 on the first term only). The YTW paper reports a one-loop self-energy. Only A evaluated the printed (2a) coefficient. The candidate total in the last column incorporates direct four-dimensional (2c--f).}
+\label{tab:routes}
+\centering
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Calculation & $(\alpha,\gamma)_{2a}$ & $(\alpha,\gamma)_{2b}$ & $h_{2a}$ & $h$ (all graphs)\\
+\hline
+TW (3.50), (5.3) & $(-492,1157/6)$ & $(234,-400/3)$ & $4309/54$ & $1/6$\\
+Direct regulated four-dimensional calculation & $(-576,673/3)$ & $(234,-400/3)$ & $2501/27$ & $13$\\
+Printed v1 in the outer integral & $(-785/3,5623/48)$ & $(103,-551/6)$ & $21835/432$ & unassigned\\
+Candidate kernels, A and B & $(-576,673/3)$ & $(234,-400/3)$ & $2501/27$ & $13$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+Using the ghost coefficients as printed in YTW Table~5 requires scale factors $234/103$ and $800/551$ to reproduce the two ghost projections. A single normalization cannot fit both. The reconstructed ghost gives both with multiplier one, consistent with the derived normalization. The graviton integral uses the same outer normalization. To obtain the illustrative printed (2a) entry, A added the integral of the difference of kernels, $(943/3,-1715/16)$, to the candidate integral. The difference was checked separately at integrand level. B did not evaluate printed (2a). The two-loop value for the alternate bracket placement remains undetermined here.
+
+\subsection{Integration checks and cutoff-dependent slots}
+Keeping derivatives inside the self-energy produces products of logarithms from distinct lines. The reduction for (2a) contains 164 distinct integrals with at most one line logarithm and 28 with two. Interchanging the outer lines reduces the latter to 14 spatial master functions. The corresponding pure secular contributions are
+\begin{align}
+ (\alpha,\gamma)_{\leq 1\log}&=(-1144/3,845/3),\nonumber\\
+ (\alpha,\gamma)_{2\log}&=(-584/3,-172/3).\label{eq:pieces}
+\end{align}
+Their sum is $(-576,673/3)$. In B's derivative decomposition, the $k=0,1$ pieces are $(-78,443/6)$ and $(-498,301/2)$, respectively. Digamma functions at half integers, $\ln2$ and Euler's constant cancel in the symbolic $L^2$ coefficient. A tested the continuations and mass derivatives of the 14 double-log master functions. Its archived direct two-dimensional numerical spot checks concern individual master integrals. We regenerated each of A's five regulated integrands and recovered the archived files byte for byte. Recombining the 20 stored channel integrals reproduced the two projections in Table~\ref{tab:routes}. B's independent numerical reduction of the double-log sector is described below.
+
+In the ordering $(L^2,LE,E^2)$, direct (2a) gives
+\begin{align}
+ \alpha_{\rm direct}&=(-576,1984,-1408),\nonumber\\
+ \gamma_{\rm direct}&=(673/3,-2555/3,1882/3).\label{eq:cutdirect}
+\end{align}
+For the nonlocal insertions A and B find
+\begin{align}
+ \alpha_{\rm ins}&=(-576,672,-640),\nonumber\\
+ \gamma_{\rm ins}&=(673/3,-1394/3,769/3).\label{eq:cutins}
+\end{align}
+The first entries are exact symbolic coefficients. The numerical mixed and cutoff-squared entries in A and B agree with the displayed rationals to better than $10^{-41}$ and $10^{-25}$ respectively. Equations~\eqref{eq:cutdirect} and \eqref{eq:cutins} establish agreement only in the pure secular slot. The separated-point test leaves the local extension entering the outer integral undetermined.
+
+
+\section{Accuracy, provenance and scope}
+\label{sec:scope}
+\subsection{Numerical coverage}
+The direct (2a) integration audit treats 212 time-integral types shared with other graphs and 40 additional types, covering all 252 noncontact types in this reduction. Measurements at $Hu=10^{-2}$ give conditional aggregate sensitivity estimates $|\Delta h|\lesssim1.36$ and $|\Delta\lambda|\lesssim4.07$. Combining the four $+-$ data sets at $Hu=10^{-3}$ with the $++$ data at $10^{-2}$ gives $0.84$ and $2.50$, respectively. These are extrapolation diagnostics. Four $++$ cases have a single time sample and the $k=1$ derivative was not independently evaluated by finite differences. The estimates carry no statistical confidence level.
+
+B's two-log numerical result for the second line of Eq.~\eqref{eq:pieces} is
+\begin{align}
+  \alpha_{2\log}&=-194.666666678\pm0.000008,\nonumber\\
+  \gamma_{2\log}&=-57.333333383\pm0.000003 .
+  \label{eq:quad}
+\end{align} The differences from the symbolic results are $1.1\times10^{-8}$ and $4.9\times10^{-8}$. It uses its own quadrature and additional direct spatial cubature checks, with some common single-log inputs. A separate B procedure checks single-log time integrals against high-precision outer quadrature. Its 25 November addendum supersedes the original coverage figures. We recomputed the absolute sums from the stored fits.
+
+\begin{table}[!htbp]
+\caption{B's single-log numerical checks. $S$ is the sum of absolute tested $L^2$ contributions; $D_{\min}$ is a known lower bound on the full absolute-weight denominator. The ratios are upper estimates of coverage. The last line enforces the documented two-fit-basis criterion.}
+\label{tab:coverage}
+\centering\small
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+Selection & Types & $S$ & $D_{\min}$ & $S/D_{\min}$\\
+\hline
+$\alpha$, archived filter & 11 & 17499.67 & 31367 & 55.8\%\\
+$\gamma$, either filter & 6 & 11276.31 & 22311 & 50.5\%\\
+$\alpha$, two bases & 10 & 12856.96 & 31367 & 41.0\%
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+The production selection tests the fit residual. Its documentation also calls for two accepted bases. One $\alpha$ type, \texttt{k1\_c9\_1\_3\_0\_z}, has one accepted basis at every available cutoff and branch, hence no between-basis spread. Enforcing the additional requirement changes Table~\ref{tab:coverage} while leaving the analytic coefficients intact. In the archived selection the summed $L^2$ error estimates are $1.62\times10^{-12}$ and $3.55\times10^{-11}$, conditional on the error model's no-cancellation assumption and restricted to tested types. Two further $++$ cases give no reliable bounds. No numerical bound covers the untested single-log remainder.
+
+\subsection{Which steps were independently repeated}
+A and B agree on the separated-point input for a reason: both use the older total and a directly calculated ghost loop as constraints. Their outer tensor constructions, derivative organization, branch accounting and double-log calculations provide distinct checks. They share propagator conventions, the comparison target and some single-log spatial and time integration software. B's coordinating session knew the expected (2a) result, and a reviewer reported seeing part of TW (3.51b) in a full-text extraction. These are partially independent rederivations of the outer integral. Their agreement supplies no basis for combining the three determinations as independent measurements of a universal constant.
+
+\subsection{Infrared, contact and boundary conditions}
+The finite-volume mode sum in TW (2.11), its continuum integral beginning at $k=H$ in (2.12a), and the propagator approximation in (2.12b)--(2.15) are distinct steps. The direct ledger tests the leading normal-propagator deficit from extending the integral to $k=0$ and the single-line correction at the next order for the three-cubic-vertex sector. The full $k<H$ contribution to its pure secular channel, higher-order and multiline corrections, and the exact finite lower-limit remainder of the logarithmic propagator were not integrated there. The finite-$\epsilon$ triple-coincidence region was constrained by scaling and regional checks. A numerator suppressed by $\epsilon$ can combine with a singular volume integral. Equation~\eqref{eq:vol} must therefore be read with its prescription.
+
+The insertion calculation accounts for external-line differentiation according to its chosen representation. It omits the inner equal-time $T^*$ contacts and the full renormalized YTW local distributions. The B calculation did not test initial-surface terms at $u_y=H^{-1}$. The separated-point Ward test is insensitive to these distributions, while an integral through $y=z$ can be sensitive to their extension. In a dimensional calculation, $O(D-4)$ inner coefficients can multiply outer poles. The finite kernel alone cannot determine the resulting finite terms.
+
+The value $h=13$ refers to fixed comoving $\epsilon$. A fixed proper cutoff is related by $\epsilon_{\rm com}=Hu\,\epsilon_{\rm proper}$. The ledger's mixed-cutoff calculation gives $\delta h=-2$ for the specified inner conversion with the outer cutoff held comoving, in the dimensionless normalization of Eq.~\eqref{eq:hdef}; the corresponding $\lambda$ vanishes. With physical cutoffs on both loops the computed inner-conversion piece is $-24$ in the same units. The complete change for physical outer lines is undetermined. Finally $\Heff$ here comes from $\langle g_{\mu\nu}\rangle$ in TW's gauge. The project tested sensitivity to specific field-dependent gauge variations with this regulator. Secular screening for a relational, gauge-independent observable would require its own calculation.
+
+\section{Conclusion}
+The two-loop discrepancy is localized to the inner graviton pair in diagram (2a) of Fig.~\ref{fig:top}. The rederived source increases $h$ by $77/6$, with the large negative sum of the remaining diagrams reproduced. Propagating TW's published source itself yields their reported $1/6$ and independently exposes the halved coefficients in TW (5.2b). At one loop the spacelike Ward test gives an exact failure under both natural readings of the printed 2026 total. A separated-point representative compatible with the older self-energy and direct ghost loop passes the test. Its four-dimensional outer integration reproduces both leading projections in the direct (2a,b) calculation. Extending the comparison beyond this fixed-gauge result requires the local terms, the outer ultraviolet poles, a treatment of the initial state, and the specification of a gauge-independent expansion observable.
+
+\appendix
+\section{Calculation records and reproducibility}
+\label{app:repro}
+The companion archive \cite{archive} preserves code, notes and outputs in separate directories for Antigravity (originally \texttt{decisive/A}) and Claude (\texttt{decisive/B}). The direct calculation is documented by extracts of the chronological ledger, the raw assembly output and the executable retarded-chain check. The local Claude session \emph{Graviton\_Loop} identified the B addendum and discussed how A and B differ in individual monomials. The local Antigravity session \emph{Claude App Hesabına Devam Etme} identified the Ward report and verifier. Downloaded copies matched the files linked in Antigravity byte for byte before packaging. The 13-page v1.2 comparison and its editable source served to locate calculation records. Numerical assertions were checked against the papers, programs and outputs.
+
+Python~3 with SymPy~1.14 runs the standalone verifier distributed under \texttt{antigravity/ward}. It prints all 21 rows for each reading and the candidate. At a second pair with $a=3$, $a'=5$, $\Delta\mathbf{x}=(2,1,3)$ it gives approximately $33.50268$, $27.95170$ and exactly zero in the same units. Checks supplied with the archive reproduce the equality of the reconstructed kernels, digamma reduction, ghost tensor contractions, projection-to-$h$ chain, and reaggregation of saved single-log fits. The integral drivers and channel outputs permit reconstruction of A's assembly and regeneration of its integrals in a clean copy. The 44 direct reconstruction checks were rerun with Wolfram Engine 14.1. An independent decimal refit of two archived 64-point grids reproduced the finite-term diagnostic for the included sample. The present verification also includes recombination of archived outputs and new exact tests. The entire two-loop quadrature was not repeated during preparation of this manuscript. Build instructions, provenance, commands and program versions accompany the editable sources.
+\bibliography{references}
+\end{document}

@@ -1,0 +1,36 @@
+
+==============================================================================
+VERIFICATION SUITE: PRINTED (literal YTW26 PDF)
+==============================================================================
+  1A Reflection [Table 5 LN2           ]: 7/7 self-mirror -> PASS
+  1A Reflection [Table 5 LN1           ]: 7/7 self-mirror -> PASS
+  1A Reflection [Table 6 LN2           ]: 7/7 self-mirror -> PASS
+  1A Reflection [Table 7 LN1           ]: 7/7 self-mirror -> PASS
+  1B Pt 1 (ax=3, ay=5): T6+T7 vs [BR-SE] -> log0 diffs: 256/256, log1 diffs:  49/256
+  1C Pt 1 (ax=3, ay=5): T5 vs EL ghost   -> log0 diffs: 232/256, log1 nonzero:   0/256
+  1D Pt 1 (ax=3, ay=5): Ward eq. (86)    -> log0 nonzero: 16/16, log1 nonzero: 16/16
+  1B Pt 2 (ax=2, ay=7): T6+T7 vs [BR-SE] -> log0 diffs: 256/256, log1 diffs:  49/256
+  1C Pt 2 (ax=2, ay=7): T5 vs EL ghost   -> log0 diffs: 232/256, log1 nonzero:   0/256
+  1D Pt 2 (ax=2, ay=7): Ward eq. (86)    -> log0 nonzero: 16/16, log1 nonzero: 16/16
+  1B Pt 3 (ax=11, ay=4): T6+T7 vs [BR-SE] -> log0 diffs: 256/256, log1 diffs:  49/256
+  1C Pt 3 (ax=11, ay=4): T5 vs EL ghost   -> log0 diffs: 232/256, log1 nonzero:   0/256
+  1D Pt 3 (ax=11, ay=4): Ward eq. (86)    -> log0 nonzero: 16/16, log1 nonzero: 16/16
+SUMMARY [PRINTED (literal YTW26 PDF)]: Refl=True, BR-SE=False, Ghost=False, Ward=False
+
+==============================================================================
+VERIFICATION SUITE: FIXED (Step 1 verified typos corrected)
+==============================================================================
+  1A Reflection [Table 5 LN2           ]: 7/7 self-mirror -> PASS
+  1A Reflection [Table 5 LN1           ]: 7/7 self-mirror -> PASS
+  1A Reflection [Table 6 LN2           ]: 7/7 self-mirror -> PASS
+  1A Reflection [Table 7 LN1           ]: 7/7 self-mirror -> PASS
+  1B Pt 1 (ax=3, ay=5): T6+T7 vs [BR-SE] -> log0 diffs:   0/256, log1 diffs:   0/256
+  1C Pt 1 (ax=3, ay=5): T5 vs EL ghost   -> log0 diffs:   0/256, log1 nonzero:   0/256
+  1D Pt 1 (ax=3, ay=5): Ward eq. (86)    -> log0 nonzero:  0/16, log1 nonzero:  0/16
+  1B Pt 2 (ax=2, ay=7): T6+T7 vs [BR-SE] -> log0 diffs:   0/256, log1 diffs:   0/256
+  1C Pt 2 (ax=2, ay=7): T5 vs EL ghost   -> log0 diffs:   0/256, log1 nonzero:   0/256
+  1D Pt 2 (ax=2, ay=7): Ward eq. (86)    -> log0 nonzero:  0/16, log1 nonzero:  0/16
+  1B Pt 3 (ax=11, ay=4): T6+T7 vs [BR-SE] -> log0 diffs:   0/256, log1 diffs:   0/256
+  1C Pt 3 (ax=11, ay=4): T5 vs EL ghost   -> log0 diffs:   0/256, log1 nonzero:   0/256
+  1D Pt 3 (ax=11, ay=4): Ward eq. (86)    -> log0 nonzero:  0/16, log1 nonzero:  0/16
+SUMMARY [FIXED (Step 1 verified typos corrected)]: Refl=True, BR-SE=True, Ghost=True, Ward=True

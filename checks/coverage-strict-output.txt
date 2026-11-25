@@ -1,0 +1,22 @@
+Reselection of the B addendum types: relative residual <= 1e-15, at least two accepted bases.
+Excluded as unresolved by the addendum: alpha_k1_c5_0_5_1_w, gamma_k1_c13_1_5_0_z
+alpha_k0_c27_2_4_0_n: kept 2/2 cutoffs (++/+-); absolute weight 1215.60809934
+alpha_k0_c27_2_4_0_y: kept 2/2 cutoffs (++/+-); absolute weight 554.391900663
+alpha_k1_c11_1_4_1_n: kept 2/2 cutoffs (++/+-); absolute weight 918.752776003
+alpha_k1_c12_1_5_0_z: kept 2/2 cutoffs (++/+-); absolute weight 2873.77759651
+alpha_k1_c14_2_2_0_z: kept 2/2 cutoffs (++/+-); absolute weight 1633.28984325
+alpha_k1_c2_0_3_1_w: kept 2/2 cutoffs (++/+-); absolute weight 1208.47768339
+alpha_k1_c8_1_2_0_z: kept 2/2 cutoffs (++/+-); absolute weight 1766.26143042
+alpha_k1_c8_1_2_1_n: kept 2/2 cutoffs (++/+-); absolute weight 1116.97158716
+alpha_k1_c9_1_3_0_z pp: no qualifying fit; residual-passing basis counts [1, 1, 1, 1]
+alpha_k1_c9_1_3_0_z pm: no qualifying fit; residual-passing basis counts [1, 1, 1, 1]
+alpha_k1_c9_1_3_1_n: kept 2/2 cutoffs (++/+-); absolute weight 1015.46342267
+alpha_k1_c9_1_3_1_y: kept 2/2 cutoffs (++/+-); absolute weight 553.963422671
+gamma_k1_c10_1_3_0_z: kept 2/2 cutoffs (++/+-); absolute weight 1676.61626383
+gamma_k1_c17_2_3_0_z: kept 2/2 cutoffs (++/+-); absolute weight 1461.66794988
+gamma_k1_c17_2_4_-1_z: kept 2/2 cutoffs (++/+-); absolute weight 2171.77172201
+gamma_k1_c18_2_4_0_z: kept 2/2 cutoffs (++/+-); absolute weight 1815.30658462
+gamma_k1_c18_2_5_-1_z: kept 1/1 cutoffs (++/+-); absolute weight 3384.72493876
+gamma_k1_c19_2_5_0_z: kept 2/2 cutoffs (++/+-); absolute weight 766.225996128
+alpha: 10 types; absolute weight 12856.95776; denominator >= 31367; percentage at lower-bound denominator 40.99% (~41%); summed conditional LUH^2 uncertainty 1.62e-12
+gamma: 6 types; absolute weight 11276.31346; denominator >= 22311; percentage at lower-bound denominator 50.54% (~51%); summed conditional LUH^2 uncertainty 3.55e-11

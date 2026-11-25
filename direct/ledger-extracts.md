@@ -1,0 +1,101 @@
+# Extracts from the direct four-dimensional calculation ledger
+
+## LEDGER.md, lines 839–855
+
+### Devam 12: 3-3-3'ün şema B'de (tam türevli paylarla) hesabı, kör iç bileşim ve LE eşleri (17 Kasım 2026)
+
+**Soru.** Madde 12 ve K3: A5'in 3-3-3 sonuçlarındaki K3 kaymaları biçimsel payların (şema A) ürünü mü? Devam 16'dan: BRS ile tutarlı kör iç bileşimle (iç T* temasları + seagull dahil) öncü $`u^{-4}`$ katsayıları $`a=\mathrm{LUH}^2`$, $`b=\mathrm{LUH}\cdot\mathrm{LE}`$, $`d=\mathrm{LE}^2`$ ve TW'nin "LE = LUH'da sıfır" tanısı $`P=a+b+d`$. Birimler: $`2^7`$ birimi $`=\kappa^4H^2/(2^7\pi^4)`$ $`=\tilde c`$ ([BR] (3.50) birimi) $`=4\times`$sti; $`f_a=f_b=1/2`$, $`f_c=1`$ dahil. Üçlüler $`\{a,b,d\}`$; diyagram başına $`h=(\alpha+10\gamma)/18`$. Kapsam: [eş hareketli ε \| (2.14) kapalı biçim çizgileri \| TW ayarı, [BR] başlangıç durumu \| $`u^{-4}`$, log derecesi 2].
+
+**Şema B** (`code/A5/devam12/design/engine_route/`, `review12/r0/`). Türev payları düzenlenmiş çizginin kesin türevi: zaman bileşenleri $`t\cdot\tilde X=-i\sigma_XM_X`$, $`M_X=id_X+\epsilon`$ (A6 şema B ve ThreeTwo `numScheme32="B"` ile aynı kural). A4 tensör motorunda yalnız `dotv` değiştirildi ($`t\cdot w=T_W`$, …, karışık çarpımlar kesin); konformal çarpanlar dokunulmadı; varyasyon başına ikame ++: $`(T_W,T_Y,T_Z)=(\alpha-i\epsilon,\beta-i\epsilon,-\alpha-\beta+i\epsilon)`$, +−: $`(\alpha-i\epsilon,\beta+i\epsilon,-\alpha-\beta-i\epsilon)`$; yansıma $`T_W\to-T_Z`$, $`T_Y\to-T_Y`$. Doğrulama: biçimsel limit A4'ü veriyor (12/12 anahtar, 12 iç çekirdek); inceleme integrandları Tensor.wl'siz, açık kaydırılmış çizgilerle bağımsız kurdu (12/12, negatif kontroller sıfırdan farklı); `swapS` doğru; şema A yeniden üretimleri (2b), (2c) {α,0}++'da önbelleklerle 21–33 basamak.
+
+**Sonuçlar** (hesaplandı; δ terimleri dahil).
+- (2a): α {−576, 1984, −1408}, γ {673/3, −2555/3, 1882/3} (8/8 anahtar-varyasyon kaba kuvvet, `brute2a/`, `collapse2a/`).
+- (2b): α {234, −460, 226}, γ {−400/3, 668/3, −268/3}; LUH² [BR] (3.50) ile birebir.
+- (2c): α {216, −204, −12}, γ {−56, 70, −14}; LUH² [BR] ile birebir.
+- (2d) (A6, iki şemada aynı): α {−30, 0, 30}, γ {4, 0, −4}.
+- Toplam (A7 zinciri, lib/ExternalLeg): **$`h=13`$, $`\lambda=0`$, $`\mu=-78`$** [şema B motoru]; diyagram başına $`h`$: (2a) 2501/27, (2b) −1649/27, (2c) −172/9, (2d) 5/9. Şema A aynı zincirle A7'yi veriyor ($`h=-3769/72`$, $`\lambda=1399/12`$); B − A: $`\Delta h=+4705/72`$, $`\Delta\lambda=-1399/12`$ (şema A'nın $`\lambda`$'sı tam sadeleşiyor).
+- Hiçbir diyagramda kübik log yok, ln Λ düşüyor, sanal kısım sıfır.
+
+**K3 mekanizması** (`collapse2a/`, `engine2c/`). B − A sabit ayrıklıkta $`O(\epsilon)`$, yalnız çökme bölgelerinden: iç çökme ($`x''\to x'`$, ++) ve dış çökme ($`x'\to x`$). Motorun kendi integrandının bölge açılımı B − A'yı 24/24 anahtar-varyasyonda derece 2'de 20 basamak veriyor (sabit ve tek LE sektörlerini vermiyor). (2b): iç (−1019/6, 1571/24) + dış (18, 27), ikisi de $`c(\mathrm{LUH}^2-\mathrm{LE}^2)`$; şema B'de iç çökme LUH²'ye, dış çökme LUH² ve LUH·LE'ye 0 veriyor. (2c)'de ve (2a)'da B − A LUH·LE'yi de kaydırıyor (++ varyasyonlarında türevsiz iç L çizgisinden). Üçlü çökme (köşe) bölgesinin B − A'sı derece 2'de sıfır; köşenin kendisi kesin mod toplamıyla karşılaştırılmadı. Sonuç: A5'in K3 kaymaları biçimsel payların ürünü; (2b) ve (2c)'de şema A'nın çökme kalıntıları (A − [BR])'ye tam eşit.
+
+**δ terimleri, K1 yoklamaları** (`delta/`, `singlelog/`). Dış çizgi δ terimlerinin derece 2 katsayıları A5'in Tdelta'sı, şema B'nin [BR] düzeyi ve kör düzey (N ve L parçalarının kesin sıçraması, L kıvrımı dahil, sonlu ε profili) arasında aynı; yalnız tek LE ve sabitler değişiyor. İç çizgi arctan'ı (kAT = 1 − 0) bütün iç parçaların LE, LE², $`\epsilon^{-4}`$ sektörlerinde sıfır, $`\epsilon^{-2}`$ ve sonlu sektörleri derece 2 vermiyor (hesaplandı). Sınıf 3 ($`k=0`$ alt sınırı, öncü $`-H^2u_au_b`$ terimi) (2b)'de bütün $`u^{-4}\Lambda^0`$ katsayılarını değiştirmiyor (hesaplandı; yalnız (2b)). Dış çizgi arctan'ı (2d)'de derece 2'yi değiştirmiyor (hesaplandı; 3-3-3 için türetim: yerelleşmiş sonlu ekleme en çok tek log verir, H'den bağımsızlık tek başına yetmez). K1 sabiti (2b)'de (şema A) derece 2'ye girmiyor (hesaplandı).
+
+## LEDGER.md, lines 901–917
+
+
+**İntegral** (`code/A5/devam12c/`).
+- Uzaysal masterler: şema B (2a)'nın 252 master türünün hepsi (A4'ün doğrulanmış kümesi dışındaki 12 tür ve (2a)'ya özgü 40 tür dahil), lib'den bağımsız konum uzayı kübatürüyle 7 kütle noktasında (şema B noktaları dahil) en çok 2.3e-11 göreli farkla tutuyor. Iraksak türler kütle türevi sınamalarıyla, bağımsız boyutsal düzenleme yeniden türetimiyle (4e-31) ve büyük-M açılımıyla kapatıldı. Uzaydan zamana arayüz (timeIntegrandVar, f(r) ayrımı dahil) 29 basamakta tutuyor (hesaplandı).
+- Zaman motoru: (2a)'nın tür başına dökümü, 16 anahtar-varyasyonda kaba kuvvetle 18–33 basamakta aynı. (2a)'ya özgü 40 türün zaman integralleri, motordan bağımsız 150–170 basamaklı Gauss–Legendre karesellemesi ve ε uydurmasıyla 8/8 anahtar-varyasyonda sınandı: ln¹–ln³ ε katsayıları 1e-6 ya da daha iyi; kalan ln⁰ farkının hepsi öncü log sayılsa bile LUH² kayması en çok (0.04, 0.28), farka (−84, 31.5) karşı (hesaplandı). A4 kümesi dışındaki 12 tür LUH², LUH·LE, LE²'ye tam 0 veriyor.
+- Sınanmayan: (2b) ve (2c) ile ortak 212 türün (2a) ağırlıklarıyla zaman integrali (en büyük tek katkılar bunlarda; aynı türler (2b) ve (2c)'de [BR]'yi birebir veriyor, ama ağırlıklar farklı).
+
+**[BR]'nin ara sonuçları** (`localize/`). [BR] (2a) için yalnız toplamı ve birkaç çalışılmış örneği veriyor. (3.13) ve (3.15) bağımsız hesapla birebir; (3.16a)'daki "C61" etiketi kaymış (bizim numaralamamızda $`C_{9,1}`$); (3.23b) karışık N–L katsayısını iki kat basmış; (3.23c)'de boyutu yanlış bir terim var; s. 41'deki terim sayıları bizimkinden farklı ({842, 292, 292, 1667} ile {842, 301, 301, 1663}); hiçbir basit sektör değişikliği [BR]'nin sayılarını vermiyor (hesaplandı). δ sınıfı, simetri çarpanı, N–L katlanması ve master blokları hata modelleri olarak elendi.
+
+**λ ve h.** Tanımlar: $`\lambda=-(\alpha+4\gamma)/3`$, $`h=(\alpha+10\gamma)/18`$.
+- Diyagram başına λ: (2a) −964/9, (2b) 898/9, (2c) 8/3, (2d) 14/3; toplam 0 (hesaplandı). [BR]'de (2a) −838/9, toplam 14.
+- D'nin ayrışımı: λ kısmı (70, −7), yani $`\lambda(D)=-14`$; artı h kısmı (−154, 77/2), yani $`h(D)=+77/6`$.
+- **λ kısmı [BR]'nin hatası** (türetildi). Öncü logda kaynak korunumu (K5) λ = 0 istiyor. (2b), (2c), (2d) birebir; dolayısıyla [BR]'nin λ = 14'ü tamamen (2a)'sında.
+- **h kısmını hiçbir özdeşlik sınamıyor.** Bizim tarafta bir hata olsaydı, λ'yı bozmadan yalnız (4, −1) doğrultusunda olmak zorundaydı.
+  - (2a)'nın 232 (k=0) ve 203 (k=1) master tipinin her birinde λ integrandı ($`I_\alpha+4I_\gamma`$) sıfırdan farklı. λ'ya kör monomlar yalnız 20/11567 ve 69/6411 (hesaplandı).
+  - Bu yüzden tek bir master tipiyle sınırlı bir integral hatası, rastlantısal bir sadeleşme olmadıkça λ = 0'ı bozardı (türetildi).
+  - Parça taraması: λ = 0 ve h = 77/6 veren tekil parça ya da (±1, ±2, ±½) katsayılı parça çifti yok (hesaplandı). $`h(\delta_{\rm single})=-77/6`$ bir rastlantı; λ'sı tutmuyor (gözlendi).
+- **En tutumlu okuma:** D'nin tamamı [BR]'nin (2a)'sındaki tek bir hatadan geliyor (çıkarım, kanıt değil).
+
+## LEDGER.md, lines 939–957
+
+**Soru.** Devam 12b'nin açık maddesi (2) ve Devam 12'nin açık maddesi (2): (i) `(2a)` diyagramının `(2b)`/`(2c)` ile ortak **212 master türünün** (`k=0`: 204 tür; `k=1`: α 183, γ 184 tür) `(2a)` ağırlıklarıyla dış zaman integrali `lib/TimeIntegrals.wl` motorundan bağımsız olarak [BR] farkını $`D=(-84,+63/2)`$ ($`\Delta h=+77/6\approx+12.833`$, $`\Delta\lambda=-14`$) açıklayabilir mi? (ii) Kesin rasyonel mod toplamlarıyla doğrudan $`G_{(D)}=[\Gamma_{3,\rm LE}^{(D)}\times\text{eş nokta çizgisi}]_{\rm LE}`$ ne veriyor; Devam 16'nın FR tamamlama varsayımı ($`G=T_{\rm gr}=(72,-36)`$) tutuyor mu? Kapsam: [eş hareketli ε | (2.14)–(2.15) kapalı biçim çizgileri (zaman integrali) ve kesin mod toplamları (Γ3,LE) | TW ayarı, [BR] başlangıç durumu | şema B | $`u^{-4}`$, log derecesi 2]. Birimler: $`2^7`$ birimi $`=\tilde c=\kappa^4H^2/(2^7\pi^4)`$, $`f_a=f_b=1/2`$, $`f_c=1`$ dahil.
+
+**Ortak 212 türün bağımsız zaman integrali** (`agy/d12d_time212/`).
+- **Kapsama (hesaplandı, `review/verify_chain.wl`):** `212` ortak tür + Devam 12c'nin `40` `(2a)`-özgü türü, `(2a)`'nın δ-dışı tüm **252** sıfırdan farklı master türünü örtüşme ve eksik olmadan %100 kapsıyor (`alpha`: 212+30=242, `gamma`: 212+38=250, bileşim: 212+40=252).
+- **Yöntem:** `prep.wl` zaman integrandını ve motorun kesin iç integrallerini $`g_I`$ (`Precision = Infinity`) kurar; `compile.wl` → `pfcollect.wl` / `pfchunk.wl` / `assemble5.wl`, $`g(v)`$'yi $`v`$'de kesin kısmi kesirlerle `388–506` kanonik yapıya indirger, katsayı matrislerini ($`E,P`$) ayrı tutar. Dış integral kendi derecelendirilmiş Gauss–Legendre kareselemesiyle (`worker3/5/6/7.wl`: `72` düğüm/aralık, `300` basamak, `64` geometrik ε noktası, $`\Lambda=H=1`$, $`\mathrm{LLAM}=0`$) alınır ve $`\epsilon\to 0`$ en küçük kareler uydurması (`fit.wl`) ile $`P_0`$ (`ln^0..3 ε`) motorun `pertype2.wl` toplamıyla (`engLead`, öncü kuvvet $`p_{\max}=-4,-3`$) karşılaştırılır.
+- **İç integrallerin bağımsız noktasal doğrulaması (`inner_check/REPORT.md`, hesaplandı):** Bağımsız alt ajan (`check_inner.wl`), 8 ortak vakanın hepsinde ve 2 `only` kontrolünde $`u=1/100`$, $`\epsilon\in\{10^{-5},10^{-7}\}`$, 6 ayrı $`v`$ noktasında (`3ep`..`Lp-50ep`, uyarlamalı `WP <= 97`) $`g_I`$'yi doğrudan `NIntegrate` ile karşılaştırdı: tüm dış türler ve toplamda en büyük göreli fark **`2.9e-25`**.
+- **Zincir ve kareseleme doğrulamaları (hesaplandı):** `worker` vs Claude `num_outer.wl` (`a_alpha_1_pm_only`) birebir; `worker3` vs `worker1` `2.9e-125`; `worker5` vs `worker3` `2.4e-274`; `worker6` vs `worker5` `3.4e-290`; bağımsız `review/verify_chain.wl` (310 basamak) 12/12 vakada (`8 u2 + 4 u3`) çarpanlı indirgemeyi `<= 1.1e-276`, `valE` tekilleştirmesini `<= 1.1e-288` ile doğruladı. `+16` düğüm kareseleme sınaması: en küçük ε'da `|dRe|/|Re| = 4.2e-73 .. 1.1e-56`.
+- **Sonuçlar (`u = 1e-2`, 8/8 vaka, birincil model `[7,2,3,4,3]`, `review/refit_u2.txt`; hesaplandı):**
+  - Normalize `Re dP0[0]` ($`u^{4\text{ veya }3}/(32\pi^4)`$ birimi) ve `LUH²` üst sınırı (tüm fark öncü $`\ln^2 u`$ hatası sayılırsa; $`k=1`$ türev çarpanı 3):
+    - `alpha`: `0++` `+5.51` (motor `−4691`, sınır `0.260`), `0+-` `+5.92` (`+1626`, `0.279`), `1++` `+14.65` (`+12082`, `2.073`), `1+-` `−9.86` (`+1522`, `1.394`).
+    - `gamma`: `0++` `−3.94` (`−1668`, `0.186`), `0+-` `−4.15` (`+427`, `0.196`), `1++` `−5.33` (`−11428`, `0.754`), `1+-` `+4.42` (`+159`, `0.626`).
+  - $`\ln^3\epsilon`$ farkı 8/8 vakada $`<4\times 10^{-6}`$; $`\ln^1\epsilon`$, $`\ln^2\epsilon`$ farkları da motorla $`O(u)`$ düzeyinde uyuşuyor.
+- **`u = 1e-3` ölçek sınaması (4/4 `+-` vakası, `review/refit_u3.txt`; hesaplandı):** $`u=10^{-2}\to 10^{-3}`$ geçişinde `norm Re dP0[0]` dört vakada da **9.87, 9.52, 10.34, 8.95** kat küçüldü (`dP0[1..2]` de `8.3–11.0×`, `alpha_0_pm` `dP0[2]` $`O(u^2)`$ için `95.6×`); bu, `u=1e-2` farklarının `engLead`'de atılan $`O(u)`$ alt-öncü kuvvet terimleri olduğunu doğruluyor. `LUH²` sınırları `u=1e-3`'te `0.0126, 0.0651, 0.0084, 0.0311` (`gamma_0_pm_u3`'te satır ağırlıklı $`1/|y_i|`$ uydurma `[7,2,3,4,3]` için `−0.625`, sınır `0.0131`).
+- **Toplam üst sınırlar (hesaplandı):**
+  - Yalnız 212 ortak, tümü `u=1e-2` (`[7,2,3,4,3]`): $`|\Delta\alpha|\le 4.01`$, $`|\Delta\gamma|\le 1.76`$ $`\implies`$ $`|\Delta h|\le 1.20`$, $`|\Delta\lambda|\le 3.68`$.
+  - 252 tam (`212 ortak + 40 only`, tümü `u=1e-2`): $`|\Delta\alpha|\le 4.05`$, $`|\Delta\gamma|\le 2.04`$ $`\implies`$ $`|\Delta h|\le 1.36`$, $`|\Delta\lambda|\le 4.07`$.
+  - 252 tam, hibrit `u=1e-2 (++)` + `u=1e-3 (+-)`: $`|\Delta\alpha|\le 2.45`$, $`|\Delta\gamma|\le 1.26`$ $`\implies`$ $`|\Delta h|\le 0.84`$, $`|\Delta\lambda|\le 2.50`$.
+  - [BR] farkına ($`\Delta\alpha=-84`$, $`\Delta\gamma=+31.5`$, $`\Delta h=+77/6\approx+12.833`$, $`\Delta\lambda=-14`$) göre sınırlar $`\Delta h`$'nin **9–15 kat**, $`|\Delta\lambda|`$'nın **3.4–5.6 kat** altında. Zaman motoru (2a) farkını açıklamıyor; **(2a) zinciri öncü logda uçtan uca bağımsız doğrulandı.**
+- **Bağımsız inceleme (`agy/d12d_time212/review/REVIEW.md`):** Sonucu onayladı. 700 basamaklı Python `Decimal` yeniden uydurması (`review/refit.py`) `fit.wl` ile 10 basamağa kadar (`<= 5e-10`) uyuşuyor; reel tasarım matrisinde `Re`/`Im` tam ayrışıyor. Saptanan ve çözülen 3 tanı kusuru (ana sınırı etkilemiyor): `0_pm`'deki saf sanal $`\epsilon^{-7}`$ kutbu ($`N=7`$ ile `Im-res` `1.2e-72..2.0e-80`'e indi); karmaşık `check`'in `gamma_0_pm_u3`'teki `1.8e-64` `Re` kareseleme tabanını örtmesi ($`1/|y_i|`$ satır ağırlıklandırmasıyla çözüldü); `assemble5.wl:64` tanı satırında eksik `/. ptN` (`verify_chain.wl` 12/12 doğruladı). Kapsam kısıtları: dört `++` vakası yalnız tek $`u=10^{-2}`$ değerinde (zıt işaretli büyük $`\ln^2 u`/`\ln u`$ sadeleşmesi mantıken dışlanmaz, mekanizma yok); `k=1` `++` noktasal ($`\partial_u`$ sonlu farkı değil); `double_check.wl` çalıştırılmadı (üçgen eşlemesi türetim); δ zaman integralleri, sınıf 3, dış arctan ve üçlü köşe mod toplamı bu sınamanın dışında.
+
+## LEDGER.md, lines 979–988
+
+- $`\Delta N(r,M)=-2H^2u_au_b\int_0^1dx\,x\,\mathrm{sinc}(Hrx)\,e^{-HMx}=H^2u_au_b[-1+\tfrac23HM-\tfrac1{12}H^2(3M^2-r^2)+\dots]`$.
+- **Öncü $`-H^2u_au_b`$ (1–4 çizgi, çizgi-değiştirme yöntemi; hesaplandı):**
+  - `(2b)` regresyon (`build_class3.wl b`, `combine_class3.wl b`): `p8_class3_integrands.mx` ile **16/16 kesin 0 fark**; `o1..o4` tümü özdeş `0`.
+  - `(2c)` (`build_class3.wl c`, 32 zaman integrali): `o1..o4` tümü özdeş `0` (`o1` PolyGamma birleşimi $`\psi(-3/2)-2\psi(-1/2)+\psi(1/2)=-4/3`$ ile analitik 0).
+  - `(2a)` (`build_class3_a.wl`, önbellekli `KgrS`, tepe bellek ~121 MB, 32 zaman integrali): `o1..o4` tümü özdeş `0` (`o1` aynı PolyGamma özdeşliğiyle analitik 0; `dh=0, dlambda=0`).
+  - `(2e)` martı (`class3_2e.wl`, `Ksg2` regresyonu geçti: Şema A $`(288,0)`$, Şema B $`(0,0)`$): `KsgA4`'ün 6/6 sektöründe hem iç çakışık Sınıf 3 ($`H^2, H^4`$) hem dış çizgi `cK1, cK2, cM1` özdeş $`(0,0)`$; `cK2` $`n=0,l=0`$ polinom terimleri saf sanal ($`2\,\mathrm{Re}=0`$) ve kesin $`k<H`$ topuyla bile kuvvetçe bastırılmış ($`\le u^{-3}H^7`$ veya $`u^{-2}\epsilon^{-4}H^4`$).
+- **Yüksek $`H`$ mertebeleri & $`O(H^3M)`$ (`toy_exact_kltH.wl`, `test_H3M.wl`; hesaplandı):**
+  - Oyuncak integraller (`Toy A–C2` tüm mertebelerde 0; **`Toy D`** $`W`$ sabit fazı × $`Z`$ eşlenik fazı: öncü `0`, $`O(H^3M)=-2/9`$, kesin $`k<H`$ $`2(\sin 1-\mathrm{Si}(1))\approx-0.2092`$): ilk alt-öncü $`O(H^3M)`$ tehlikesi saptandı.
+  - Doğrudan tek-çizgi $`O(H^3M)`$ motor koşusu (`test_H3M.wl {b,c,a}`, tüm 4 çizgi ve 4 anahtar, `swapS` doğrulandı): **`(2b)`, `(2c)` ve `(2a)` üçünde de kesin 0** (`(2c)` `alpha k=0` analitik PolyGamma 0; `(2a)/(2b)` `k=1` tekil `++`/`+-` karmaşık eşlenikleri $`2\,\mathrm{Re}[T(++)-T(+-)]=0`$'da özdeş iptal).
+  - **Kapsam:** Kesin mod toplamları (`modesumB`, $`k\ge H`$ tam) $`b`$ ve $`d`$ kanallarını tüm $`H`$ mertebelerinde tam kapatır ($`\Delta b=\Delta d=0`$, hesaplandı). `a` ($`L_{uH}^2`$) kanalı için 3-3-3'te doğrudan hesaplananlar öncü $`O(H^2)`$ (`o1..o4`) ve tek-çizgi $`O(H^3M)`$'dir; $`O(H^4+)`$ / çok-çizgili $`O(H^3M)`$ / kesin $`k<H`$ 3-3-3 integralleri doğrudan çalıştırılmadı ama güçlü biçimde sıfıra kısıtlıdır (türetim).
+
+## LEDGER.md, lines 1263–1284
+
+**Amaç.** Tsamis–Woodard 1996 ([BR] = hep-ph/9602316, [BR-SE] = hep-ph/9602317, [QGSI] = hep-ph/9602315) iki döngülü kuantum kütleçekim geri tepkisinin $`D=4`$'te [BR]'nin kendi eş hareketli $`\epsilon`$ şemasında bağımsız yeniden hesabı.
+
+### 1. Nihai sonuç ve kapsam
+
+- **Kapsam:** `[eş hareketli ε | tam mod toplamı / şema B | TW ayarı (2.5), [BR] başlangıç durumu | u⁻⁴, log derecesi 2]`.
+- **Nihai değerler** ($`2^7`$ birimi $`=\tilde c=\kappa^4 H^2/(2^7\pi^4)`$; $`H_{\rm eff}=H\{1-(\kappa H/4\pi)^4 h\,(Ht)^2+O(Ht)\}`$; kör iç bileşim):
+
+| Diyagram | $`\alpha`$ $`\{\mathrm{LUH}^2,\ \mathrm{LUH}\cdot\mathrm{LE},\ \mathrm{LE}^2\}`$ | $`\gamma`$ $`\{\mathrm{LUH}^2,\ \mathrm{LUH}\cdot\mathrm{LE},\ \mathrm{LE}^2\}`$ | $`h`$ | $`\lambda`$ | [BR] ile karşılaştırma |
+|---|---|---|---|---|---|
+| **(2a) TW** | $`\{-576,\ 1984,\ -1408\}`$ | $`\{673/3,\ -2555/3,\ 1882/3\}`$ | $`2501/27`$ | $`-964/9`$ | Fark $`D=(-84,\ +63/2)`$: $`\Delta h=+77/6`$, $`\Delta\lambda=-14`$ |
+| **(2b)** | $`\{234,\ -460,\ 226\}`$ | $`\{-400/3,\ 668/3,\ -268/3\}`$ | $`-1649/27`$ | $`+898/9`$ | Birebir ([BR] (3.50)) |
+| **(2c)** | $`\{216,\ -204,\ -12\}`$ | $`\{-56,\ 70,\ -14\}`$ | $`-172/9`$ | $`+8/3`$ | Birebir ([BR] (3.50)) |
+| **(2d)** | $`\{-30,\ 0,\ 30\}`$ | $`\{4,\ 0,\ -4\}`$ | $`+5/9`$ | $`+14/3`$ | Birebir ([BR] (4.22)) |
+| **Kör eklemeler (`inGr` + `(2e)`)** | $`\{0,\ -1296,\ +1296\}`$ | $`\{0,\ +553,\ -553\}`$ | $`0`$ | $`0`$ | $`P`$-nötr; $`\Delta h=\Delta\lambda=0`$ |
+| **(2f)** | $`\{0,\ 0,\ 0\}`$ | $`\{0,\ 0,\ 0\}`$ | $`0`$ | $`0`$ | $`u^{-4}`$ terimi yok (doğrudan hesaplandı) |
+| **Toplam (kör küme)** | $`\{-156,\ +24,\ +132\}`$ | $`\{+39,\ -6,\ -33\}`$ | **`13`** | **`0`** | [BR]: $`h=1/6`$, $`\lambda=14`$, $`\mu=-1`$; bizde **`h = 13, λ = 0, μ = −78`** |
+
+- **Öncü logda tüm zincir uçtan uca bağımsız doğrulandı (hesaplandı):** `(2a)` integrandı (`devam12b/integ`), iç çekirdekler `Kgr`/`Kgh` (`innergr`), dış δ integrandları (`delta_build`), 252 uzaysal master (`devam12c/spatial`), 40 `(2a)`-özgü türün zaman integrali (`devam12c/time`), ortak 212 türün zaman integrali (`agy/d12d_time212/`, $`\vert\Delta h\vert\le 0.84\text{–}1.36`$, $`\vert\Delta\lambda\vert\le 2.5\text{–}4.1`$), `modesumB` $`b=(24,-6)`$, ve tüm parçaları doğrudan hesaplanan $`G_{\rm all}=(-24,-12)`$ ile $`d=(132,-33)`$ (`agy/py_check`, `agy/d12g_local_pkg/direct_G_2e.py`).
+- **Hüküm (K4, K5):** Bu kapsamda **$`h = 13`$, $`\lambda = 0`$, $`\mu = -78`$ kesindir**; [BR]'nin $`\lambda = 14`$ korunmama hatası ve $`\Delta h = +77/6`$ farkı yalnızca (2a)'dadır.
+- **Fiziksel yorum sınırları (K6, K7):**
+  - **K7 (S, dar iddia):** [BR]'nin kendi eş hareketli $`\epsilon`$ düzenlemesinde $`\langle g\rangle`$'den tanımlı $`H_{\rm eff}`$ dilatasyonu bozan $`O(\kappa^2)`$ alana bağlı ayar değişikliklerine duyarlıdır (`Devam 14, 15, 17`). Düzenleyiciden bağımsız ayar bağımlılığı adayı olan IR parçası ($`\delta h_{\rm IR}=32\,m!\,\tilde c`$, #17 ailesi) Aşama C'de BRS/dilatasyon koruyan düzenleyicide sınanmalıdır.
+  - **K6:** Her diyagramda $`P=a+b+d=0`$; iç kesme fiziksel alınınca $`\delta h=-2\tilde c`$, $`\lambda=0`$ (`Devam 16`); tüm halkalar fiziksel alındığında iç dönüşüm parçası $`-24\tilde c`$ (`Devam 12d/12g`). Dolayısıyla $`h`$ kesme uzlaşımından ayrılamaz.

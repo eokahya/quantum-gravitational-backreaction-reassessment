@@ -1,0 +1,7 @@
+PASS  T^A + T^B + T^C (D = 4, to [BR] coordinates) == [BR] N tensor 2 delta delta - eta eta
+PASS  T^A (D = 4, to [BR] coordinates) == [BR] L tensor 2 etab etab - 2 etab etab
+PASS  geometric dictionary: YTW delta^0_mu -> [BR] t_mu (lower), components
+PASS  ghost (13) at D = 4 == [BR] (2.15b) (tensor part)
+PASS  (21)-(23): i Delta_B = i Delta_C = [BR] i Delta_N; i Delta_A = i Delta_N - (H^2/8 pi^2) ln(H^2 Dx^2/4)
+PASS  (16) at D = 4, x != x': D i Delta_A = 0 (M_A = 0)
+PASS  (16) at D = 4, x != x': [D - 2 H^2 a^4] i Delta_B = 0 (M_B^2 = M_C^2 = 2 H^2)
