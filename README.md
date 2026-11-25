@@ -73,6 +73,24 @@ In the direct calculation the coefficients of L², LE and E² sum to zero diagra
 
 The agreement between the direct and insertion calculations concerns the pure secular squared logarithm. Mixed and pure cutoff-log slots differ. The infrared completion of the torus mode sum, finite-regulator triple coincidence, local and initial-surface terms, and the dimensionally regulated outer loop require further work. In particular, O(D − 4) terms of the inner loop can multiply outer ultraviolet poles. A gauge-independent expansion observable requires its own calculation. The Ward finding concerns the equations and tables of the published v1 preprint.
 
+## AI resource accounting
+
+The selected Claude Code and Google Antigravity records contain **3,821,608,938 tokens for research and calculation checks**. Including the separately commissioned drafts and their review brings the recorded total to **3,919,757,487**. Cache reads account for **92.6%** of this sum. A cached passage counts each time a model reads it. The output column gives the generated tokens.
+
+| Work | Application | Metered records | Input¹ | Cache writes¹ | Cache reads | Output | Recorded total |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Research and checks | Claude Code | 12,028 | 24,644 | 220,082,185 | 3,184,574,683 | 33,561,408 | **3,438,242,920** |
+| Research and checks | Antigravity | 1,728 | 28,681,453 | — | 352,106,264 | 2,578,301 | **383,366,018** |
+| Drafting and review | Claude Code | 351 | 726 | 2,073,225 | 83,563,594 | 594,628 | **86,232,173** |
+| Drafting and review | Antigravity | 40 | 684,512 | — | 11,047,059 | 184,805 | **11,916,376** |
+| **All selected work** | **Both applications** | 14,147 | 29,391,335 | 222,155,410 | 3,631,291,600 | 36,919,142 | **3,919,757,487** |
+
+¹ Input is the application's reported input field. Claude Code reports cache creation separately. Antigravity transcripts expose input, cache reads and output, with no separate cache-write counter. The total sums exposed fields; tokenizers and billing conventions vary by model.
+
+**Scope and counting.** The snapshot ends at 15:40 UTC on 25 November 2026. For Claude Code, we identified two research sessions and one drafting/review session, with their linked workers. Counting begins at each project prompt and includes records in the research tree, the common working directory used by these sessions, and the designated draft folder for editorial work. Messages logged in unrelated directories and synthetic messages were excluded. Repeated output blocks with the same model message ID count once. For Antigravity we used four research conversations, their recorded worker conversations, and one independent draft conversation (34 metered streams altogether). Each metered planner or checkpoint step counts once in its native full transcript. We excluded shorter or chunked copies of the same transcript. We group by application because Antigravity ran both Gemini and Claude. These figures cover the identified local sessions. Codex usage and calls without retained usage fields are outside the count.
+
+**Time.** The first and last metered records span **728.5 calendar hours** (26 October to 25 November). As a separate measure of logged activity, we retained all distinct timestamps of metered blocks in each stream (including blocks of the same Claude response), joined consecutive timestamps when they were at most five minutes apart, then took the union across parallel workers and applications. This gives **57.3 hours** for research and checks, **1.7 hours** for drafting and review, and **59.0 hours** across both. With two- and fifteen-minute gap thresholds the combined figure is **47.0** and **88.1 hours**, respectively. Long computations without model events can fall outside these intervals, while short waits are included. Human supervision, processor time, and total model inference time were not independently metered.
+
 ## Build the PDF
 
 Run `tectonic -X compile manuscript.tex` in this directory with a Tectonic bundle containing REVTeX 4.2, PGF/TikZ and the APS BibTeX style. Alternatively use `latexmk -xelatex manuscript.tex` with a full TeX Live installation. Both commands build `manuscript.pdf`. The graphs are drawn from the editable TikZ source. To keep auxiliary files outside the checkout, pass an existing directory to Tectonic’s `--outdir` option.
