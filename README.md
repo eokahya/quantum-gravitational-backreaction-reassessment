@@ -6,28 +6,28 @@ This private pre-submission draft reassesses the leading two-loop logarithm in T
 
 ## What changes in the two-loop calculation
 
-The pair in each diagram column gives the flat-trace and time-time projections $(\alpha,\gamma)$ of $u^{-4}\ln^2(Hu)$, in units of $\kappa^4H^2/(2^7\pi^4)$. After retarded propagation the fractional decrease in $H_{\rm eff}$ has leading term $[(\kappa H)/(4\pi)]^4 h(Ht)^2$, with $h_i=(\alpha_i+10\gamma_i)/18$ in the specified gauge and comoving-cutoff convention.
+The pair in each diagram column gives the flat-trace and time-time projections (α, γ) of u⁻⁴ ln²(Hu), in units of κ⁴H²/(2⁷π⁴). After retarded propagation the fractional decrease in H<sub>eff</sub> has leading term [(κH)/(4π)]⁴ h(Ht)², with hᵢ = (αᵢ + 10γᵢ)/18 in the specified gauge and comoving-cutoff convention.
 
-| Calculation | (2a), graviton pair | (2b), ghost pair | $h_{2a}$ | $h$, all graphs |
+| Calculation | (2a), graviton pair | (2b), ghost pair | h (2a) | Total h |
 |---|---:|---:|---:|---:|
-| TW Eqs. (3.50), (5.3) | $(−492,1157/6)$ | $(234,−400/3)$ | $4309/54$ | $1/6$ |
-| Direct four-dimensional rederivation | **$(−576,673/3)$** | $(234,−400/3)$ | $2501/27$ | **$13$** |
-| Printed YTW v1 coefficients inserted into the outer integral | $(−785/3,5623/48)$ | $(103,−551/6)$ | $21835/432$ | Unassigned |
-| Corrected candidate, Antigravity and Claude | **$(−576,673/3)$** | $(234,−400/3)$ | $2501/27$ | **$13$** |
+| TW Eqs. (3.50), (5.3) | (−492, 1157/6) | (234, −400/3) | 4309/54 | 1/6 |
+| Direct 4D rederivation | **(−576, 673/3)** | (234, −400/3) | 2501/27 | **13** |
+| Printed YTW v1 insertion | (−785/3, 5623/48) | (103, −551/6) | 21835/432 | Unassigned |
+| Corrected insertion (Antigravity and Claude) | **(−576, 673/3)** | (234, −400/3) | 2501/27 | **13** |
 
 The YTW paper calculates a **one-loop** kernel. The third row is this project’s insertion of its printed tables. Antigravity evaluated (2a) for the reading in which the factor 16 multiplies only the first term of Table 7 row 18. The printed ghost projections fail a common normalization check, so the row has no assigned total. The candidate total includes the direct results for (2c–f). The two implementations use different differential expressions for the candidate and coincide on all 21 smooth tensor structures for both ghost and total.
 
-The other direct diagrams contribute $(216,−56)$ for (2c), $(−30,4)$ for (2d), and zero pure squared logarithm for (2e,f). With the ghost diagram they give $−2150/27$ to $h$. The change in (2a) accounts for the full difference, $\Delta h=77/6$. A separate check starts with TW’s own amputated source. Retarded propagation gives $C_2=57$ and their reported $h=1/6$ in Eq. (5.3). The four coefficients printed in Eq. (5.2b) are each smaller by a factor of two and sum to $57/2$. [Direct calculation and diagram outputs](direct/README.md)
+The other direct diagrams contribute (216, −56) for (2c), (−30, 4) for (2d), and zero pure squared logarithm for (2e,f). With the ghost diagram they give −2150/27 to h. The change in (2a) accounts for the full difference, Δh = 77/6. A separate check starts with TW’s own amputated source. Retarded propagation gives C₂ = 57 and their reported h = 1/6 in Eq. (5.3). The four coefficients printed in Eq. (5.2b) are each smaller by a factor of two and sum to 57/2. [Direct calculation and diagram outputs](direct/README.md)
 
 ## Exact Ward counterexample
 
-We applied both legs of YTW Eq. (86) to the renormalized **in-out total** from Tables 6–7. Those tables already include the ghost loop. At $H=1$, $x=(-1/2,1,0,0)$ and $x'=(-1,0,0,0)$, the interval is $\Delta x^2=3/4$. With $\ell=\ln(3/16)$, define $\mathcal R^{00}$ by removing the common $\kappa^2/\pi^4$ from the contracted kernel.
+We applied both legs of YTW Eq. (86) to the renormalized **in-out total** from Tables 6–7. Those tables already include the ghost loop. At H = 1, x = (−1/2, 1, 0, 0) and x′ = (−1, 0, 0, 0), the interval is Δx² = 3/4. With ℓ = ln(3/16), define R⁰⁰ by removing the common κ²/π⁴ from the contracted kernel.
 
-| Input to Eq. (86) | Exact $\mathcal R^{00}$ | Approximate |
+| Input to Eq. (86) | Exact R⁰⁰ | Approximate |
 |---|---:|---:|
-| Printed Table 7 row 18, factor 16 on the first term | $10965700/2187-(310672/729)\ell$ | $+5727.422414$ |
-| Printed Table 7 row 18, factor 16 on both terms | $-9401300/2187-(310672/729)\ell$ | $-3585.334788$ |
-| Corrected candidate | $0$ | $0$ |
+| Printed Table 7 row 18, factor 16 on the first term | 10965700/2187 − (310672/729)ℓ | +5727.422414 |
+| Printed Table 7 row 18, factor 16 on both terms | −9401300/2187 − (310672/729)ℓ | −3585.334788 |
+| Corrected candidate | 0 | 0 |
 
 Contact terms and their derivatives have support at coincidence and cannot change these residuals. The causal in-in combination in YTW Sec. 5.1 vanishes at this spacelike pair. One nonzero component refutes the printed identity. A zero for the candidate supplies a necessary test that leaves its uniqueness and its extension to coincidence open. [Standalone verifier](antigravity/ward/verify_ward_ytw26_v1.py) · [Row-by-row output](antigravity/ward/verified-output.txt) · [Calculation report](antigravity/ward/WARD_EQ86_REPORT.md)
 
@@ -52,9 +52,9 @@ python3 -B checks/coverage_strict.py
 
 ## Limits of the evidence
 
-The two implementations both match the older four-dimensional total and a directly evaluated ghost loop. The principal independent work lies in their outer contractions and integration checks. They share physical inputs and some master-integral software. The B addendum’s numerical checks cover at most 55.8% of the absolute single-log $\alpha$ weight and 50.5% for $\gamma$ under its implemented selection rule. Applying its documented two-fit-basis requirement reduces $\alpha$ to **41.0%** and leaves $\gamma$ at **50.5%**. The denominators are lower bounds on total absolute weight. Untested contributions have no numerical error bound. The analytic coefficients are unchanged. [B addendum](claude/ADDENDUM.md) · [Strict check](checks/coverage-strict-output.txt)
+The two implementations both match the older four-dimensional total and a directly evaluated ghost loop. The principal independent work lies in their outer contractions and integration checks. They share physical inputs and some master-integral software. The B addendum’s numerical checks cover at most 55.8% of the absolute single-log α weight and 50.5% for γ under its implemented selection rule. Applying its documented two-fit-basis requirement reduces α to **41.0%** and leaves γ at **50.5%**. The denominators are lower bounds on total absolute weight. Untested contributions have no numerical error bound. The analytic coefficients are unchanged. [B addendum](claude/ADDENDUM.md) · [Strict check](checks/coverage-strict-output.txt)
 
-The agreement between the direct and insertion calculations concerns the pure secular squared logarithm. Mixed and pure cutoff-log slots differ. The infrared completion of the torus mode sum, finite-regulator triple coincidence, local and initial-surface terms, and the dimensionally regulated outer loop require further work. In particular, $O(D-4)$ terms of the inner loop can multiply outer ultraviolet poles. A gauge-independent expansion observable requires its own calculation. The Ward finding concerns the equations and tables of the published v1 preprint.
+The agreement between the direct and insertion calculations concerns the pure secular squared logarithm. Mixed and pure cutoff-log slots differ. The infrared completion of the torus mode sum, finite-regulator triple coincidence, local and initial-surface terms, and the dimensionally regulated outer loop require further work. In particular, O(D − 4) terms of the inner loop can multiply outer ultraviolet poles. A gauge-independent expansion observable requires its own calculation. The Ward finding concerns the equations and tables of the published v1 preprint.
 
 ## Build the PDF
 

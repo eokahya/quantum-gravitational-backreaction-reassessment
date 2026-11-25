@@ -4,15 +4,15 @@ This directory preserves the four-dimensional corrected-kernel calculation label
 
 ## Outputs and interpretation
 
-For each diagram the two numbers below are the coefficients of $u^{-4}\ln^2(Hu)$ in the $\alpha$ and $\gamma$ projections, in the units of Tsamis and Woodard (TW) Eq. (3.50). The diagram calculation forms the Schwinger–Keldysh combination $-4\,\mathrm{Re}(T_{++}-T_{+-})/\pi^4$ after factoring out $\kappa^4H^2/(2^7\pi^4)$. The ghost loop uses YTW Table 5. Subtracting Table 5 from the total in Tables 6 and 7 isolates the graviton loop.
+For each diagram the two numbers below are the coefficients of u⁻⁴ ln²(Hu) in the α and γ projections, in the units of Tsamis and Woodard (TW) Eq. (3.50). The diagram calculation forms the Schwinger–Keldysh combination −4 Re(T<sub>++</sub> − T<sub>+−</sub>)/π⁴ after factoring out κ⁴H²/(2⁷π⁴). The ghost loop uses YTW Table 5. Subtracting Table 5 from the total in Tables 6 and 7 isolates the graviton loop.
 
 | Inputs used in route A | Diagram (2b), ghost | Diagram (2a), graviton |
 |---|---:|---:|
-| YTW v1 as transcribed, Table 7 row 18 reading A | $(103,-551/6)$ | $(-785/3,5623/48)$ |
-| Proposed corrected kernel | $(234,-400/3)$ | $(-576,673/3)$ |
-| TW reported coefficients in matched conventions | $(234,-400/3)$ | $(-492,1157/6)$ |
+| YTW v1 as transcribed, Table 7 row 18 reading A | (103, −551/6) | (−785/3, 5623/48) |
+| Proposed corrected kernel | (234, −400/3) | (−576, 673/3) |
+| TW reported coefficients in matched conventions | (234, −400/3) | (−492, 1157/6) |
 
-Both ghost projections give a calibration ratio of one with the corrected kernel. For corrected (2a), the no/single-log master sector gives $(-1144/3,845/3)$ and the double-log sector gives $(-584/3,-172/3)$. The change from corrected to printed reading A is $(943/3,-1715/16)$. It has only no/single-log masters. Reading B has a separate Ward test below. Its integrated two-loop coefficients have not been calculated here. Mixed regulator-log and pure regulator-log coefficients for (2a) in the archived double-log sector include high-precision numerical basis integrals. The leading $\ln^2(Hu)$ numbers shown here are exact. [Saved Wolfram results](calculation/work/final_summary_all.wl)
+Both ghost projections give a calibration ratio of one with the corrected kernel. For corrected (2a), the no/single-log master sector gives (−1144/3, 845/3) and the double-log sector gives (−584/3, −172/3). The change from corrected to printed reading A is (943/3, −1715/16). It has only no/single-log masters. Reading B has a separate Ward test below. Its integrated two-loop coefficients have not been calculated here. Mixed regulator-log and pure regulator-log coefficients for (2a) in the archived double-log sector include high-precision numerical basis integrals. The leading ln²(Hu) numbers shown here are exact. [Saved Wolfram results](calculation/work/final_summary_all.wl)
 
 ## Exact Ward counterexample
 
@@ -23,13 +23,13 @@ python3 -B antigravity/ward/verify_ward_ytw26_v1.py
 python3 -B antigravity/calculation/step1_final_verify.py
 ```
 
-The first command applies both Ward operators to the full **in-out** total from YTW Tables 6–7. It includes the ghosts already present in those tables. At $H=1$, $x=(-1/2,1,0,0)$ and $x'=(-1,0,0,0)$, one has $\Delta x^2=3/4$ and $\ell=\ln(3/16)$. In units of $\kappa^2/\pi^4$ the $00$ residual is
+The first command applies both Ward operators to the full **in-out** total from YTW Tables 6–7. It includes the ghosts already present in those tables. At H = 1, x = (−1/2, 1, 0, 0) and x′ = (−1, 0, 0, 0), one has Δx² = 3/4 and ℓ = ln(3/16). In units of κ²/π⁴ the 00 residual is
 
-| Table 7 row 18 | Coefficient of 1 | Coefficient of $\ell$ |
+| Table 7 row 18 | Coefficient of 1 | Coefficient of ℓ |
 |---|---:|---:|
-| Printed A, factor 16 acting on the first term | $10965700/2187$ | $-310672/729$ |
-| Printed B, factor 16 acting on both bracketed terms | $-9401300/2187$ | $-310672/729$ |
-| Candidate correction | $0$ | $0$ |
+| Printed A, factor 16 acting on the first term | 10965700/2187 | −310672/729 |
+| Printed B, factor 16 acting on both bracketed terms | −9401300/2187 | −310672/729 |
+| Candidate correction | 0 | 0 |
 
 The spacelike separation puts the test point outside the support of coincidence-local terms and their derivatives. The witness establishes a failure of the two transcriptions of the printed identity at this pair. A zero for the candidate tests a necessary condition and leaves multiple possible representatives. Its distributional extension and initial-surface terms require additional information. [Exact row-by-row output](ward/verified-output.txt)
 
@@ -54,7 +54,7 @@ Use an active local Wolfram installation. On the preparation Mac its launcher wa
 "$WOLFRAM" -file step4_assemble_all.wl
 ```
 
-These commands read the archived channel results, assemble the two ghost summaries, and apply $I_0+\partial_u I_1$ to the graviton channels. The final summary is `work/final_summary_all.wl`. [Preparation run](../checks/antigravity-assembly-output.txt)
+These commands read the archived channel results, assemble the two ghost summaries, and apply I₀ + ∂<sub>u</sub> I₁ to the graviton channels. The final summary is `work/final_summary_all.wl`. [Preparation run](../checks/antigravity-assembly-output.txt)
 
 ## Recompute the integrals from the tables
 
@@ -77,7 +77,7 @@ python3 -B step4_build_delta_2a.py
 "$WOLFRAM" -file step4_assemble_all.wl
 ```
 
-Step 2 checks the $D=4$ propagator tensors and reconstructs a projected outer vertex from TW Eq. (2.4). Its check against Eq. (3.6) uses five seeded integer tensor samples. The resulting four projected channels contain 78, 23, 78 and 21 outer blocks for $\alpha_0,\alpha_1,\gamma_0,\gamma_1$, respectively. The preparation audit regenerated those blocks and all five regulated integrand files. Each new integrand matched the archived file byte for byte. An independent symbolic check also verified the printed-minus-candidate identity across all 1,136 graviton branch, projection and master combinations. Step 3 combines them with the 21 separated self-energy structures and tests the ghost calibration. Step 4 uses the same outer vertex and normalization for the graviton graph. Its candidate integrands have 192 distinct master labels, including 28 double-log labels related by leg exchange to 14 spatial masters. Integration is over the regulated time-ordering triangle $u\leq u'\leq u''\leq\Lambda$, with $H\Lambda=1$. The common spatial integration analytically continues the small-momentum behavior of individual branches. The derivation addresses the nonlocal contribution with the regulator, boundary prescription and gauge specified in the manuscript.
+Step 2 checks the D = 4 propagator tensors and reconstructs a projected outer vertex from TW Eq. (2.4). Its check against Eq. (3.6) uses five seeded integer tensor samples. The resulting four projected channels contain 78, 23, 78 and 21 outer blocks for α₀, α₁, γ₀, γ₁, respectively. The preparation audit regenerated those blocks and all five regulated integrand files. Each new integrand matched the archived file byte for byte. An independent symbolic check also verified the printed-minus-candidate identity across all 1,136 graviton branch, projection and master combinations. Step 3 combines them with the 21 separated self-energy structures and tests the ghost calibration. Step 4 uses the same outer vertex and normalization for the graviton graph. Its candidate integrands have 192 distinct master labels, including 28 double-log labels related by leg exchange to 14 spatial masters. Integration is over the regulated time-ordering triangle u ≤ u′ ≤ u″ ≤ Λ, with HΛ = 1. The common spatial integration analytically continues the small-momentum behavior of individual branches. The derivation addresses the nonlocal contribution with the regulator, boundary prescription and gauge specified in the manuscript.
 
 ## Numerical coverage
 
@@ -90,9 +90,9 @@ Run the following from the disposable calculation directory after the cold calcu
 "$WOLFRAM" -file check_lnH2_sum.wl
 ```
 
-- The master test differentiates each of 14 double-log spatial expressions at a real and two complex mass points. It compares their finite differences across a real interval with one-dimensional quadrature. It also checks five convergent no-log Fourier–Bessel integrals and one single-log integral at a fixed mass triple. Its time test samples the $\{1,4,1,y\}$ master for both branches at $u=10^{-3}$, $\epsilon=10^{-7}$ and $\Lambda=1$.
-- The direct two-dimensional quadrature uses $\{1,5,1,y\}$ with $(u,\epsilon)=(10^{-2},10^{-5})$ and $(10^{-3},10^{-7})$. It also uses the unstripped $\{0,2,2,wy\}$ master at $u=10^{-2},10^{-3},10^{-4}$ with $\epsilon=10^{-8}$. These are representative weighted integrals. The remaining masters enter through the analytic assembly.
-- The polylogarithm driver isolates the $++$ branch's dilogarithm weight in each of four projected channels, expands the inner integral, and samples its weighted two-dimensional integral at three times. The last driver checks the coefficient of $\ln^2 H$ via log-free masters. The archived report gives $-544$ and $+16$ for the two projected sum rules.
+- The master test differentiates each of 14 double-log spatial expressions at a real and two complex mass points. It compares their finite differences across a real interval with one-dimensional quadrature. It also checks five convergent no-log Fourier–Bessel integrals and one single-log integral at a fixed mass triple. Its time test samples the {1, 4, 1, y} master for both branches at u = 10⁻³, ε = 10⁻⁷ and Λ = 1.
+- The direct two-dimensional quadrature uses {1, 5, 1, y} with (u, ε) = (10⁻², 10⁻⁵) and (10⁻³, 10⁻⁷). It also uses the unstripped {0, 2, 2, wy} master at u = 10⁻², 10⁻³, 10⁻⁴ with ε = 10⁻⁸. These are representative weighted integrals. The remaining masters enter through the analytic assembly.
+- The polylogarithm driver isolates the ++ branch's dilogarithm weight in each of four projected channels, expands the inner integral, and samples its weighted two-dimensional integral at three times. The last driver checks the coefficient of ln² H via log-free masters. The archived report gives −544 and +16 for the two projected sum rules.
 - A separate legacy helper named `step5_check5c_timenum.wl` uses a four-argument `timeNumeric` call. The shared library accepts an expression and a rule list. The compatible drivers above supply the documented numerical checks.
 
 The package retains the command inputs and the original report for these numerical tests. The fresh checks during manuscript preparation included the exact Ward and component tests and reassembly from saved projection channels. The full cold Wolfram integration and numerical diagnostic suite are optional reproduction runs. The related outer-integral calculation in the [Claude directory](../claude/) shares physical inputs and integral machinery.
