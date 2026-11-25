@@ -2,9 +2,44 @@
 
 \subsection{Two entries of Table 7}
 
-Table~\ref{tab:printrows} reproduces the two entries whose delimiters require interpretation. The powers $\partial^4$ and $\partial^6$ in YTW denote $\Box^2$ and $\Box^3$. In row~18 the first fraction ends with a square bracket. In Table~6 the analogous \emph{entire} first numerator of row~18 is in square brackets. Adding an opening bracket before 16 in Table~7 respects that parallel and gives the 16-first reading. Placing it immediately after 16 gives the 16-both reading. The parallel favors the former interpretation, but neither satisfies the test of Sec.~\ref{sec:ward}. In row~19 the bracket after the last term closes the numerator, while the parenthesis after $6a'$ lacks its mate. Both evaluations group $(19a+6a')H\partial^4$, as required for equal mass dimension within the sum. This delimiter repair is distinct from changing the numerical coefficients of the row.
+Table~\ref{tab:printrows} reproduces the two entries whose delimiters require interpretation. The powers $\partial^4$ and $\partial^6$ in YTW denote $\Box^2$ and $\Box^3$. In row~18 the first fraction ends with a square bracket. In Table~6 the analogous \emph{entire} first numerator of row~18 is in square brackets. Adding an opening bracket before 16 in Table~7 respects that parallel and gives the 16-first reading. Placing it immediately after 16 gives the 16-both reading. The parallel favors the former interpretation, but neither satisfies the test of Sec.~\ref{sec:ward}. In row~19 the bracket after the last term closes the numerator, while the parenthesis after $6a'$ lacks its mate. Both evaluations group $(19a+6a')H\partial^4$, as required for equal mass dimension within the sum. This delimiter repair is distinct from changing the numerical coefficients of the row. Table~\ref{tab:printissues} lists the other printed expressions that enter the comparison.
 
 
+
+\onecolumngrid
+\noindent\begin{minipage}{\textwidth}\makeatletter\def\@captype{table}\makeatother
+
+\caption{\label{tab:printrows}The single-log coefficients of YTW Table~7, rows~18 and 19, retypeset from Ref.~\cite{YTW} (CC BY 4.0). The delimiters, signs and powers of $H$ are retained as printed. The two lines for row~18 are added.}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.08\textwidth}>{\raggedright\arraybackslash}p{.84\textwidth}}
+Row & Coefficient of $\kappa^2[{}^{\mu\nu}D_i^{\rho\sigma}]\ln(\tfrac14 H^2\Delta x^2)$\\
+\hline
+18 & $\displaystyle\frac{16(2a^2-aa'+2{a'}^2)H^2\partial^4+31aa'(a-a')H^3\partial_0\partial^2]}{2^8\cdot3\cdot\pi^4}$\\[1.0ex]
+ & $\displaystyle\frac{-aa'H^4[(42a^2-73aa'+42{a'}^2)\partial^2+52aa'\partial_0^2-48aa'(a-a')H\partial_0]}{2^8\cdot3\cdot\pi^4}$\\[1.0ex]
+19 & $\displaystyle-\frac{[19a+6a')H\partial^4+6aa'H^2(\partial_0+aH)\partial^2+24(aa')^2H^4\partial_0]}{2^9\cdot3\cdot\pi^4}$\\
+\end{tabular}
+\end{ruledtabular}
+\end{minipage}\par\medskip
+\noindent\begin{minipage}{\textwidth}\makeatletter\def\@captype{table}\makeatother
+
+\caption{\label{tab:printissues}Printed expressions in YTW v1~\cite{YTW} that require care. The final column gives their role in the separated-point comparison with Eq.~(86).}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.45\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}}
+Location & Observation & Role in the Ward test\\
+\hline
+Eq.~(35), second relation & The printed coefficient of $\partial_0\Box f_3$ is $-2$. Direct differentiation of Eq.~(34) gives $-4$ away from coincidence. & The verifier differentiates $f_2,f_3$ directly.\\
+Eqs.~(38),(39) & The rule gives row $i+1$ from $i$. The tables supply 11 and omit 10. & Invert the rule with $s_{10}=-1$.\\
+Table~5, rows 1 and 9 & The row-1 single-log term proportional to $a{a'}^2\partial^4\partial_0$ carries $H^3$ twice. Row~9 lacks a closing bracket in the double-log column and a sign between the $\partial^4$ and $\partial^6$ groups in the single-log column. & Table~5 enters the ghost separation only. Both adjoining single-log groups in row~9 vanish at separated points.\\
+Eq.~(66) & The ghost variation contains $-i/2$ inside an overall $i\kappa\eta^{\mu\nu}$ term. Varying the real ghost action in Eq.~(11) gives $-1/2$ inside the braces. & The test uses the total tables directly.\\
+Eq.~(77) & The $D_{13}\ell$ term is printed with $a{a'}^3 H^3\partial^2$, of mass dimension five. The neighboring $D_{13}\ell^2$ term has dimension eight. & Intermediate ghost expression only.\\
+Eq.~(79), fourth term & The index contraction in this displayed cubic variation differs from the one obtained by varying the action, as discussed in the outer-vertex calculation. & Only the outer insertion uses that vertex.\\
+Eq.~(84) & The trace is printed as $\eta_{\mu\nu}$ although the contracted indices are $\alpha,\beta$ in Eq.~(86). & Use Eq.~\eqref{eq:W} with the printed plus sign.\\
+Table~7, rows 18 and 19 & The unmatched delimiters are displayed in Table~\ref{tab:printrows}. & Both scopes of 16 in row~18 are tested. Row~19 uses the mass-dimension grouping above.\\
+Tables~6,7, row 21 & With the other flat coefficients fixed, Eq.~\eqref{eq:flatWW} requires $1/5$ of the Table~6 coefficient. & Table~6 contributes at separation. The Table~7 term is local by YTW Eq.~(36).\\
+\end{tabular}
+\end{ruledtabular}
+\end{minipage}\par\medskip
+\twocolumngrid
 
 \subsection{Flat-space normalization and the Ward constraint}\label{app:flatward}
 
@@ -22,39 +57,3 @@ The second test uses only the flat two-leg divergence. With the four printed coe
  \label{eq:flatWW}
 \end{align}
 They multiply $\eta^{\mu\rho}\Box^5$ and $\partial^\mu\partial^\rho\Box^4$, respectively, acting on $\ell^2$. Thus the Ward identity itself requires the same factor-of-five change in the double-log entry, without importing any TW coefficient. This is the row for which a definite numerical print discrepancy can be isolated with the other flat-space rows fixed. The single-log row~21 instead multiplies $\Box^2\ell$, which is supported at coincidence. Its proposed rescaling cannot be tested by this argument.
-
-
-\onecolumngrid
-\noindent\begin{minipage}{\textwidth}\makeatletter\def\@captype{table}\makeatother
-
-\caption{\label{tab:printrows}The single-log coefficients of YTW Table~7, rows~18 and 19, retypeset from Ref.~\cite{YTW} (CC BY 4.0). The delimiters, signs and powers of $H$ are retained as printed. The two lines for row~18 are added.}
-\begin{ruledtabular}
-\begin{tabular}{cl}
-Row & Coefficient of $\kappa^2[{}^{\mu\nu}D_i^{\rho\sigma}]\ln(\tfrac14 H^2\Delta x^2)$\\
-\hline
-18 & $\displaystyle\frac{16(2a^2-aa'+2{a'}^2)H^2\partial^4+31aa'(a-a')H^3\partial_0\partial^2]}{2^8\cdot3\cdot\pi^4}$\\[1.0ex]
- & $\displaystyle\frac{-aa'H^4[(42a^2-73aa'+42{a'}^2)\partial^2+52aa'\partial_0^2-48aa'(a-a')H\partial_0]}{2^8\cdot3\cdot\pi^4}$\\[1.0ex]
-19 & $\displaystyle-\frac{[19a+6a')H\partial^4+6aa'H^2(\partial_0+aH)\partial^2+24(aa')^2H^4\partial_0]}{2^9\cdot3\cdot\pi^4}$\\
-\end{tabular}
-\end{ruledtabular}
-\end{minipage}\par\medskip
-\noindent\begin{minipage}{\textwidth}\makeatletter\def\@captype{table}\makeatother
-
-\caption{\label{tab:printissues}Printed expressions in YTW v1~\cite{YTW} that require care. The final column gives their role in the separated-point comparison with Eq.~(86).}
-\begin{ruledtabular}
-\begin{tabular}{p{.15\textwidth}p{.45\textwidth}p{.30\textwidth}}
-Location & Observation & Role in the Ward test\\
-\hline
-Eq.~(35), second relation & The printed coefficient of $\partial_0\Box f_3$ is $-2$. Direct differentiation of Eq.~(34) gives $-4$ away from coincidence. & The verifier differentiates $f_2,f_3$ directly.\\
-Eqs.~(38),(39) & The rule gives row $i+1$ from $i$. The tables supply 11 and omit 10. & Invert the rule with $s_{10}=-1$.\\
-Table~5, rows 1 and 9 & The row-1 single-log term proportional to $a{a'}^2\partial^4\partial_0$ carries $H^3$ twice. Row~9 lacks a closing bracket in the double-log column and a sign between the $\partial^4$ and $\partial^6$ groups in the single-log column. & Table~5 enters the ghost separation only. Both adjoining single-log groups in row~9 vanish at separated points.\\
-Eq.~(66) & The ghost variation contains $-i/2$ inside an overall $i\kappa\eta^{\mu\nu}$ term. Varying the real ghost action in Eq.~(11) gives $-1/2$ inside the braces. & The test uses the total tables directly.\\
-Eq.~(77) & The $D_{13}\ell$ term is printed with $a{a'}^3 H^3\partial^2$, of mass dimension five. The neighboring $D_{13}\ell^2$ term has dimension eight. & Intermediate ghost expression only.\\
-Eq.~(79), fourth term & The index contraction in this displayed cubic variation differs from the one obtained by varying the action, as discussed in the outer-vertex calculation. & Only the outer insertion uses that vertex.\\
-Eq.~(84) & The trace is printed as $\eta_{\mu\nu}$ although the contracted indices are $\alpha,\beta$ in Eq.~(86). & Use Eq.~\eqref{eq:W} with the printed plus sign.\\
-Table~7, rows 18 and 19 & The unmatched delimiters are displayed in Table~\ref{tab:printrows}. & Both scopes of 16 in row~18 are tested. Row~19 uses the mass-dimension grouping above.\\
-Tables~6,7, row 21 & With the other flat coefficients fixed, Eq.~\eqref{eq:flatWW} requires $1/5$ of the Table~6 coefficient. & Table~6 contributes at separation. The Table~7 term is local by YTW Eq.~(36).\\
-\end{tabular}
-\end{ruledtabular}
-\end{minipage}\par\medskip
-\twocolumngrid

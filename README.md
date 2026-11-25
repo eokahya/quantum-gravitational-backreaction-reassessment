@@ -2,7 +2,13 @@
 
 [Read the manuscript (PDF)](manuscript.pdf) · [Editable REVTeX source](manuscript.tex) · [Ward calculation section](ward.tex) · [Bibliography](references.bib) · [Feynman diagrams](figures/topologies.tex)
 
-This private pre-submission draft reassesses the leading two-loop logarithm in Tsamis and Woodard’s metric one-point function and tests the one-loop graviton self-energy printed in Yeşilyurt, Tsamis and Woodard, arXiv:2611.02120v1. Author information awaits confirmation. The archive includes the direct four-dimensional calculation records and the separate [Claude](claude/) and [Antigravity](antigravity/) implementations of the self-energy insertion.
+**Emre O. Kahya** · Department of Physics, Istanbul Technical University, Maslak 34469 Istanbul, Türkiye · eokahya@itu.edu.tr · [ORCID](https://orcid.org/0000-0003-2760-7091)
+
+**Does backreaction still slow inflation?** Yes, for the expansion rate inferred from the mean metric in the matched calculation. The leading two-loop correction to H<sub>eff</sub>/H changes from −K(Ht)²/6 to −13K(Ht)², where K = (κH/4π)⁴. Both signs indicate slowing. At equal coupling and elapsed time, the decrease is **78 times larger** in the exact-derivative calculation. This comparison requires a fixed comoving cutoff and 13K(Ht)² ≪ 1. The behavior of a gauge-independent expansion observable and the fate of inflation at late times remain open.
+
+**What changed?** The new two-loop coefficient comes entirely from the cubic graviton diagram (2a). The other leading-log contributions reproduce TW. At one loop the 1996 self-energy (Tables 4a,b) passes the Ward test. The 2026 v1 nonlocal total (Tables 6–7) fails it at separated points under either reading of Table 7 row 18. The manuscript’s opening comparison table gives the published quantities, the results here and their equation or table locations.
+
+This private pre-submission repository contains the direct four-dimensional calculation records and the separate [Claude](claude/) and [Antigravity](antigravity/) implementations of the self-energy insertion.
 
 ## What changes in the two-loop calculation
 
@@ -71,7 +77,7 @@ Run `tectonic -X compile manuscript.tex` in this directory with a Tectonic bundl
 
 ## Papers and source attribution
 
-Antigravity and Claude are AI coding tools used to produce the insertion calculations under human direction. AI coding tools also assisted the direct calculation. OpenAI Codex prepared this draft and archive. Authorship, the human author’s personal checks and approval for submission remain to be confirmed. The papers supply the conventions, numbered equations and comparison targets. The graphics here are new drawings of the two graph topologies. The research records retain their original terminology; the manuscript and dated addendum specify the checks and numerical coverage used in this release.
+Antigravity and Claude are AI coding tools used to produce the insertion calculations under human direction. AI coding tools also assisted the direct calculation. OpenAI Codex prepared this draft and archive. Emre O. Kahya directed the work and is responsible for its scientific interpretation. The manuscript cites this private GitHub repository and identifies the calculation snapshot as commit `527f5f3`. The papers supply the conventions, numbered equations and comparison targets. The figure redraws the six two-loop one-point topologies in TW Fig. 2. The research records retain their original terminology; the manuscript and dated addendum specify the checks and numerical coverage used in this release.
 
 - N. C. Tsamis and R. P. Woodard, *Quantum Gravity Slows Inflation*. Eqs. (18b,c) and (19b,c) provide a second printed source for the propagated metric and expansion coefficients. [arXiv v3](https://arxiv.org/abs/hep-ph/9602315v3)
 - N. C. Tsamis and R. P. Woodard, *The Quantum Gravitational Back-Reaction on Inflation*. See Eqs. (2.19)–(2.24), (3.50), (4.22), (5.1)–(5.3) and Figs. 2 and 4. [arXiv v3](https://arxiv.org/abs/hep-ph/9602316v3)
