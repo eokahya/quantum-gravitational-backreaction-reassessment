@@ -1,5 +1,5 @@
 {
- "description": "KOD = B, task twolog_num: independent numerical route for the TWO-LOG monomials only (Log[H^2 W2] Log[H^2 Y2] and Log[H^2 Y2] Log[H^2 Z2]) of the (2a) ordered integrand, kernel Kgrav_corrected (decisive/B/diag2b/cache/integrand_Kgrav_corrected_*.mx). No analytic two-log master (teammate) is used.",
+ "description": "Route B, task twolog_num: independent numerical route for the TWO-LOG monomials only (Log[H^2 W2] Log[H^2 Y2] and Log[H^2 Y2] Log[H^2 Z2]) of the (2a) ordered integrand, kernel Kgrav_corrected (decisive/B/diag2b/cache/integrand_Kgrav_corrected_*.mx). No analytic two-log master (teammate) is used.",
  "method": {
   "spatial": "SK-summed spatial functions Psi(al, be) = Sum s' s'' SP at eps = 0 (psi.py): {w,y} by the w-mass discontinuity (integral of the allowed library master SP[{1,m,n},y] over the mass), {y,z} by a large-Mz representation with the library soft constants; tabulated in rho = be/al (tabulate.py, nGL = 30; small-rho fit nodes re-tabulated with nGL = 54, tabulate_hp.py).",
   "spatial_checks": "checks/analog_check2.py (code check on no-y-log analogs vs library masters, worst 3e-21; analog_ref.wl had an index-sign error for z power -1, corrected in analog_ref2.wl); checks/direct_psi.py: fully independent direct cubature (light-cone localization of the w line, exact angular reduction, complex radial contour, no library master), 9 types x 2 rho incl. w power -1 and z power -1, all LH components: worst relative deviation 6e-15 (checks/direct_psi_n20.log).",
@@ -14,7 +14,7 @@
   "[observed] gamma k0 = -alpha k0 exactly for the two-log monomials (the two-log parts of the two k = 0 integrands are opposite)"
  ],
  "assumptions": [
-  "[assumed] local terms at x' = x'' (scheme differences of the edge finite part) do not change the ln^2(Hu) coefficient (prompt / LEDGER Devam 10); supported by the proxies",
+  "[assumed] local terms at x' = x'' (scheme differences of the edge finite part) do not change the ln^2(Hu) coefficient (calculation ledger, continuation 10); supported by the proxies",
   "[assumed] the al >= 1/2 region feeds only subleading powers of u (dimension count; checked implicitly by the u fits)",
   "[assumed] inner T* contact terms dropped (task text)"
  ],

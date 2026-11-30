@@ -1,4 +1,4 @@
-"""final3.py -- KOD = B, task twolog_num.  Final assembly of the two-log contribution of the (2a) ordered integrand
+"""final3.py -- Route B, task twolog_num.  Final assembly of the two-log contribution of the (2a) ordered integrand
 (kernel Kgrav_corrected) to alpha and gamma ([BR] (3.50) units kappa^4 H^2/(2^7 pi^4), coefficient of u^-4 ln^n(Hu)).
 Supersedes final2.py (whose model spread included inadequate fit models and which predates the high-precision
 small-rho tables).
@@ -128,7 +128,7 @@ def proxy_rel():
 def main():
     outfn = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'numeric_multilog.json')
     rel, pdetail = proxy_rel()
-    out = {'description': 'KOD = B, task twolog_num: independent numerical route for the TWO-LOG monomials only '
+    out = {'description': 'Route B, task twolog_num: independent numerical route for the TWO-LOG monomials only '
                           '(Log[H^2 W2] Log[H^2 Y2] and Log[H^2 Y2] Log[H^2 Z2]) of the (2a) ordered integrand, kernel '
                           'Kgrav_corrected (decisive/B/diag2b/cache/integrand_Kgrav_corrected_*.mx). No analytic two-log '
                           'master (teammate) is used.',
@@ -166,7 +166,7 @@ def main():
                      '[observed] gamma k0 = -alpha k0 exactly for the two-log monomials (the two-log parts of the two k = 0 '
                      'integrands are opposite)'],
            'assumptions': ['[assumed] local terms at x\' = x\'\' (scheme differences of the edge finite part) do not '
-                           'change the ln^2(Hu) coefficient (prompt / LEDGER Devam 10); supported by the proxies',
+                           'change the ln^2(Hu) coefficient (calculation ledger, continuation 10); supported by the proxies',
                            '[assumed] the al >= 1/2 region feeds only subleading powers of u (dimension count; checked '
                            'implicitly by the u fits)',
                            '[assumed] inner T* contact terms dropped (task text)'],

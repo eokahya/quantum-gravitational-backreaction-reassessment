@@ -265,7 +265,7 @@ def main():
             f"|dh| <= {(ba+10*bg)/18:.4f} (worst {(wa+10*wg)/18:.4f}) vs gap +12.833; "
             f"|dlam| <= {(ba+4*bg)/3:.4f} (worst {(wa+4*wg)/3:.4f}) vs gap -14.0"
         )
-        # Adding devam12c (2a)-only bounds (alpha <= 0.04, gamma <= 0.28)
+        # Adding the bounds for types unique to (2a) from ledger continuation 12c (alpha <= 0.04, gamma <= 0.28)
         ba_all, bg_all = ba + 0.04, bg + 0.28
         wa_all, wg_all = wa + 0.04, wg + 0.28
         sum_lines.append(

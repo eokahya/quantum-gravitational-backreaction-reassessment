@@ -1,5 +1,5 @@
 (* ::Package:: *)
-(* TwoLogTime.wl -- KOD = B, task twolog (M2).  Time integrals of the two-log monomials
+(* TwoLogTime.wl -- Route B, task twolog (M2).  Time integrals of the two-log monomials
      c u^a u1^b u2^c TW^i TY^j TZ^k W2^-l Y2^-m Z2^-n Log[H^2 W2] Log[H^2 Y2]   (and the {y,z} reflection)
    with the two-log masters of TwoLogMasters.wl, for one variation v.  Needs Spatial.wl, TwoLogMasters.wl, TimeIntegrals2.wl,
    Assemble333.wl.

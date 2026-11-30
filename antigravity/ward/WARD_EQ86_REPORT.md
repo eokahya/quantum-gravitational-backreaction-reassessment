@@ -1,65 +1,66 @@
-# Yeşilyurt–Tsamis–Woodard (`arXiv:2611.02120v1`) Denklem (86) İki Uçlu Ward Özdeşliğinin Tek Ayrık Nokta ve Tek Bileşen Denetimi
+# Single-component test of the two-leg Ward identity at one separated pair of points in Yeşilyurt–Tsamis–Woodard (`arXiv:2611.02120v1`), Eq. (86)
 
-**Kaynak birincil makale:** B. Yeşilyurt, N. C. Tsamis ve R. P. Woodard, *Dimensionally Regulated Graviton Self-Energy from Gravitons on de Sitter*, `arXiv:2611.02120v1` (`YTW26`, proje içi yerel kopya: [2611.02120v1-2.pdf](https://arxiv.org/pdf/2611.02120v1)).  
-**Bağımsız çalıştırılabilir betik:** [verify_ward_ytw26_v1.py](verify_ward_ytw26_v1.py) (proje dosyalarına sıfır bağımlılık; yalnız Python 3 + SymPy gerektirir).
+**Primary source.** B. Yeşilyurt, N. C. Tsamis and R. P. Woodard, *Dimensionally Regulated Graviton Self-Energy from Gravitons on de Sitter*, `arXiv:2611.02120v1` (abbreviated `YTW26`). The [v1 PDF](https://arxiv.org/pdf/2611.02120v1) is the edition transcribed here.
+
+**Standalone verification script.** [verify_ward_ytw26_v1.py](verify_ward_ytw26_v1.py) requires only Python 3 and SymPy and has no dependencies on other project files.
 
 ---
 
-## 1. Özet Hüküm (Önce Basılı v1, Sonra Düzeltme Karşılaştırması)
+## 1. Summary of results for the printed v1 tables and the proposed corrections
 
-Seçilen düzenli, uzay-benzeri, çakışma ve ışık konisi dışındaki nokta çiftinde ($H = 1$ birimlerinde)
+In units with $H = 1$, the selected pair of points is spacelike and lies away from coincidence and the light cone.
 $$x = \left(-\tfrac{1}{2},\, 1,\, 0,\, 0\right), \qquad x' = (-1,\, 0,\, 0,\, 0) \qquad \Longrightarrow \qquad a = 2,\;\; a' = 1,\;\; \Delta x^2 = \tfrac{3}{4} > 0,$$
-tek serbest indis bileşeni $(\mu, \rho) = (0, 0)$ için iki uçlu Ward özdeşliğinin (Denklem (86)) sol tarafı
+For the single free-index component $(\mu, \rho) = (0, 0)$, the normalized left-hand side of the two-leg Ward identity, Eq. (86), is
 $$\mathcal{R}^{00}(x; x') \;\equiv\; \frac{\pi^4}{\kappa^2}\,\mathcal{W}^0_{\ \alpha\beta}(x)\,\mathcal{W}'^0_{\ \gamma\delta}(x')\,\Big(-i\big[{}^{\alpha\beta}\Sigma^{\gamma\delta}_{\mathrm{grav}}\big](x; x')\Big)$$
-**önce türevler sembolik olarak alınıp sonra nokta yerine konularak** kesin rasyonel aritmetikle hesaplanmıştır. Sonuçlar yan yana şöyledir:
+The calculation uses exact rational arithmetic. **The derivatives are evaluated symbolically before the coordinates are substituted.**
 
-| Sürüm | $\log^0$ katsayısı (kesin) | $\ln\!\big(\tfrac{3}{16}\big)$ katsayısı (kesin) | Sayısal değer (30 basamak) | Denklem (86) ($=0$?) |
+| Version | Coefficient of $\log^0$ (exact) | Coefficient of $\ln\!\big(\tfrac{3}{16}\big)$ (exact) | Numerical value (30 significant digits) | Eq. (86) satisfied ($=0$)? |
 |---|---:|---:|---:|---|
-| **Basılı v1 — Okuma A** (Tablo 7 Satır 18: $16(\dots)\partial^4 + 31\dots$) | $+\dfrac{10965700}{2187}$ | $-\dfrac{310672}{729}$ | $+5727.42241413430956921436358798$ | **HAYIR ($\neq 0$)** |
-| **Basılı v1 — Okuma B** (Tablo 7 Satır 18: $16[(\dots)\partial^4 + 31\dots]$) | $-\dfrac{9401300}{2187}$ | $-\dfrac{310672}{729}$ | $-3585.33478751178096576506028033$ | **HAYIR ($\neq 0$)** |
-| **Önerilen Düzeltilmiş Tablolar** (`decisive/A`, yalnız Satır 18, 19, 21) | **$0$** | **$0$** | **$0$** | **EVET ($= 0$, tam)** |
+| **Printed v1, reading A** (Table 7, row 18, $16(\dots)\partial^4 + 31\dots$) | $+\dfrac{10965700}{2187}$ | $-\dfrac{310672}{729}$ | $+5727.42241413430956921436358798$ | **No ($\neq 0$)** |
+| **Printed v1, reading B** (Table 7, row 18, $16[(\dots)\partial^4 + 31\dots]$) | $-\dfrac{9401300}{2187}$ | $-\dfrac{310672}{729}$ | $-3585.33478751178096576506028033$ | **No ($\neq 0$)** |
+| **Proposed corrected tables** (`decisive/A`, independent rows 18, 19 and 21 only) | **$0$** | **$0$** | **$0$** | **Yes ($= 0$, exactly)** |
 
-Her iki basılı parantez okumasında da hem rasyonel sabit terim hem de $\ln(\tfrac{3}{16})$ katsayısı kesin biçimde sıfırdan farklıdır. Lindemann–Weierstrass teoremi gereği $\ln(\tfrac{3}{16})$ aşkın olduğundan $1$ ve $\ln(\tfrac{3}{16})$ sayıları $\mathbb{Q}$ üzerinde doğrusal bağımsızdır; dolayısıyla basılı v1 toplamı için $\mathcal{R}^{00}(x; x') \neq 0$ sonucu hiçbir sayısal yuvarlama hatasına bağlı olmadan **sembolik olarak kesindir**.
+For both readings of the brackets, the rational constant and the coefficient of $\ln(\tfrac{3}{16})$ are nonzero. By the Lindemann–Weierstrass theorem, $\ln(\tfrac{3}{16})$ is transcendental, so $1$ and $\ln(\tfrac{3}{16})$ are linearly independent over $\mathbb{Q}$. It follows **exactly** that $\mathcal{R}^{00}(x; x') \neq 0$ for the printed v1 total, independently of numerical rounding.
 
 ---
 
-## 2. Toplam Renormalize Öz-Enerjinin Kapsamı, Yerel Terimler ve Hayalet Muhasebesi
+## 2. The full renormalized self-energy, local terms and the ghost contribution
 
-### 2.1. Sonuç Bölümündeki Toplam Renormalize İfade
-`YTW26` Bölüm 6 (*Conclusions*, makale s. 36 / PDF s. 37) toplam renormalize graviton öz-enerjisini kelimesi kelimesine şu biçimde tanımlar:
+### 2.1. The full renormalized result in the paper’s conclusions
+In Sec. 6 (*Conclusions*, paper p. 36, PDF p. 37), `YTW26` describes the full renormalized graviton self-energy as follows.
 > *"The final, fully renormalized result consists of the nonlocal contributions in Tables 6 and 7, plus the local contributions of Tables 8 and 11, and the important local logarithms terms on the second lines of expressions (103) and (104). This final result obeys the Ward identity (86)."*
 
-### 2.2. Çakışma Dışında ($x \neq x'$) Sıfırlanan Yerel Terimler
-Sonuç bölümünde sayılan dört ek parçanın tamamı kaynak metinde açıkça $i\delta^4(x - x')$ çarpanıyla yalnızca çakışma ($x = x'$) üzerinde desteklidir:
+### 2.2. Local terms that vanish away from coincidence ($x \neq x'$)
+Each of the four additional contributions identified in the conclusions has an explicit factor of $i\delta^4(x - x')$ in the source and is supported only at coincidence ($x = x'$).
 
-1. **Tablo 8** (makale s. 23 / PDF s. 24): Tablo başlığı doğrudan *"Coefficients of $[{}^{\mu\nu} D_i^{\rho\sigma}] i\delta^4(x - x')$ from the finite part of $L_{1b}$ and from $L_{1c}$"* ifadesini taşır (ayrıca Denklem (102) aynı sayfada $i\delta^4(x - x')$ çarpanını açıkça gösterir).
-2. **Tablo 11** (makale s. 27 / PDF s. 28): Sütun başlığı doğrudan *"Coefficient of $\frac{\kappa^2}{\pi^2}[{}^{\mu\nu} D_i^{\rho\sigma}] i\delta^4(x - x')$"* biçimindedir.
-3. **Denklem (103)'ün ikinci satırı** (makale s. 24 / PDF s. 25):
+1. **Table 8** (paper p. 23, PDF p. 24) gives *“Coefficients of $[{}^{\mu\nu} D_i^{\rho\sigma}] i\delta^4(x - x')$ from the finite part of $L_{1b}$ and from $L_{1c}$”* in its caption. Equation (102) on the same page also displays the factor $i\delta^4(x - x')$.
+2. **Table 11** (paper p. 27, PDF p. 28) labels its column *“Coefficient of $\frac{\kappa^2}{\pi^2}[{}^{\mu\nu} D_i^{\rho\sigma}] i\delta^4(x - x')$”*.
+3. **The second line of Eq. (103)** (paper p. 24, PDF p. 25) contains
    $$+\frac{13\kappa^2}{2^6 \cdot 3^2 \cdot \pi^2}\,\mathcal{F}^{\mu\nu} \times \mathcal{F}'^{\rho\sigma}\left\{\ln\!\left(\frac{4\mu^2 a a'}{H^2}\right) i\delta^4(x - x')\right\}.$$
-4. **Denklem (104)'ün ikinci satırı** (makale s. 24 / PDF s. 25):
+4. **The second line of Eq. (104)** (paper p. 24, PDF p. 25) contains
    $$+\frac{61\kappa^2}{2^6 \cdot 3 \cdot 5 \cdot \pi^2}\,\mathcal{C}^{\alpha\beta\gamma\delta\mu\nu} \times \mathcal{C}'_{\alpha\beta\gamma\delta}{}^{\rho\sigma}\left\{\ln\!\left(\frac{4\mu^2 a a'}{H^2}\right) i\delta^4(x - x')\right\}.$$
 
-*(Benzer şekilde ilkel ıraksak Tablo 2, 3, 4 ile Bölüm 5'teki isteğe bağlı sonlu karşı-terim Tablo 13 $\Delta\mathcal{L}_{\mathrm{Extra}}$ da $i\delta^D(x - x')$ / $i\delta^4(x - x')$ çarpanlıdır.)* Dağılımlar kuramı gereği, $x \neq x'$ ayrık noktasının $x = x'$'ten kopuk bir açık komşuluğunda $\delta^4(x - x')$ ve bütün sonlu mertebeden türevleri özdeş sıfırdır. Dolayısıyla bu yerel terimlerin hiçbiri seçilen ayrık noktada katkı veremez.
+*(The primitive divergent contributions in Tables 2, 3 and 4 and the optional finite counterterm $\Delta\mathcal{L}_{\mathrm{Extra}}$ in Sec. 5, Table 13, likewise contain factors of $i\delta^D(x - x')$ or $i\delta^4(x - x')$.)* For a pair with $x \neq x'$, there is an open neighborhood disjoint from the diagonal $x = x'$. The distribution $\delta^4(x - x')$ and all of its finite-order derivatives vanish identically there. None of these local terms contributes at the chosen pair.
 
-### 2.3. Hayalet Katkısının Yeri (Çift Saymama Kontrolü)
-`YTW26` Bölüm 3.4 (makale s. 18 / PDF s. 19) şunu açıkça belirtir:
+### 2.3. Counting the ghost contribution once
+Section 3.4 of `YTW26` (paper p. 18, PDF p. 19) states:
 > *"Tables 4, 6 and 7 list the total local and nonlocal 3-point contributions from ghost and graviton loops."*
 
-Bölüm 6 (*Conclusions*, s. 36) da yerel olmayan toplamın yalnız Tablo 6 ve Tablo 7'den oluştuğunu teyit eder. Tablo 5 (makale s. 17 / PDF s. 18) yalnızca hayalet döngüsünün ara dökümüdür ve toplam sonuç olan Tablo 6 ile Tablo 7'ye **zaten dahildir**; bu nedenle Tablo 5 kesinlikle ikinci kez eklenmemiştir.
+Section 6 (*Conclusions*, p. 36) also identifies Tables 6 and 7 alone as the total nonlocal result. We infer that the separate ghost-loop contribution in Table 5 (paper p. 17, PDF p. 18) **is included** in that total. The calculation uses Tables 6 and 7 once.
 
-Sonuç olarak $x \neq x'$ için toplam renormalize graviton öz-enerjisi eksiksiz biçimde şu ifadedir (Denklem (30), makale s. 6 / PDF s. 7):
+Consequently, for $x \neq x'$ the full renormalized graviton self-energy is given by Eq. (30) (paper p. 6, PDF p. 7). This is the in-out kernel with the Feynman interval of Eq. (33). The causal in-in combination uses different scalar functions.
 $$-i\big[{}^{\mu\nu}\Sigma^{\rho\sigma}_{\mathrm{grav}}\big](x; x')\Big|_{x \neq x'} = \kappa^2 \sum_{i=1}^{21} \Big[ C_{i2}(a, a', \partial)\, [{}^{\mu\nu} D_i^{\rho\sigma}]\, f_2(x - x') + C_{i3}(a, a', \partial)\, [{}^{\mu\nu} D_i^{\rho\sigma}]\, f_3(x - x') \Big],$$
-burada Denklem (34) uyarınca
+Here Eq. (34) defines
 $$f_2(x - x') \equiv \ln^2\!\left(\tfrac{1}{4} H^2 \Delta x^2\right), \qquad f_3(x - x') \equiv \ln\!\left(\tfrac{1}{4} H^2 \Delta x^2\right),$$
-$C_{i2}$ (Tablo 6) ve $C_{i3}$ (Tablo 7) 14 temel satırdan yansıma bağıntılarıyla (Denklemler (38)–(39), makale s. 7 / PDF s. 8) 21 yapıya genişletilir:
+The coefficients $C_{i2}$ (Table 6) and $C_{i3}$ (Table 7) are expanded from 14 independent rows to 21 structures by the reflection rules in Eqs. (38)–(39) (paper p. 7, PDF p. 8).
 $$C_{(i+1)j}(a, a', \partial) = s_i\, C_{ij}(a', a, -\partial), \qquad s_i = \begin{cases} +1, & i \in \{3, 7, 16\}, \\ -1, & i \in \{5, 10, 14, 19\}. \end{cases}$$
-*(Not: Tablo 6 ve 7'de $i = 10$ yerine $i = 11$ listelenir; Denklem (38)–(39) tersten okunduğunda $C_{10,j}(a, a', \partial) = -C_{11,j}(a', a, -\partial)$ elde edilir.)*
+*(Tables 6 and 7 omit $i = 10$ and list $i = 11$. Inverting Eqs. (38)–(39) gives $C_{10,j}(a, a', \partial) = -C_{11,j}(a', a, -\partial)$.)*
 
 ---
 
-## 3. Basılı v1 Tablo 1, Tablo 6 ve Tablo 7'nin Aynen Aktarımı
+## 3. Transcription of printed v1 Tables 1, 6 and 7
 
-### 3.1. Tablo 1 — 21 Temel Tensör Diferansiyel Operatörü (Makale s. 6 / PDF s. 7)
+### 3.1. Table 1. The 21 basis tensor differential operators (paper p. 6, PDF p. 7)
 
 | $i$ | $[{}^{\mu\nu} D_i^{\rho\sigma}]$ | $i$ | $[{}^{\mu\nu} D_i^{\rho\sigma}]$ | $i$ | $[{}^{\mu\nu} D_i^{\rho\sigma}]$ |
 |---:|---|---:|---|---:|---|
@@ -71,13 +72,13 @@ $$C_{(i+1)j}(a, a', \partial) = s_i\, C_{ij}(a', a, -\partial), \qquad s_i = \be
 | 6 | $\delta^{(\mu}_0\partial^{\nu)}\eta^{\rho\sigma}$ | 13 | $\delta^\mu_0\delta^\nu_0\delta^\rho_0\delta^\sigma_0$ | 20 | $\partial^\mu\partial^\nu\delta^{(\rho}_0\partial^{\sigma)}$ |
 | 7 | $\eta^{\mu\nu}\partial^\rho\partial^\sigma$ | 14 | $\delta^\mu_0\delta^\nu_0\delta^{(\rho}_0\partial^{\sigma)}$ | 21 | $\partial^\mu\partial^\nu\partial^\rho\partial^\sigma$ |
 
-*(Burada simetrileştirme standart ağırlık-1 kuralıdır: $A^{(\mu} B^{\nu)} \equiv \frac{1}{2}(A^\mu B^\nu + A^\nu B^\mu)$.)*
+*(Symmetrization has unit weight, $A^{(\mu} B^{\nu)} \equiv \frac{1}{2}(A^\mu B^\nu + A^\nu B^\mu)$.)*
 
-### 3.2. Tablo 6 (Basılı v1, Makale s. 19 / PDF s. 20) — $\kappa^2[{}^{\mu\nu}D_i^{\rho\sigma}]\ln^2(\frac{1}{4}H^2\Delta x^2)$ Katsayıları
+### 3.2. Table 6. Coefficients of $\kappa^2[{}^{\mu\nu}D_i^{\rho\sigma}]\ln^2(\frac{1}{4}H^2\Delta x^2)$ (printed v1, paper p. 19, PDF p. 20)
 
-Her satır PDF sayfa 20 görüntüsü ([ytw_p-20.png](https://arxiv.org/pdf/2611.02120v1#page=20)) üzerinden karakter karakter doğrulanmıştır:
+The original verification compared each row character by character with the image of PDF page 20 ([v1 PDF, page 20](https://arxiv.org/pdf/2611.02120v1#page=20)).
 
-| $i$ | Basılı v1 Katsayı $C_{i2}(a, a', \partial)$ |
+| $i$ | Printed v1 coefficient $C_{i2}(a, a', \partial)$ |
 |---:|---|
 | **1** | $\dfrac{10\big(161aa'H(a'-a)\partial_0 + 8(a^2-25aa'+a'^2)\partial_0^2 + 2aH^2a'(24a^2-37aa'+24a'^2)\big)H^2\partial^4 - 960a^2a'^2\big(a'H(3\partial_0+2aH)+(\partial_0-3aH)\partial_0\big)H^4\partial^2 + 5\big(30(a-a')\partial_0+(3a'+68a)a'H+3a^2H\big)H\partial^6 + 960a^2H^5a'^2\big((a-a')\partial_0+2aa'H\big)\partial_0^2 + 46\partial^8}{2^{13}\cdot 3\cdot 5\cdot \pi^4}$ |
 | **2** | $\dfrac{-10\big(131aa'H(a-a')\partial_0 + 5(a^2+10aa'+a'^2)\partial_0^2 + 12aa'H^2(2a^2-17aa'+2a'^2)\big)H^2\partial^4 + 240aa'\big(4aa'H^2(a'-a)\partial_0 - H(a-2a')(2a-a')\partial_0^2 + (a'-a)\partial_0^3 + 8a^2a'^2H^3\big)H^3\partial^2 + 5H\big[8(a-a')\partial_0+Ha'(57a'-86a)+57a^2H\big]\partial^6 + 480a^2H^4a'^2\big[2Ha'(2\partial_0+3aH)-(\partial_0+4aH)\partial_0\big]\partial_0^2 + 61\partial^8}{2^{12}\cdot 3\cdot 5\cdot \pi^4}$ |
@@ -94,11 +95,11 @@ Her satır PDF sayfa 20 görüntüsü ([ytw_p-20.png](https://arxiv.org/pdf/2611
 | **19** | $\dfrac{\big[(19a+6a')H\partial^4 - 24aa'H^2(\partial_0-a'H)\partial^2 + 24(aa')^2H^4\partial_0\big]}{2^{10}\cdot 3\cdot \pi^4}$ |
 | **21** | $\dfrac{7\partial^4}{2^{10}\cdot \pi^4}$ |
 
-### 3.3. Tablo 7 (Basılı v1, Makale s. 20 / PDF s. 21) — $\kappa^2[{}^{\mu\nu}D_i^{\rho\sigma}]\ln(\frac{1}{4}H^2\Delta x^2)$ Katsayıları
+### 3.3. Table 7. Coefficients of $\kappa^2[{}^{\mu\nu}D_i^{\rho\sigma}]\ln(\frac{1}{4}H^2\Delta x^2)$ (printed v1, paper p. 20, PDF p. 21)
 
-Her satır PDF sayfa 21 görüntüsü ([ytw_p-21.png](https://arxiv.org/pdf/2611.02120v1#page=21)) üzerinden karakter karakter doğrulanmıştır:
+The original verification compared each row character by character with the image of PDF page 21 ([v1 PDF, page 21](https://arxiv.org/pdf/2611.02120v1#page=21)).
 
-| $i$ | Basılı v1 Katsayı $C_{i3}(a, a', \partial)$ |
+| $i$ | Printed v1 coefficient $C_{i3}(a, a', \partial)$ |
 |---:|---|
 | **1** | $\dfrac{10H^2\big(257aa'H(a-a')\partial_0 - 2(4a^2-181aa'+4a'^2)\partial_0^2 + 2aa'(54a^2-125aa'+54a'^2)H^2\big)\partial^4 + 20aa'H^3\big(144aa'H^2(a-a')\partial_0 + H(108a^2+7aa'+108a'^2)\partial_0^2 + 61(a-a')\partial_0^3 + 144a^2a'^2H^3\big)\partial^2 - 5H\big(30(a-a')\partial_0+a'H(3a'-142a)+3a^2H\big)\partial^6 + 40a^2a'^2H^4\big(48Ha'(aH-\partial_0)+\partial_0(29\partial_0+48aH)\big)\partial_0^2 - 46\partial^8}{2^{12}\cdot 3\cdot 5\cdot \pi^4}$ |
 | **2** | $-\dfrac{10H^2\big(122aa'H(a'-a)\partial_0 + (-5a^2+72aa'-5a'^2)\partial_0^2 + aa'H^2(36a^2+41aa'+36a'^2)\big)\partial^4 + 20aa'H^3\big(144aH^2a'(a-a')\partial_0 - 3H(4a^2-11aa'+4a'^2)\partial_0^2 + 4(a-a')\partial_0^3 + 168a^2a'^2H^3\big)\partial^2 + 5H\big(8(a-a')\partial_0+a'H(57a'+50a)+57a^2H\big)\partial^6 + 40a^2a'^2H^4\big(24H(a-a')\partial_0+72aa'H^2+11\partial_0^2\big)\partial_0^2 + 61\partial^8}{2^{11}\cdot 3\cdot 5\cdot \pi^4}$ |
@@ -111,118 +112,118 @@ Her satır PDF sayfa 21 görüntüsü ([ytw_p-21.png](https://arxiv.org/pdf/2611
 | **13** | $\dfrac{aa'H^2\big(-168aa'H^3(3(a-a')\partial_0+2aa'H)\partial^2 + H(9(a'-a)\partial_0+2a'H(42a'-155a)+84a^2H)\partial^4 - 96a^2a'^2H^4\partial_0^2 - 18\partial^6\big)}{2^9\cdot 3\cdot \pi^4}$ |
 | **14** | $\dfrac{aa'H^2\big(6aH^2(3(4a-7a')\partial_0+4a'H(5a'-3a))\partial^2 + (146Ha'+237aH+36\partial_0)\partial^4 - 96a^2a'H^3\partial_0^2\big)}{2^9\cdot 3\cdot \pi^4}$ |
 | **16** | $\dfrac{2aa'H^3\big(4a'\partial_0+26a\partial_0-59aa'H+12a'^2H+24a^2H\big)\partial^2 + H^2\big(-4a^2H^2a'^2(24H(a-a')+11\partial_0)\partial_0 + (-75a^2-112aa'+5a'^2)\partial^4\big)}{2^{10}\cdot 3\cdot \pi^4}$ |
-| **18** | $\dfrac{16(2a^2-aa'+2a'^2)H^2\partial^4 + 31aa'(a-a')H^3\partial_0\partial^2\big] - aa'H^4\big[(42a^2-73aa'+42a'^2)\partial^2 + 52aa'\partial_0^2 - 48aa'(a-a')H\partial_0\big]}{2^8\cdot 3\cdot \pi^4}$ *(eşlenmemiş `]`!)* |
-| **19** | $-\dfrac{\big[19a+6a')H\partial^4 + 6aa'H^2(\partial_0+aH)\partial^2 + 24(aa')^2H^4\partial_0\big]}{2^9\cdot 3\cdot \pi^4}$ *(uyumsuz `[... )`!)* |
+| **18** | $\dfrac{16(2a^2-aa'+2a'^2)H^2\partial^4 + 31aa'(a-a')H^3\partial_0\partial^2\big] - aa'H^4\big[(42a^2-73aa'+42a'^2)\partial^2 + 52aa'\partial_0^2 - 48aa'(a-a')H\partial_0\big]}{2^8\cdot 3\cdot \pi^4}$ *(unmatched `]`)* |
+| **19** | $-\dfrac{\big[19a+6a')H\partial^4 + 6aa'H^2(\partial_0+aH)\partial^2 + 24(aa')^2H^4\partial_0\big]}{2^9\cdot 3\cdot \pi^4}$ *(mismatched `[... )`)* |
 | **21** | $-\dfrac{7\partial^4}{2^9\cdot \pi^4}$ |
 
-> **Tablo 7 Satır 18'deki eşlenmemiş köşeli parantez notu:** PDF sayfa 21'de Satır 18'in ilk kesri kelimesi kelimesine $16(2a^2-aa'+2a'^2)H^2\partial^4 + 31aa'(a-a')H^3\partial_0\partial^2]$ biçiminde kapanan bir `]` içerir fakat açılan `[` yoktur. $\partial^4 f_3 = 16\pi^2 i\delta^4(x-x') = 0$ ($x \neq x'$) olduğundan ilk terim ayrık noktada sıfırdır; buna karşın $\partial_0\partial^2 f_3 \neq 0$ olduğu için $16$ çarpanının $31$'e dağılıp dağılmaması sonucu etkiler. Tarafsız kalmak adına **her iki okuma da** (`Okuma A`: $31$; `Okuma B`: $16\times 31 = 496$) ayrı ayrı sınanmıştır.
+> **Unmatched bracket in Table 7, row 18.** On PDF page 21 the first fraction in row 18 has the numerator $16(2a^2-aa'+2a'^2)H^2\partial^4 + 31aa'(a-a')H^3\partial_0\partial^2]$. It contains a closing `]` and no opening `[`. Since $\partial^4 f_3 = 16\pi^2 i\delta^4(x-x') = 0$ at $x \neq x'$, the first term vanishes at separated points. The second derivative expression satisfies $\partial_0\partial^2 f_3 \neq 0$, so it matters whether the factor $16$ also multiplies $31$. The calculation tests **both readings** separately (coefficient in `reading A`, $31$, and in `reading B`, $16\times 31 = 496$).
 
 ---
 
-## 4. Denklem (84)–(86), İşaret ve Türev Kuralları (Önce Sembolik Türev, Sonra Sayısal Nokta)
+## 4. Equations (84)–(86), sign conventions and differentiation before coordinate substitution
 
-### 4.1. Ward Operatörü ve İki Uçlu Özdeşlik
-`YTW26` makale s. 21 / PDF s. 22 ([ytw_p-22.png](https://arxiv.org/pdf/2611.02120v1#page=22)) Ward operatörünü ve iki uçlu Ward özdeşliğini şöyle verir:
-$$\mathcal{W}^\mu_{\ \alpha\beta}(x) \equiv \delta^\mu_{(\alpha}\partial_{\beta)} + a H \delta^\mu_0 \eta_{\alpha\beta} \qquad \text{(Denklem (84))},$$
-$$\mathcal{W}^\mu_{\ \alpha\beta}(x) \times \mathcal{W}'^\rho_{\ \gamma\delta}(x') \times \Big(-i\big[{}^{\alpha\beta}\Sigma^{\gamma\delta}_{\mathrm{grav}}\big](x; x')\Big) = 0 \qquad \text{(Denklem (86))}.$$
+### 4.1. The Ward operator and the two-leg identity
+On paper p. 21 (PDF p. 22, [v1 PDF, page 22](https://arxiv.org/pdf/2611.02120v1#page=22)), `YTW26` gives the Ward operator and the two-leg Ward identity as follows, with the trace indices interpreted as explained below.
+$$\mathcal{W}^\mu_{\ \alpha\beta}(x) \equiv \delta^\mu_{(\alpha}\partial_{\beta)} + a H \delta^\mu_0 \eta_{\alpha\beta} \qquad \text{(Eq. (84))},$$
+$$\mathcal{W}^\mu_{\ \alpha\beta}(x) \times \mathcal{W}'^\rho_{\ \gamma\delta}(x') \times \Big(-i\big[{}^{\alpha\beta}\Sigma^{\gamma\delta}_{\mathrm{grav}}\big](x; x')\Big) = 0 \qquad \text{(Eq. (86))}.$$
 
-> **Denklem (84)'teki açık indis dizgi hatası:** PDF s. 22'de Denklem (84)'ün son terimi kelimesi kelimesine $+ a H \delta^\mu_0 \eta_{\mu\nu}$ olarak basılmıştır; sol taraftaki indis yapısı $\mathcal{W}^\mu_{\ \alpha\beta}$ ile daraltma kuralı (ve doğrusallaştırılmış difeomorfizm $\delta h_{\alpha\beta} = 2\partial_{(\alpha}\xi_{\beta)} + 2aH\eta_{\alpha\beta}\xi^0$, $\xi^0 = -\delta^\mu_0\xi_\mu$ üzerinden kısmi integrasyon) kastedilenin $\eta_{\alpha\beta}$ olduğunu ve `$+ a H \delta^\mu_0 \eta_{\alpha\beta}$` işaretinin tam doğru olduğunu gösterir.
+> **Trace indices in Eq. (84).** The final term on PDF p. 22 is printed as $+ a H \delta^\mu_0 \eta_{\mu\nu}$. The free and contracted indices on the left-hand side, $\mathcal{W}^\mu_{\ \alpha\beta}$, require the trace metric on the two contracted indices. Integration by parts in the linearized diffeomorphism $\delta h_{\alpha\beta} = 2\partial_{(\alpha}\xi_{\beta)} + 2aH\eta_{\alpha\beta}\xi^0$, with $\xi^0 = -\delta^\mu_0\xi_\mu$, likewise gives $\eta_{\alpha\beta}$ and the positive sign in `$+ a H \delta^\mu_0 \eta_{\alpha\beta}$`.
 
-### 4.2. İndis, Metrik, Ölçek Faktörü ve Operatör Sırası Konvansiyonları
-- **Metrik ve türev yükseltme:** $\eta_{\mu\nu} = \eta^{\mu\nu} = \mathrm{diag}(-1, +1, +1, +1)$. Dolayısıyla $\partial^0 = -\partial_0$, $\partial^k = +\partial_k$ ($k=1,2,3$) ve $\partial^2 \equiv \eta^{\alpha\beta}\partial_\alpha\partial_\beta = -\partial_0^2 + \nabla^2$.
-- **Konformal zaman ve ölçek faktörü:** $a(\eta) = -1/(H\eta)$, $a'(\eta') = -1/(H\eta')$ ($\eta, \eta' < 0$), dolayısıyla
+### 4.2. Indices, metric, scale factors and operator ordering
+- **Metric and raised derivatives.** With $\eta_{\mu\nu} = \eta^{\mu\nu} = \mathrm{diag}(-1, +1, +1, +1)$ we have $\partial^0 = -\partial_0$, $\partial^k = +\partial_k$ ($k=1,2,3$) and $\partial^2 \equiv \eta^{\alpha\beta}\partial_\alpha\partial_\beta = -\partial_0^2 + \nabla^2$.
+- **Conformal time and scale factors.** From $a(\eta) = -1/(H\eta)$ and $a'(\eta') = -1/(H\eta')$ for $\eta, \eta' < 0$, it follows that
   $$\partial_0 a = +a^2 H, \qquad \partial'_0 a' = +a'^2 H, \qquad \partial_k a = \partial'_k a' = 0.$$
-- **İç türevlerin etki alanı (`YTW26` s. 7, Denklem (36) altı):** *"The factors within the various $C_{ij}(a, a', \partial)$ have any derivatives standing to the right, so that they can be reflected (31)."* Yani $-i[{}^{\alpha\beta}\Sigma^{\gamma\delta}]$ içindeki tüm $a, a'$ çarpanları bütün iç türevlerin **solunda** durur; içteki $\partial_0, \partial^2$ ve $[{}^{\alpha\beta}D_i^{\gamma\delta}]$ türevleri yalnızca $f_j(x - x')$'e etki eder.
-- **Dış Ward operatörlerinin etki alanı:** $\mathcal{W}^\mu_{\ \alpha\beta}(x)$ ve $\mathcal{W}'^\rho_{\ \gamma\delta}(x')$ tüm $-i[{}^{\alpha\beta}\Sigma^{\gamma\delta}](x; x')$'in **solundan** etki eder. Herhangi bir $P(a, a', \partial) f_j(x - x')$ terimi ($a, a'$ solda) üzerinde çarpım kuralı ve Denklem (31) ($\partial'_\delta f_j = -\partial_\delta f_j$) gereği dış türevlerin **sembolik** eylemi tam olarak şöyledir:
+- **Internal derivatives** (`YTW26`, p. 7, below Eq. (36)). *“The factors within the various $C_{ij}(a, a', \partial)$ have any derivatives standing to the right, so that they can be reflected (31).”* In $-i[{}^{\alpha\beta}\Sigma^{\gamma\delta}]$ all factors of $a, a'$ stand **to the left** of every internal derivative. The internal $\partial_0, \partial^2$ and tensor-operator $[{}^{\alpha\beta}D_i^{\gamma\delta}]$ derivatives act only on $f_j(x - x')$.
+- **Outer Ward operators.** The operators $\mathcal{W}^\mu_{\ \alpha\beta}(x)$ and $\mathcal{W}'^\rho_{\ \gamma\delta}(x')$ act **from the left** on the entire kernel $-i[{}^{\alpha\beta}\Sigma^{\gamma\delta}](x; x')$. For a term $P(a, a', \partial) f_j(x - x')$ with $a, a'$ ordered to the left, the product rule and Eq. (31), $\partial'_\delta f_j = -\partial_\delta f_j$, give the following **symbolic** action of the outer derivatives.
   $$\hat{\partial}_\beta\big[P\big] = \partial_\beta \cdot P + \delta^0_\beta\, a^2 H \frac{\partial P}{\partial a}, \qquad \hat{\partial}'_\delta\big[P\big] = -\partial_\delta \cdot P + \delta^0_\delta\, a'^2 H \frac{\partial P}{\partial a'}.$$
-  $[{}^{\alpha\beta}D_i^{\gamma\delta}]$ operatörleri $(\alpha\leftrightarrow\beta)$ ve $(\gamma\leftrightarrow\delta)$ simetrik olduğundan, $\delta^\mu_{(\alpha}\hat{\partial}_{\beta)} P^{\alpha\beta} = \sum_{\beta=0}^3 \hat{\partial}_\beta P^{\mu\beta}$ ve $\delta^\rho_{(\gamma}\hat{\partial}'_{\delta)} Q^{\gamma\delta} = \sum_{\delta=0}^3 \hat{\partial}'_\delta Q^{\rho\delta}$ biçiminde sadeleşir. İki operatör farklı koordinatlara etki ettiğinden birbiriyle değişmelidir ($\mathcal{W}(x)\mathcal{W}'(x') = \mathcal{W}'(x')\mathcal{W}(x)$).
-- **Önce sembolik türev, sonra nokta koyma ve bağımsız 8-koordinat çapraz denetimi:** Betik her satır $i = 1,\dots,21$ için önce tamamen sembolik diferansiyel polinomu $P_{i,j}^{(\mu,\rho)}(a, a', \partial_0, \partial_1, \partial_2, \partial_3)$'ü üretir; ardından $a, a'$ değerlerini koyup 10. mertebeye kadar kesin rasyonel çok-değişkenli Taylor jetiyle $f_2, f_3$ türevlerine uygular. Betiğin kendi iç doğrulama bloğu bu diferansiyel cebir + jet düzenini, $D_{18}$ üzerinde 8 koordinatlı $(x^0,\dots,x^3, x'^0,\dots,x'^3)$ ham `sympy.diff` uygulamasıyla karşılaştırarak kesin rasyonel düzeyde (`-4149248/243`) doğrulamıştır. Ayrıca Tablo 6 ve Tablo 7'nin tüm öz-yansımalı satırlarının ($i \in \{1,2,9,12,13,18,21\}$) Denklem (38)–(39) yansıma simetrisini sağladığı ve Denklem (35a), (36a), (36b) türev özdeşliklerinin tuttuğu teyit edilmiştir *(not: basılı Denklem (35b)'deki $-2\partial_0\partial^2 f_3$ katsayısı gerçekte $-4\partial_0\partial^2 f_3$'tür; bu yalnızca bilgilendirici bir iç kontrol notudur ve Ward hesabında (35b) kullanılmamıştır)*.
+  The operators $[{}^{\alpha\beta}D_i^{\gamma\delta}]$ are symmetric under both $(\alpha\leftrightarrow\beta)$ and $(\gamma\leftrightarrow\delta)$. The symmetrized contractions therefore reduce to $\delta^\mu_{(\alpha}\hat{\partial}_{\beta)} P^{\alpha\beta} = \sum_{\beta=0}^3 \hat{\partial}_\beta P^{\mu\beta}$ and $\delta^\rho_{(\gamma}\hat{\partial}'_{\delta)} Q^{\gamma\delta} = \sum_{\delta=0}^3 \hat{\partial}'_\delta Q^{\rho\delta}$. The two operators act on different coordinates and commute ($\mathcal{W}(x)\mathcal{W}'(x') = \mathcal{W}'(x')\mathcal{W}(x)$).
+- **Symbolic differentiation, coordinate substitution and an eight-coordinate cross-check.** For each row $i = 1,\dots,21$, the script first constructs the symbolic differential polynomial $P_{i,j}^{(\mu,\rho)}(a, a', \partial_0, \partial_1, \partial_2, \partial_3)$. It then substitutes the values of $a, a'$ and evaluates the derivatives of $f_2, f_3$ from an exact rational multivariate Taylor expansion through total degree ten. An internal check compares this calculation with direct differentiation of a test polynomial acting on $D_{18}$ in the eight coordinates $(x^0,\dots,x^3, x'^0,\dots,x'^3)$ using `sympy.diff`. The two methods give the same exact rational value (`-4149248/243`). The script also verifies the reflection rules of Eqs. (38)–(39) on every self-reflecting row of Tables 6 and 7 ($i \in \{1,2,9,12,13,18,21\}$) and checks the differential identities (35a), (36a) and (36b). *For Eq. (35b), direct differentiation gives $-4\partial_0\partial^2 f_3$ in place of the printed $-2\partial_0\partial^2 f_3$. This internal observation is independent of the Ward calculation, which does not use Eq. (35b).*
 
 ---
 
-## 5. Seçilen Nokta Çifti, Serbest İndis Bileşeni ve Düzenlilik Gerekçesi
+## 5. The point pair, free indices and regularity of the test
 
-- **Birim seçimi:** $H = 1$ (boyut analizinden her terim $\kappa^2 H^{10}/\pi^4$ ile ölçeklenir; $H$ geri kazanılmak istenirse sonuç $H^{10}$ ile çarpılır).
-- **Koordinatlar:**
+- **Units.** We set $H = 1$. By dimensional analysis each term scales as $\kappa^2 H^{10}/\pi^4$. To restore $H$ at fixed dimensionless coordinates, multiply the reported result by $H^{10}$.
+- **Coordinates**
   $$x^\mu = \left(-\tfrac{1}{2},\, 1,\, 0,\, 0\right), \qquad x'^\mu = (-1,\, 0,\, 0,\, 0).$$
-- **Türetilen büyüklükler:**
+- **Derived quantities**
   $$a = -\frac{1}{H\eta} = 2, \qquad a' = -\frac{1}{H\eta'} = 1, \qquad \Delta x^\mu = x^\mu - x'^\mu = \left(\tfrac{1}{2},\, 1,\, 0,\, 0\right),$$
   $$\Delta x^2 = |\Delta\vec x|^2 - (\Delta\eta)^2 = 1^2 - \left(\tfrac{1}{2}\right)^2 = \frac{3}{4} > 0, \qquad \frac{1}{4}H^2\Delta x^2 = \frac{3}{16}.$$
-- **Seçilen serbest indis bileşeni:** $(\mu, \rho) = (0, 0)$.
-- **Neden düzenli ve genel bir test noktasıdır?**
-  1. $x \neq x'$ (hem $\Delta\eta = 1/2 \neq 0$ hem $|\Delta\vec x| = 1 \neq 0$): tüm çakışma destekli $\delta^4(x - x')$ terimleri bu noktanın bir açık komşuluğunda özdeş sıfırdır.
-  2. Kesinlikle uzay-benzeridir ($\Delta x^2 = 3/4 > 0$): ışık konisi ($\Delta x^2 = 0$) tamamen dışındadır; Denklem (33)'teki $-i\varepsilon$ reçetesine gerek yoktur ve $f_2(x - x'), f_3(x - x')$ bu komşulukta reel-analitik $C^\infty$ fonksiyonlardır.
-  3. $\eta = -1/2 < 0$ ve $\eta' = -1 < 0$ de Sitter Poincaré yamasındadır ($a = 2 > 0, a' = 1 > 0$) ve $a \neq a'$ olduğundan $(a - a')$'ye orantılı antisimetrik terimler rastlantısal olarak sıfırlanmaz.
-  4. $\frac{1}{4}H^2\Delta x^2 = \frac{3}{16} \neq 1$ olduğundan $\ln(\frac{3}{16}) \approx -1.6739764336$ sıfırdan farklı ve aşkındır.
-  5. $(\mu, \rho) = (0, 0)$ seçimi Denklem (86)'daki dört bileşenin tamamını ($\partial_\beta\partial'_\delta$, $aH\eta_{\alpha\beta}\partial'_\delta$, $a'H\eta_{\gamma\delta}\partial_\beta$ ve $aa'H^2\eta_{\alpha\beta}\eta_{\gamma\delta}$) aynı anda sınar.
+- **Free-index component.** $(\mu, \rho) = (0, 0)$.
+- **Regularity and choice of component**
+  1. $x \neq x'$, with both $\Delta\eta = 1/2 \neq 0$ and $|\Delta\vec x| = 1 \neq 0$. All coincidence-supported $\delta^4(x - x')$ terms vanish identically in an open neighborhood of this pair.
+  2. The separation is strictly spacelike ($\Delta x^2 = 3/4 > 0$) and lies off the light cone ($\Delta x^2 = 0$). The $-i\varepsilon$ prescription in Eq. (33) can therefore be dropped here. The functions $f_2(x - x'), f_3(x - x')$ are real analytic, hence $C^\infty$, in this neighborhood.
+  3. Both $\eta = -1/2 < 0$ and $\eta' = -1 < 0$ lie in the de Sitter Poincaré patch ($a = 2 > 0, a' = 1 > 0$). Since $a \neq a'$, antisymmetric terms proportional to $(a - a')$ are not accidentally suppressed.
+  4. Since $\frac{1}{4}H^2\Delta x^2 = \frac{3}{16} \neq 1$, the logarithm $\ln(\frac{3}{16}) \approx -1.6739764336$ is nonzero and transcendental.
+  5. Choosing $(\mu, \rho) = (0, 0)$ tests all four terms in the product of Ward operators in Eq. (86) simultaneously: $\partial_\beta\partial'_\delta$, $aH\eta_{\alpha\beta}\partial'_\delta$, $a'H\eta_{\gamma\delta}\partial_\beta$ and $aa'H^2\eta_{\alpha\beta}\eta_{\gamma\delta}$.
 
 ---
 
-## 6. Satır Satır Kesin Rasyonel Katkılar — Basılı v1 ve Düzeltilmiş Karşılaştırma
+## 6. Exact rational contributions by row for printed v1 and the proposed corrected tables
 
-Aşağıdaki tabloda her bir $i = 1,\dots,21$ temel yapısının $\mathcal{R}^{00}(x; x')$ (yani $\kappa^2/\pi^4$ çarpanı dışarı alınmış değer) üzerindeki katkısı **kesin rasyonel** olarak verilmiştir. Tablo 7 ($f_3 = \ln(\tfrac{1}{4}H^2\Delta x^2)$) en az 2 dış türev aldığı için $\log^1$ katsayısı her satırda özdeş sıfırdır; dolayısıyla $\log^1$ sütunu tamamen Tablo 6'dan ($f_2 = \ln^2$) gelir.
+The table gives the **exact rational** coefficients contributed by each basis structure $i = 1,\dots,21$ to $\mathcal{R}^{00}(x; x')$, with the factor $\kappa^2/\pi^4$ divided out. In the two-leg expression each surviving differential term from Table 7 ($f_3 = \ln(\tfrac{1}{4}H^2\Delta x^2)$) differentiates the logarithm at least twice. Its $\log^1$ coefficient vanishes in every row. The entire $\log^1$ column therefore comes from Table 6 ($f_2 = \ln^2$).
 
-### 6.1. Basılı v1 (Okuma A — ve Satır 18 için Okuma B Notu)
+### 6.1. Printed v1, reading A, with reading B shown separately for row 18
 
-| $i$ | Tablo 6 ($\log^0$) | Tablo 6 ($\log^1$) | Tablo 7 ($\log^0$) | Satır Toplamı ($\log^0$) | Satır Toplamı ($\log^1$) |
+| $i$ | Table 6 ($\log^0$) | Table 6 ($\log^1$) | Table 7 ($\log^0$) | Row total ($\log^0$) | Row total ($\log^1$) |
 |---:|---:|---:|---:|---:|---:|
 | 1 | $-3973396/3645$ | $7408/81$ | $-447538/729$ | $-2070362/1215$ | $7408/81$ |
 | 2 | $-302056/729$ | $-12388/81$ | $-225572/729$ | $-175876/243$ | $-12388/81$ |
 | 3 | $55276/243$ | $-6824/81$ | $89288/243$ | $48188/81$ | $-6824/81$ |
-| 4 (yans. 3) | $100900/243$ | $-2288/81$ | $-133192/243$ | $-1196/9$ | $-2288/81$ |
+| 4 (reflected from 3) | $100900/243$ | $-2288/81$ | $-133192/243$ | $-1196/9$ | $-2288/81$ |
 | 5 | $767384/729$ | $-6736/81$ | $164656/729$ | $34520/27$ | $-6736/81$ |
-| 6 (yans. 5) | $2712620/729$ | $-31756/81$ | $-486008/729$ | $742204/243$ | $-31756/81$ |
+| 6 (reflected from 5) | $2712620/729$ | $-31756/81$ | $-486008/729$ | $742204/243$ | $-31756/81$ |
 | 7 | $-1043212/3645$ | $-244/27$ | $26306/729$ | $-33766/135$ | $-244/27$ |
-| 8 (yans. 7) | $-494816/729$ | $4592/27$ | $244424/729$ | $-83464/243$ | $4592/27$ |
+| 8 (reflected from 7) | $-494816/729$ | $4592/27$ | $244424/729$ | $-83464/243$ | $4592/27$ |
 | 9 | $556/9$ | $-3224/9$ | $3556/9$ | $4112/9$ | $-3224/9$ |
-| 10 (yans. 11) | $-522160/729$ | $-27448/243$ | $624232/729$ | $34024/243$ | $-27448/243$ |
+| 10 (reflected from 11) | $-522160/729$ | $-27448/243$ | $624232/729$ | $34024/243$ | $-27448/243$ |
 | 11 | $-255712/729$ | $173312/243$ | $408796/729$ | $51028/243$ | $173312/243$ |
 | 12 | $492188/3645$ | $117652/243$ | $-293528/729$ | $-975452/3645$ | $117652/243$ |
 | 13 | $944/3$ | $-1216/9$ | $11744/27$ | $20240/27$ | $-1216/9$ |
 | 14 | $76160/243$ | $31760/81$ | $37484/81$ | $188612/243$ | $31760/81$ |
-| 15 (yans. 14) | $-288592/243$ | $27152/81$ | $-39316/81$ | $-406540/243$ | $27152/81$ |
+| 15 (reflected from 14) | $-288592/243$ | $27152/81$ | $-39316/81$ | $-406540/243$ | $27152/81$ |
 | 16 | $-306800/243$ | $-5072/27$ | $18268/243$ | $-288532/243$ | $-5072/27$ |
-| 17 (yans. 16) | $90592/243$ | $-9584/27$ | $-35060/243$ | $55532/243$ | $-9584/27$ |
-| **18 (Okuma A)** | $-556616/2187$ | $-81112/729$ | $-29012/27$ | $-2906588/2187$ | $-81112/729$ |
-| *18 (Okuma B)* | *$-556616/2187$* | *$-81112/729$* | *$-2524108/243$* | *$-23273588/2187$* | *$-81112/729$* |
+| 17 (reflected from 16) | $90592/243$ | $-9584/27$ | $-35060/243$ | $55532/243$ | $-9584/27$ |
+| **18 (reading A)** | $-556616/2187$ | $-81112/729$ | $-29012/27$ | $-2906588/2187$ | $-81112/729$ |
+| *18 (reading B)* | *$-556616/2187$* | *$-81112/729$* | *$-2524108/243$* | *$-23273588/2187$* | *$-81112/729$* |
 | **19** | $-200624/729$ | $47008/243$ | $18448/243$ | $-145280/729$ | $47008/243$ |
-| **20 (yans. 19)** | $117040/729$ | $-193376/243$ | $3136/243$ | $126448/729$ | $-193376/243$ |
+| **20 (reflected from 19)** | $117040/729$ | $-193376/243$ | $3136/243$ | $126448/729$ | $-193376/243$ |
 | **21** | $1254400/243$ | $0$ | $0$ | $1254400/243$ | $0$ |
-| **TOPLAM (Okuma A)** | — | — | — | **$+10965700/2187$** | **$-310672/729$** |
-| **TOPLAM (Okuma B)** | — | — | — | **$-9401300/2187$** | **$-310672/729$** |
+| **Total (reading A)** | — | — | — | **$+10965700/2187$** | **$-310672/729$** |
+| **Total (reading B)** | — | — | — | **$-9401300/2187$** | **$-310672/729$** |
 
-**Basılı v1 kesin sonuçları:**
-- **Okuma A:**
+**Exact results for printed v1**
+- **Reading A**
   $$\mathcal{R}^{00}_{\mathrm{v1,A}}\!\left(x; x'\right) = \frac{10965700}{2187} - \frac{310672}{729}\ln\!\left(\frac{3}{16}\right) \approx +5727.42241413430956921436358798 \neq 0.$$
-  *(Burada $+\frac{10965700}{2187} \approx +5014.0375$ ve $-\frac{310672}{729}\ln(\frac{3}{16}) \approx +713.3849$ aynı işaretlidir.)*
-- **Okuma B (`16[...]`):**
+  *(Here $+\frac{10965700}{2187} \approx +5014.0375$ and $-\frac{310672}{729}\ln(\frac{3}{16}) \approx +713.3849$ have the same sign.)*
+- **Reading B (`16[...]`)**
   $$\mathcal{R}^{00}_{\mathrm{v1,B}}\!\left(x; x'\right) = -\frac{9401300}{2187} - \frac{310672}{729}\ln\!\left(\frac{3}{16}\right) \approx -3585.33478751178096576506028033 \neq 0.$$
 
-### 6.2. Önerilen Düzeltilmiş Tablolarla Yan Yana Karşılaştırma (`decisive/A`)
-`decisive/A/RESULT.md` Bölüm 3.2'de raporlanan ve yalnızca **Satır 18, Satır 19 ve Satır 21**'i değiştiren düzeltmeler ($i = 1,\dots,17$ basılı v1 ile **birebir aynı** bırakılarak):
-- **Satır 21 (Tablo 6 ve 7):** Paydaya eksik `5` çarpanının eklenmesi ($\frac{7\partial^4}{2^{10}\pi^4} \to \frac{7\partial^4}{2^{10}\cdot 5\cdot\pi^4}$ ve $-\frac{7\partial^4}{2^9\pi^4} \to -\frac{7\partial^4}{2^9\cdot 5\cdot\pi^4}$).
-- **Satır 19 (Tablo 7):** Bozuk parantezli `[19a+6a')` satırında $-6aa'H^2(\partial_0+aH)\partial^2 \to -6aa'H^2(-2\partial_0+aH+3a'H)\partial^2$ (yansımayla Satır 20'yi de düzeltir).
-- **Satır 18 (Tablo 6):** $-(16a^2+3aa'+16a'^2)H^2\partial^4 \to -(16a^2+57aa'+16a'^2)H^2\partial^4$ ve $-(aa')^2H^4(28\partial^2+52\partial_0^2-48(a-a')H\partial_0) \to -(aa')^2H^4(60\partial^2+24\partial_0^2-24(a-a')H\partial_0)$.
-- **Satır 18 (Tablo 7):** $+31aa'(a-a')H^3\partial_0\partial^2 \to +17aa'(a-a')H^3\partial_0\partial^2$ ve $-aa'H^4[(42a^2-73aa'+42a'^2)\partial^2+52aa'\partial_0^2-48aa'(a-a')H\partial_0] \to -aa'H^4[(-42a^2+37aa'-42a'^2)\partial^2+26aa'\partial_0^2-72aa'(a-a')H\partial_0]$.
+### 6.2. Comparison with the proposed corrected tables (`decisive/A`)
+Section 3.2 of `decisive/A/RESULT.md` proposes changes to just three independent rows, **18, 19 and 21**. Rows $i = 1,\dots,17$ are **identical** to printed v1.
+- **Row 21 (Tables 6 and 7).** Add the proposed missing factor of `5` to the denominators, giving $\frac{7\partial^4}{2^{10}\pi^4} \to \frac{7\partial^4}{2^{10}\cdot 5\cdot\pi^4}$ and $-\frac{7\partial^4}{2^9\pi^4} \to -\frac{7\partial^4}{2^9\cdot 5\cdot\pi^4}$.
+- **Row 19 (Table 7).** In the row with the mismatched delimiters `[19a+6a')`, make the replacement $-6aa'H^2(\partial_0+aH)\partial^2 \to -6aa'H^2(-2\partial_0+aH+3a'H)\partial^2$. Reflection also changes row 20.
+- **Row 18 (Table 6).** Make the replacements $-(16a^2+3aa'+16a'^2)H^2\partial^4 \to -(16a^2+57aa'+16a'^2)H^2\partial^4$ and $-(aa')^2H^4(28\partial^2+52\partial_0^2-48(a-a')H\partial_0) \to -(aa')^2H^4(60\partial^2+24\partial_0^2-24(a-a')H\partial_0)$.
+- **Row 18 (Table 7).** Make the replacements $+31aa'(a-a')H^3\partial_0\partial^2 \to +17aa'(a-a')H^3\partial_0\partial^2$ and $-aa'H^4[(42a^2-73aa'+42a'^2)\partial^2+52aa'\partial_0^2-48aa'(a-a')H\partial_0] \to -aa'H^4[(-42a^2+37aa'-42a'^2)\partial^2+26aa'\partial_0^2-72aa'(a-a')H\partial_0]$.
 
-Aynı nokta çiftinde ($x = (-\tfrac{1}{2}, 1, 0, 0),\, x' = (-1, 0, 0, 0)$) ve aynı $(\mu,\rho) = (0,0)$ bileşeninde değişen dört satır ile genel toplam:
+At the same point pair ($x = (-\tfrac{1}{2}, 1, 0, 0),\, x' = (-1, 0, 0, 0)$) and for the same component $(\mu,\rho) = (0,0)$, the four affected rows and the full sum are as follows.
 
-| $i$ | Basılı v1 (Okuma A) ($\log^0$, $\log^1$) | Düzeltilmiş (`FIXED`) ($\log^0$, $\log^1$) | Fark: Basılı A $-$ Düzeltilmiş |
+| $i$ | Printed v1 (reading A) ($\log^0$, $\log^1$) | Proposed correction (`FIXED`) ($\log^0$, $\log^1$) | Difference, printed A $-$ corrected |
 |---:|---:|---:|---:|
-| $1,\dots,17$ (ara toplam) | $\left(+\dfrac{879728}{729},\; +\dfrac{69848}{243}\right)$ | $\left(+\dfrac{879728}{729},\; +\dfrac{69848}{243}\right)$ | $(0,\; 0)$ |
+| $1,\dots,17$ (subtotal) | $\left(+\dfrac{879728}{729},\; +\dfrac{69848}{243}\right)$ | $\left(+\dfrac{879728}{729},\; +\dfrac{69848}{243}\right)$ | $(0,\; 0)$ |
 | **18** | $\left(-\dfrac{2906588}{2187},\; -\dfrac{81112}{729}\right)$ | $\left(-\dfrac{1876336}{729},\; +\dfrac{76520}{243}\right)$ | $\left(+\dfrac{2722420}{2187},\; -\dfrac{310672}{729}\right)$ |
 | **19** | $\left(-\dfrac{145280}{729},\; +\dfrac{47008}{243}\right)$ | $\left(-\dfrac{249968}{729},\; +\dfrac{47008}{243}\right)$ | $\left(+\dfrac{11632}{81},\; 0\right)$ |
-| **20 (yans. 19)** | $\left(+\dfrac{126448}{729},\; -\dfrac{193376}{243}\right)$ | $\left(+\dfrac{493936}{729},\; -\dfrac{193376}{243}\right)$ | $\left(-\dfrac{40832}{81},\; 0\right)$ |
+| **20 (reflected from 19)** | $\left(+\dfrac{126448}{729},\; -\dfrac{193376}{243}\right)$ | $\left(+\dfrac{493936}{729},\; -\dfrac{193376}{243}\right)$ | $\left(-\dfrac{40832}{81},\; 0\right)$ |
 | **21** | $\left(+\dfrac{1254400}{243},\; 0\right)$ | $\left(+\dfrac{250880}{243},\; 0\right)$ | $\left(+\dfrac{1003520}{243},\; 0\right)$ |
-| **GENEL TOPLAM (21 satır)** | **$\left(+\dfrac{10965700}{2187},\; -\dfrac{310672}{729}\right)$** | **$(0,\; 0)$** | **$\left(+\dfrac{10965700}{2187},\; -\dfrac{310672}{729}\right)$** |
+| **Total (21 rows)** | **$\left(+\dfrac{10965700}{2187},\; -\dfrac{310672}{729}\right)$** | **$(0,\; 0)$** | **$\left(+\dfrac{10965700}{2187},\; -\dfrac{310672}{729}\right)$** |
 
-*(Önceki `decisive/A` denetimindeki $x = (-\tfrac{1}{3}, 2, 1, 3),\, x' = (-\tfrac{1}{5}, 0, 0, 0)$ noktası ($a=3, a'=5, \Delta x^2 = 3146/225$) da aynı bağımsız betikle çapraz kontrol edilmiştir: Basılı Okuma A için $\mathcal{R}^{00} \approx +33.5026845477 \neq 0$, Basılı Okuma B için $\mathcal{R}^{00} \approx +27.9516954559 \neq 0$, Düzeltilmiş tablolar için kesin $0 + 0\cdot\ln(1573/450) = 0$.)*
+*(The same standalone script was also used to check the pair from the earlier `decisive/A` calculation, $x = (-\tfrac{1}{3}, 2, 1, 3),\, x' = (-\tfrac{1}{5}, 0, 0, 0)$, for which $a=3, a'=5, \Delta x^2 = 3146/225$. The printed results are $\mathcal{R}^{00} \approx +33.5026845477 \neq 0$ for reading A and $\mathcal{R}^{00} \approx +27.9516954559 \neq 0$ for reading B. The proposed corrected tables give exactly $0 + 0\cdot\ln(1573/450) = 0$.)*
 
 ---
 
-## 7. Yeniden Çalıştırma Talimatı
+## 7. Reproducing the calculation
 
-Tek başına çalışabilen betiği doğrudan çalıştırmak için:
+Run the standalone script from this directory.
 ```bash
 python3 verify_ward_ytw26_v1.py
 ```
@@ -230,6 +231,6 @@ python3 verify_ward_ytw26_v1.py
 
 ---
 
-## 8. Bulgunun Kapsamı
+## 8. Scope of the finding
 
-Ayrık bir uzay-benzeri noktada ($x \neq x'$, $\Delta x^2 > 0$) sembolik ve kesin rasyonel olarak doğrulanan bu sıfırdan farklı kalan, `arXiv:2611.02120v1` makalesinde basılı toplam öz-enerjinin (Tablo 6 + Tablo 7) Denklem (86)'yı sağladığı iddiasına karşı doğrudan bir karşıörnektir; yalnızca çakışma ($x = x'$) üzerinde destekli $\delta^4(x - x')$ yerel terimleri (Tablo 8, Tablo 11 ve (103)–(104)'ün ikinci satırları) bu ayrık nokta kalanını gideremez; ancak bu test yazarların yayımlanmamış arka plan hesapları veya iki döngülü `(2a)` diyagramının katsayısı hakkında doğrudan hüküm vermez.
+The symbolically verified, exact nonzero residual at a separated spacelike pair ($x \neq x'$, $\Delta x^2 > 0$) is a counterexample to the claim that the total self-energy as printed in `arXiv:2611.02120v1` (Tables 6 and 7) satisfies Eq. (86). The local terms supported only at coincidence ($x = x'$), proportional to $\delta^4(x - x')$ in Tables 8 and 11 and on the second lines of Eqs. (103)–(104), cannot cancel a residual at this pair. Agreement of the proposed correction at the tested pairs does not establish its uniqueness. This test makes no direct determination about the authors’ unpublished calculations or the coefficient of the two-loop `(2a)` diagram.

@@ -1,4 +1,4 @@
-"""compare_contrib.py -- KOD = B, task numcheck.  Per master type: the contribution to alpha or gamma (LUH^2, LUH LE, LE^2;
+"""compare_contrib.py -- Route B, task numcheck.  Per master type: the contribution to alpha or gamma (LUH^2, LUH LE, LE^2;
 [BR] (3.50) units) from the library (fast mode, production) and the change implied by the independent numerical time
 integration, from the analysis files of both variations (cache/analysis_<name>_{pp,pm}.json).
 

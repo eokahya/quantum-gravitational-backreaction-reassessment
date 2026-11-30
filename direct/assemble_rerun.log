@@ -190,7 +190,7 @@ PASS  chain h of a 3-3-3-normalized diagram = (alpha + 10 gamma)/18 and lambda =
 PASS  scheme A through the chain reproduces A7: total h = -3769/72, lambda = 1399/12, per diagram h (2a) 1970/27, (2b) -22465/216, (2c) -787/36, (2d) 5/9
 PASS  (2d): h = 5/9, lambda = 14/3 (A6/A7) in both schemes
 
-   naive conversion LE -> LE_ph + LUH (derived reading; premise P3 of devam16 theory/recipe.md section 4): totals
+   naive conversion LE -> LE_ph + LUH (derived reading; premise P3 in ledger continuation 16, theory/recipe.md section 4): totals
    A (A5 + A5 delta; (2d) A6 A)                               LUH^2 (= P) {0, 0}         LUH LE_ph (= b + 2 d) {2051/2, -346}   LE_ph^2 {4283/4, -1779/4} h_phys 0, lambda_phys 0, h1[LE_ph] 541/4
    B TW recipe (engine + A5 delta)                            LUH^2 (= P) {0, 0}         LUH LE_ph (= b + 2 d) {-1008, 481}     LE_ph^2 {-1164, 520}   h_phys 0, lambda_phys 0, h1[LE_ph] -1901/9
    B TW recipe (engine + scheme-B [BR]-level delta)           LUH^2 (= P) {0, 0}         LUH LE_ph (= b + 2 d) {-1008, 481}     LE_ph^2 {-1164, 520}   h_phys 0, lambda_phys 0, h1[LE_ph] -1901/9

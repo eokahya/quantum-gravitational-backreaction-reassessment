@@ -1,4 +1,4 @@
-# exact_check.py -- KOD = B, task diag2a.  Independent (sympy) check that the symbolic LUH^2 totals printed by the
+# exact_check.py -- Route B, task diag2a.  Independent (sympy) check that the symbolic LUH^2 totals printed by the
 # analytic route (twolog/results_Kgrav_corrected_at_singleLogPartF_multiLogF.m, "totalCoefs") reduce to rationals,
 # and h, lambda from them.  Expressions transcribed from that results file.
 import sympy as sp

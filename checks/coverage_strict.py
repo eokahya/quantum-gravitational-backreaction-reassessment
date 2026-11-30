@@ -19,7 +19,7 @@ FIT_DIR = Path(__file__).resolve().parents[1] / "claude" / "numcheck" / "final"
 sys.path.insert(0, str(FIT_DIR))
 import summary2
 
-# The eight entries under "Yeni sonuçlar" in claude/ADDENDUM.md. Their
+# The eight master types newly assessed in claude/ADDENDUM.md. Their
 # publication threshold applies to the combined estimate over both branches.
 ADDENDUM_TYPES = {
     "gamma_k1_c17_2_4_-1_z", "gamma_k1_c17_2_3_0_z", "gamma_k1_c19_2_5_0_z",

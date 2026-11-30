@@ -1,5 +1,5 @@
 (* ::Package:: *)
-(* TwoLogMasters.wl -- KOD = B, task twolog (M1).  Two-logarithm spatial masters
+(* TwoLogMasters.wl -- Route B, task twolog (M1).  Two-logarithm spatial masters
      SP2[{l, m, n}] = Int d^3r' d^3r'' (w^2)^-l (y^2)^-m (z^2)^-n ln(H^2 w^2) ln(H^2 y^2),   l = -N <= 0, m, n >= 1,
    with w^2 = r'^2 + Mw^2, y^2 = (r' + r'')^2 + My^2, z^2 = r''^2 + Mz^2 (conventions of code/lib/Spatial.wl, which is
    loaded and only CALLED here: master[], masterFact[], T1, T1L).

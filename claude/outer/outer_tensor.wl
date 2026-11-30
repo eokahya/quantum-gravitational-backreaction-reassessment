@@ -1,5 +1,5 @@
 (* ::Package:: *)
-(* outer_tensor.wl -- KOD = B, outer team.  Own code (no project tensor/vertex/loop library is used).
+(* outer_tensor.wl -- Route B, outer team.  Own code (no project tensor/vertex/loop library is used).
 
    The outer part of the 3-3-3 diagrams (2a)/(2b) of [BR] = hep-ph/9602316: the cubic vertex at the external point x
    (YTW26 eq. (79) at D = 4, transcribed from the PDF, 4th term corrected -- see CONVENTIONS.md and vertex_check.wl),

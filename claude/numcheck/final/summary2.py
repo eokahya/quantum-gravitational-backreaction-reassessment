@@ -1,4 +1,4 @@
-"""summary2.py -- KOD = B, task numcheck (final pass).  Per checked master type: library contribution to alpha or gamma
+"""summary2.py -- Route B, task numcheck (final pass).  Per checked master type: library contribution to alpha or gamma
 (LUH^2, LUH LE, LE^2; [BR] (3.50) units; u^0 part of u^4 (d_u)^k 2 Re[T(++) - T(+-)]/(2^5 pi^4) at Lam = 1/H = 1) and a bound
 on its error from the independent numerical outer time integration.
 

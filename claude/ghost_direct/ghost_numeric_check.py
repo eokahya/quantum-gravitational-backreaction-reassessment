@@ -1,4 +1,4 @@
-"""ghost_numeric_check.py  (KOD = B, task ghost_direct)
+"""ghost_numeric_check.py  (Route B, task ghost_direct)
 
 Independent second implementation (Python/sympy, different code organisation) of the D = 4
 ghost loop at separated points, evaluated EXACTLY at a rational spacetime point:

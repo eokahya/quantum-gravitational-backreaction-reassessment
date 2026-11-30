@@ -1,5 +1,5 @@
 (* ::Package:: *)
-(* TimeIntegrals2.wl -- KOD = B, task twolog (M2).  Extension of the allowed integrator code/lib/TimeIntegrals.wl,
+(* TimeIntegrals2.wl -- Route B, task twolog (M2).  Extension of the allowed integrator code/lib/TimeIntegrals.wl,
    which is loaded unchanged; the definitions below override some of its functions in this kernel only.
 
    1. Fast mode ($tiFast = True): numerical constants of region integrals are skipped where they cannot reach the

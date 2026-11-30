@@ -1,6 +1,6 @@
 # Antigravity calculation and Ward check
 
-This directory preserves the four-dimensional corrected-kernel calculation labeled **A** in the research archive, and the subsequent standalone test of Yeşilyurt, Tsamis and Woodard (YTW) v1 Eq. (86). The dated route-A report and generated expressions are contemporaneous calculation records. The manuscript and the archival errata explain how the scope of the claims in these records has been qualified. [Archival errata](../ERRATA.md) [Route-A report](calculation/RESULT.md) · [Ward report](ward/WARD_EQ86_REPORT.md) · [File provenance](../checks/source-sha256.tsv) · [Additional script provenance](provenance-extra.tsv)
+This directory preserves the four-dimensional corrected-kernel calculation labeled **A** in the research archive, and the subsequent standalone test of Yeşilyurt, Tsamis and Woodard (YTW) v1 Eq. (86). The route-A and Ward reports are English translations of the calculation records. The generated expressions are supplied with their source hashes. The manuscript and the archival errata explain how the scope of the claims in these records has been qualified. [Archival errata](../ERRATA.md) [Route-A report](calculation/RESULT.md) · [Ward report](ward/WARD_EQ86_REPORT.md) · [File provenance](../checks/source-sha256.tsv) · [Additional script provenance](provenance-extra.tsv)
 
 ## Outputs and interpretation
 

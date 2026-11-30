@@ -105,7 +105,7 @@ print(f"[BR] totals: ahat {tota}, chat {totc}, h {hfun(tota,totc)} (print {BR53b
       f" lambda {lamf(tota,totc)}, mu {muf(tota,totc)}, A3 {A3f(tota,totc)}, C2 {C2f(tota,totc)} (printed sum {sum(BR52C)})")
 
 # ---------------- 3. project triples (2^7 units) ----------------
-proj = {  # scheme B TW recipe (assemble.log section 7 / LEDGER Asama A ozeti)
+proj = {  # scheme B TW recipe (assemble.log section 7 / ledger summary of stage A)
  'a': ([-576, 1984, -1408], [R(673, 3), R(-2555, 3), R(1882, 3)]),
  'b': ([234, -460, 226], [R(-400, 3), R(668, 3), R(-268, 3)]),
  'c': ([216, -204, -12], [-56, 70, -14]),
